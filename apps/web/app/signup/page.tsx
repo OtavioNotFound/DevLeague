@@ -113,7 +113,7 @@ export default function SignupPage() {
       <div className="auth-brand"><Brand /></div>
       <section className="auth-panel">
         <p className="eyebrow">ALPHA FECHADA · 18+</p>
-        <h1>CRIE SUA CONTA.</h1>
+        <h1>Crie sua conta.</h1>
         <p>Seu rating começa em 0. Vença partidas ranqueadas para conquistar pontos.</p>
         <form className="form-grid" noValidate onSubmit={(event) => void submit(event)}>
           <div className="field">

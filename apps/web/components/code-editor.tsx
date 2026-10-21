@@ -126,8 +126,8 @@ export function CodeEditor({ problem, mode = 'practice', matchId, onMatchSubmitt
     monaco.editor.defineTheme('devleague-dark', {
       base: 'vs-dark',
       inherit: true,
-      rules: [{ token: 'comment', foreground: '718096' }],
-      colors: { 'editor.background': '#090c10', 'editor.lineHighlightBackground': '#10161f', 'editorCursor.foreground': '#7b92ff' }
+      rules: [{ token: 'comment', foreground: '949494' }],
+      colors: { 'editor.background': '#101010', 'editor.lineHighlightBackground': '#1b1b1b', 'editorCursor.foreground': '#f1f1ef' }
     });
     for (const languageId of ['python', 'javascript', 'typescript', 'lua', 'cpp']) {
       monaco.languages.registerCompletionItemProvider(languageId, {
@@ -166,6 +166,14 @@ export function CodeEditor({ problem, mode = 'practice', matchId, onMatchSubmitt
           height="100%"
           language={language === 'cpp' ? 'cpp' : language}
           value={source}
+          loading={<textarea className="editor-fallback" aria-label="Código da solução" value={source} spellCheck={false} autoCapitalize="off" autoComplete="off" readOnly={disabled} onChange={(event) => {
+            const next = event.target.value;
+            setSources((current) => ({ ...current, [language]: next }));
+            window.localStorage.setItem(`${storagePrefix}${problem.versionId}:${language}`, next);
+          }} onKeyDown={(event) => {
+            if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); void execute('runs'); }
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') { event.preventDefault(); window.localStorage.setItem(`${storagePrefix}${problem.versionId}:${language}`, source); setConsoleText('Código salvo localmente.'); }
+          }} />}
           theme="devleague-dark"
           beforeMount={beforeMount}
           onMount={onMount}

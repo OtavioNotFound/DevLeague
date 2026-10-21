@@ -2,7 +2,7 @@ import { AlertTriangle, ArrowRight, Check, Clock3, WifiOff } from 'lucide-react'
 import Link from 'next/link';
 import type { Difficulty, SubmissionVerdict } from '@devleague/contracts';
 
-export function PageHeader({ eyebrow, title, description, action }: {
+export function PageHeader({ title, description, action }: {
   eyebrow?: string;
   title: string;
   description?: string;
@@ -10,7 +10,7 @@ export function PageHeader({ eyebrow, title, description, action }: {
 }) {
   return (
     <div className="page-header">
-      <div>{eyebrow && <p className="eyebrow">{eyebrow}</p>}<h1>{title}</h1>{description && <p>{description}</p>}</div>
+      <div><h1>{title}</h1>{description && <p>{description}</p>}</div>
       {action && <div className="page-header-action">{action}</div>}
     </div>
   );

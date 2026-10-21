@@ -25,19 +25,25 @@ function AuthenticatedShell({ children, fullWidth = false }: { children: React.R
   const account = useAccount();
   return (
     <div className="app-frame">
-      <header className="topbar">
+      <aside className="app-sidebar">
         <Brand href="/home" />
         <nav className="topnav" aria-label="Navegação principal">
           {items.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             const Icon = item.icon;
             return (
-              <Link key={item.href} className={active ? 'nav-link active' : 'nav-link'} href={item.href}>
+              <Link key={item.href} className={active ? 'nav-link active' : 'nav-link'} href={item.href} aria-current={active ? 'page' : undefined}>
                 <Icon size={17} aria-hidden="true" />{item.label}
               </Link>
             );
           })}
         </nav>
+        <div className="sidebar-bottom"><p>Uma linha de cada vez.</p><Link className="nav-link" href="/settings"><Settings size={17} /> Configurações</Link><Link className="nav-link" href={`/@${account.username}`}><UserRound size={17} /> Meu perfil</Link></div>
+      </aside>
+      <header className="topbar">
+        <Brand compact href="/home" />
+        <span className="app-breadcrumb">DevLeague <span>/</span> {items.find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))?.label ?? 'Sua conta'}</span>
+        <Link className="app-quick-practice" href="/practice">Encontrar um desafio <BookOpen size={16} /></Link>
         <div className="account-cluster">
           {publicConfig.demoMode && <span className="demo-flag">DEMO</span>}
           <Link className="icon-link" href="/settings" aria-label="Configurações"><Settings size={18} /></Link>
@@ -48,7 +54,8 @@ function AuthenticatedShell({ children, fullWidth = false }: { children: React.R
       <nav className="mobile-nav" aria-label="Navegação móvel">
         {items.map((item) => {
           const Icon = item.icon;
-          return <Link key={item.href} href={item.href}><Icon size={20} /><span>{item.label}</span></Link>;
+          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+          return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}><Icon size={20} /><span>{item.label}</span></Link>;
         })}
       </nav>
     </div>

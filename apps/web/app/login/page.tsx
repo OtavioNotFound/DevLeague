@@ -43,7 +43,7 @@ export default function LoginPage() {
     }
   }
 
-  return <main className="auth-page"><div className="auth-brand"><Brand /></div><section className="auth-panel"><p className="eyebrow">BEM-VINDO DE VOLTA</p><h1>ENTRE NA ARENA.</h1><p>Continue praticando ou encontre seu próximo rival.</p><form className="form-grid" onSubmit={(event) => void submit(event)}>
+  return <main className="auth-page"><div className="auth-brand"><Brand /></div><section className="auth-panel"><p className="eyebrow">BEM-VINDO DE VOLTA</p><h1>Entre na arena.</h1><p>Continue praticando ou encontre seu próximo rival.</p><form className="form-grid" onSubmit={(event) => void submit(event)}>
     <div className="field"><label htmlFor="email">E-mail</label><div className="input-icon"><Mail size={17} /><input id="email" name="email" type="email" autoComplete="email" placeholder="voce@email.com" required /></div></div>
     <div className="field"><label htmlFor="password">Senha</label><div className="input-icon"><LockKeyhole size={17} /><input id="password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" required /><button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}><Eye size={17} /></button></div></div>
     <div className="auth-meta"><label className="checkbox-row"><input name="remember" type="checkbox" defaultChecked /> Manter conectado</label><Link href="/forgot-password">Esqueci minha senha</Link></div>
