@@ -1,6 +1,6 @@
 # FUTURE — Education
 
-> Fora da V0.1. Não criar tabelas, endpoints ou UI Education sem aprovação de novo horizonte.
+> Fora da V0.1. Em 04/12/2026 o usuário autorizou iniciar somente a UI demonstrativa do professor (turmas e atividades). Ver `../27_ESCOLAS_FRONTEND_2026_12_04.md`. Tabelas, endpoints e operação institucional continuam fora do escopo.
 
 ## Visão
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { BookOpen, House, LogOut, Settings, Swords, UserRound } from 'lucide-react';
+import { BookOpen, GraduationCap, House, LogOut, Settings, Swords, UserRound } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Brand } from './brand';
@@ -10,7 +10,8 @@ import { publicConfig } from '../lib/config';
 const items = [
   { href: '/home', label: 'Início', icon: House },
   { href: '/practice', label: 'Praticar', icon: BookOpen },
-  { href: '/play/queue', label: 'Jogar X1', icon: Swords }
+  { href: '/play/queue', label: 'Jogar X1', icon: Swords },
+  { href: '/schools', label: 'Escolas', icon: GraduationCap }
 ] as const;
 
 export function AppShell({ children, fullWidth = false }: {
@@ -21,7 +22,7 @@ export function AppShell({ children, fullWidth = false }: {
 }
 
 function AuthenticatedShell({ children, fullWidth = false }: { children: React.ReactNode; fullWidth?: boolean }) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const account = useAccount();
   return (
     <div className="app-frame">

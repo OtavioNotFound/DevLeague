@@ -8,7 +8,7 @@ import { SiteMotion } from './site-motion';
 
 export default function LandingPage() {
   return <div className="site"><SiteMotion />
-    <header className="site-nav"><Brand /><nav aria-label="Navegação principal"><Link href="#como-funciona">Como funciona</Link><Link href="#desafios">Desafios</Link><Link href="/demo/x1">Experimentar X1</Link></nav><Link className="button secondary" href="/login">Entrar <ArrowRight size={16} /></Link></header>
+    <header className="site-nav"><Brand /><nav aria-label="Navegação principal"><Link href="#como-funciona">Como funciona</Link><Link href="#desafios">Desafios</Link><Link href="/demo/x1">Experimentar X1</Link><Link href="/schools">Escolas</Link></nav><Link className="button secondary" href="/login">Entrar <ArrowRight size={16} /></Link></header>
     <main>
       <section className="site-hero" aria-labelledby="hero-title">
         <div className="site-hero-intro"><h1 id="hero-title">Seu código.<br />Seu próximo nível.</h1><div className="site-hero-description"><p>Um problema. Dois devs. Dez minutos.<br />Pratique programação e leve sua lógica para o X1.</p><Link className="button primary large" href="/signup">Começar a jogar <ArrowRight size={19} /></Link><Link className="quiet-link" href="/demo">Experimentar sem conta <ChevronRight size={16} /></Link></div></div>
@@ -36,6 +36,6 @@ export default function LandingPage() {
       </div></section>
       <section className="site-close"><h2>A próxima solução<br />pode ser a sua.</h2><div><p>Abra o editor. Teste uma ideia.<br />O primeiro passo é uma linha de código.</p><Link className="button primary large" href="/demo">Resolver meu primeiro desafio <ArrowRight size={18} /></Link></div></section>
     </main>
-    <footer className="site-footer"><Brand /><p>Um lugar para pensar em código.</p><nav aria-label="Links legais"><Link href="/terms">Termos de uso</Link><Link href="/privacy">Privacidade</Link><a href="https://github.com/OtavioNotFound/DevLeague" target="_blank" rel="noreferrer">GitHub <ArrowRight size={14} /></a></nav></footer>
+    <footer className="site-footer"><Brand /><p>Um lugar para pensar em código.</p><nav aria-label="Links do site"><Link href="/schools">Escolas</Link><Link href="/terms">Termos de uso</Link><Link href="/privacy">Privacidade</Link><a href="https://github.com/OtavioNotFound/DevLeague" target="_blank" rel="noreferrer">GitHub <ArrowRight size={14} /></a></nav></footer>
   </div>;
 }

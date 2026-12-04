@@ -130,3 +130,13 @@ Quando houver divergência, não escolha silenciosamente. Use esta precedência:
 2. Realizar teste técnico (spike descartável) de latência, concorrência, callbacks, limites e retenção com credenciais de avaliação.
 3. Validar termos da alpha, aviso de privacidade, base legal, retenção e processo de direitos do titular com assessoria jurídica brasileira.
 4. Calibrar problemas e limites em Python, JavaScript, TypeScript, Lua e C++ com soluções de referência.
+
+## Área de escolas — demonstração
+
+A rota pública `/schools` apresenta a área do professor com busca e seleção de
+turmas, criação de turma e rascunhos de atividades com prazo e orientações.
+Os dados são fictícios; sair da página ou recarregar restaura os exemplos.
+Não há backend institucional, matrícula ou persistência neste incremento.
+
+Inicie com `pnpm dev:web` e abra `http://localhost:3000/schools`.
+Veja [o escopo e a validação](docs/27_ESCOLAS_FRONTEND_2026_12_04.md).
