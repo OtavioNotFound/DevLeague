@@ -217,7 +217,7 @@ button { color: inherit; }
   .app-quick-practice { display: none; }.app-breadcrumb { font-size: 12px; }.app-breadcrumb>span { margin-inline: 5px; }
   .topbar { padding-inline: 20px; background: var(--canvas); }.topbar .brand-name { font-size: 20px; }
   .app-main,.app-main.wide { width: calc(100% - 40px); padding-top: 28px; padding-bottom: 100px; }
-  .mobile-nav { background: #111; backdrop-filter: none; height: calc(64px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); border-color: var(--line); }
+  .mobile-nav { grid-template-columns: repeat(4, minmax(0,1fr)); background: #111; backdrop-filter: none; height: calc(64px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); border-color: var(--line); }
   .mobile-nav a { font-size: 12px; }.mobile-nav a[aria-current="page"] { color: var(--text); }
   .page-header h1 { font-size: 28px; }.home-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }.home-stats .card { padding: 18px 12px; }.home-stats .stat-value { font-size: 28px; }.home-stats small { font-size: 11px; }
   .home-grid { grid-template-columns: 1fr; }.catalog-head { display: none; }.catalog-row { grid-template-columns: 1fr auto 20px; padding: 18px 8px; }.catalog-row>.category-list,.catalog-row>.language-list { display: none; }
