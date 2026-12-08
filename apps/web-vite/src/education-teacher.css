@@ -1,0 +1,779 @@
+/* Education only: original DevLeague tokens, no external component CSS. */
+.education-intro {
+  margin-block: 18px 28px;
+  align-items: center;
+}
+.education-intro h1 {
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  letter-spacing: -0.045em;
+}
+.education-intro .lead {
+  font-size: 1rem;
+  margin-top: 10px;
+  max-width: 65ch;
+}
+.teacher-shell {
+  --edu-fast: 160ms;
+  --edu-enter: 200ms;
+  --edu-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  min-height: 720px;
+}
+.teacher-sidebar {
+  padding: 22px 20px 28px 0;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.teacher-sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  margin-bottom: 18px;
+}
+.teacher-toggle {
+  padding: 10px;
+  min-width: 44px;
+}
+.teacher-sidebar nav {
+  display: grid;
+  gap: 4px;
+}
+.teacher-sidebar nav a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  position: relative;
+}
+.teacher-sidebar nav a:hover,
+.teacher-classrooms button:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+.teacher-sidebar nav a[aria-current] {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.teacher-sidebar nav a[aria-current]::before {
+  content: '';
+  width: 3px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--accent);
+  position: absolute;
+  left: 0;
+}
+.teacher-sidebar svg {
+  flex-shrink: 0;
+}
+.teacher-sidebar-section {
+  border-top: 1px solid var(--line);
+  margin-top: 28px;
+  padding-top: 24px;
+}
+.teacher-sidebar-section h2 {
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin: 28px 12px 10px;
+}
+.teacher-sidebar label {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.teacher-sidebar select {
+  width: 100%;
+  font-size: 0.8125rem;
+  padding: 10px;
+}
+.teacher-classrooms {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.teacher-classrooms button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  min-height: 48px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 10px;
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.teacher-classrooms button[aria-current] {
+  color: var(--text);
+  background: var(--surface);
+}
+.teacher-class-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.teacher-new-class {
+  margin-top: 22px;
+}
+.teacher-new-class .connected-form {
+  gap: 10px;
+}
+.teacher-new-class .button {
+  justify-self: stretch;
+}
+.teacher-sidebar-note {
+  margin-top: auto;
+  padding: 36px 12px 0;
+  color: var(--muted-2);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.teacher-main {
+  min-width: 0;
+  padding: 0 0 36px 30px;
+}
+.teacher-toolbar {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.teacher-toolbar strong {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.teacher-account-role {
+  color: var(--muted-2);
+  font-size: 0.75rem;
+  display: block;
+}
+.teacher-toolbar .button {
+  font-size: 0.8125rem;
+  padding-inline: 12px;
+}
+.teacher-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 28px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.teacher-context p {
+  margin: 0;
+}
+.teacher-context span {
+  margin-inline: 9px;
+  color: var(--muted-2);
+}
+.teacher-persistence {
+  font-size: 0.75rem;
+}
+.teacher-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 24px 0;
+}
+.teacher-page-heading h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  letter-spacing: -0.05em;
+  margin: 0 0 8px;
+  text-wrap: balance;
+}
+.teacher-page-heading p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+.teacher-create {
+  white-space: nowrap;
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+.teacher-create > span {
+  font-size: 1.25rem;
+  margin-right: 7px;
+}
+.teacher-class-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 20px;
+  padding-block: 16px;
+  border-block: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.teacher-class-context > span:first-child {
+  color: var(--text);
+}
+.teacher-class-context details {
+  flex: 1 1 160px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.teacher-class-context details[open] {
+  flex-basis: 100%;
+  padding-top: 12px;
+}
+.teacher-class-context summary {
+  font-size: 0.8125rem;
+  color: var(--text);
+  min-height: 32px;
+}
+.teacher-class-context form {
+  max-width: 440px;
+  margin-block: 14px;
+}
+.teacher-list-tools {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block: 22px;
+}
+.teacher-search {
+  position: relative;
+  flex: 1 1 180px;
+  max-width: 360px;
+}
+.teacher-search svg {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  color: var(--muted-2);
+}
+.teacher-search input {
+  padding-left: 42px;
+  min-height: 46px;
+  font-size: 0.875rem;
+}
+.teacher-filter select {
+  font-size: 0.8125rem;
+  min-height: 46px;
+}
+.teacher-result-count {
+  color: var(--muted-2);
+  font-size: 0.75rem;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.teacher-list-detail {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.6fr);
+  gap: 26px;
+  align-items: start;
+}
+.teacher-assignment-index {
+  min-width: 0;
+}
+.teacher-assignment-index ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.teacher-assignment-index button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  width: 100%;
+  padding: 18px 14px;
+  border-radius: 10px;
+  display: grid;
+  gap: 14px;
+}
+.teacher-assignment-index button:hover {
+  background: var(--surface);
+}
+.teacher-assignment-index button[aria-current] {
+  background: var(--surface);
+  border-color: var(--line-strong);
+}
+.teacher-assignment-index strong {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.teacher-item-meta,
+.teacher-item-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted-2);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+.teacher-item-footer {
+  font-size: 0.75rem;
+}
+.teacher-state {
+  color: var(--warning);
+}
+.teacher-state--published {
+  color: var(--success);
+}
+.teacher-detail {
+  min-width: 0;
+  padding: 0 0 28px 24px;
+  border-left: 1px solid var(--line);
+}
+.teacher-detail .assignment-detail {
+  border: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+.teacher-detail .assignment-detail > h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.035em;
+}
+.teacher-detail .assignment-detail > .instruction-text {
+  color: var(--muted);
+}
+.teacher-detail .assignment-detail > details {
+  margin-top: 22px;
+}
+.teacher-detail .submission-review {
+  padding: 20px 0;
+  background: transparent;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+}
+.teacher-detail .assignment-detail h4 {
+  margin-top: 28px;
+  font-size: 1rem;
+}
+.teacher-empty {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  padding: 52px 20px;
+  max-width: 580px;
+}
+.teacher-empty > svg {
+  color: var(--muted-2);
+  width: 28px;
+  height: 28px;
+  margin-bottom: 20px;
+}
+.teacher-empty h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+.teacher-empty p {
+  color: var(--muted);
+  max-width: 44ch;
+  font-size: 0.9375rem;
+}
+.teacher-empty .button {
+  margin-top: 12px;
+}
+.teacher-account-details {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.teacher-account-details code {
+  overflow-wrap: anywhere;
+}
+.teacher-shell--compact {
+  grid-template-columns: 68px minmax(0, 1fr);
+}
+.teacher-shell--compact .teacher-sidebar {
+  padding-right: 12px;
+}
+.teacher-shell--compact .teacher-sidebar-label {
+  display: none;
+}
+.teacher-shell--compact .teacher-sidebar nav a {
+  justify-content: center;
+  padding-inline: 8px;
+}
+.teacher-shell--compact .teacher-sidebar nav a span {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.teacher-shell--compact .teacher-classrooms button {
+  padding-inline: 7px;
+}
+.teacher-projects {
+  margin-top: 26px;
+}
+.teacher-projects article {
+  margin-top: 28px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 24px;
+}
+.teacher-projects li {
+  margin-bottom: 16px;
+}
+.teacher-projects li > span {
+  margin-left: 12px;
+  color: var(--muted);
+}
+.teacher-author-dialog {
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 30px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.teacher-author-dialog::backdrop {
+  background: rgb(0 0 0 / 0.78);
+}
+.teacher-author-dialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.teacher-author-dialog header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  letter-spacing: -0.045em;
+}
+.teacher-author-dialog header p {
+  margin: 0 0 5px;
+  font-size: 0.8125rem;
+}
+.teacher-author-dialog > p {
+  font-size: 0.875rem;
+  margin: 18px 0 26px;
+}
+.connected-form > fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+}
+.connected-form > fieldset[hidden] {
+  display: none;
+}
+.teacher-author-form {
+  gap: 22px;
+}
+.teacher-author-form h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.teacher-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.teacher-steps li {
+  flex: 1;
+  border-bottom: 2px solid var(--line-strong);
+  padding-bottom: 12px;
+}
+.teacher-steps li[aria-current] {
+  border-color: var(--accent);
+}
+.teacher-steps button {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  padding: 0;
+  min-height: 44px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.teacher-steps li[aria-current] button {
+  color: var(--text);
+}
+.teacher-steps button span {
+  border: 1px solid var(--line-strong);
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+}
+.teacher-author-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+.teacher-author-dialog[open] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--edu-enter, 200ms) ease-out,
+    transform var(--edu-enter, 200ms) cubic-bezier(0.23, 1, 0.32, 1);
+}
+@starting-style {
+  .teacher-author-dialog[open] {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.teacher-shell button,
+.teacher-shell a {
+  transition:
+    color var(--edu-fast) ease,
+    background-color var(--edu-fast) ease,
+    border-color var(--edu-fast) ease,
+    transform var(--edu-fast) var(--edu-ease);
+}
+.teacher-shell button:focus-visible,
+.teacher-shell a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  .teacher-shell {
+    grid-template-columns: 208px minmax(0, 1fr);
+  }
+  .teacher-shell--compact {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .teacher-main {
+    padding-left: 22px;
+  }
+  .teacher-list-detail {
+    grid-template-columns: 1fr;
+  }
+  .teacher-assignment-index ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .teacher-detail {
+    border-left: 0;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .teacher-persistence {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .education-intro {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .education-intro .preview-note {
+    max-width: none;
+  }
+  .teacher-shell,
+  .teacher-shell--compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .teacher-sidebar {
+    padding: 18px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .teacher-sidebar-heading {
+    margin-bottom: 10px;
+  }
+  .teacher-sidebar nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .teacher-sidebar nav a {
+    padding: 10px;
+    font-size: 0.8125rem;
+  }
+  .teacher-sidebar-section {
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+  .teacher-sidebar-section h2 {
+    margin-top: 18px;
+  }
+  .teacher-classrooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .teacher-sidebar-note {
+    padding-top: 20px;
+  }
+  .teacher-shell--compact .teacher-sidebar nav,
+  .teacher-shell--compact .teacher-sidebar-section {
+    display: none;
+  }
+  .teacher-shell--compact .teacher-sidebar-heading > .teacher-sidebar-label {
+    display: block;
+  }
+  .teacher-main {
+    padding-left: 0;
+  }
+  .teacher-toolbar {
+    flex-wrap: wrap;
+    padding-block: 14px;
+    gap: 4px;
+  }
+  .teacher-context {
+    margin-top: 20px;
+  }
+  .teacher-page-heading {
+    align-items: start;
+    flex-direction: column;
+    margin-block: 22px;
+  }
+  .teacher-class-context {
+    gap: 8px 14px;
+  }
+  .teacher-assignment-index ul {
+    grid-template-columns: 1fr;
+  }
+  .teacher-empty {
+    padding: 38px 0;
+  }
+  .teacher-result-count {
+    margin-left: 0;
+  }
+  .teacher-author-dialog {
+    padding: 20px;
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+  .teacher-steps {
+    gap: 8px;
+  }
+  .teacher-steps button {
+    flex-direction: column;
+    align-items: start;
+    gap: 6px;
+    font-size: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teacher-shell *,
+  .teacher-author-dialog[open] {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    scroll-behavior: auto;
+  }
+}
+.teacher-class-context > h3 {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin: 0;
+  color: var(--text);
+}
+.teacher-shell .sr-only,
+.connected-form .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.product-main:has(.teacher-shell) .education-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+.product-main:has(.teacher-shell) .education-intro h1 {
+  font-size: 1.5rem;
+  letter-spacing: -0.035em;
+}
+.product-main:has(.teacher-shell) .education-intro .lead {
+  font-size: 0.875rem;
+  margin-top: 6px;
+}
+.product-main:has(.teacher-shell) .education-intro .preview-note {
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--line-strong);
+  border-radius: 0;
+  max-width: 290px;
+}
+@media (max-width: 720px) {
+  .product-main:has(.teacher-shell) .education-intro {
+    display: grid;
+    gap: 14px;
+  }
+  .product-main:has(.teacher-shell) .education-intro .preview-note {
+    max-width: none;
+    padding-block: 4px;
+  }
+}
+.teacher-shell[data-view='reviews'] .assignment-detail > .assignment-brief,
+.teacher-shell[data-view='reviews'] .assignment-detail > .instruction-text,
+.teacher-shell[data-view='reviews']
+  .assignment-detail
+  > section:not(.submission-review) {
+  display: none;
+}
+.teacher-shell[data-view='reviews'] .assignment-detail > h4 {
+  margin-top: 18px;
+}
+.teacher-steps li {
+  transition: border-color 160ms ease;
+}
+.teacher-toggle svg {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.teacher-toggle[aria-expanded='false'] svg {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .teacher-toggle[aria-expanded='false'] svg {
+    transform: none;
+  }
+}

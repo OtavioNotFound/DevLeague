@@ -1,0 +1,20 @@
+{
+  "name": "@devleague/web-vite",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "vite build",
+    "test": "node --test --test-isolation=none"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "@supabase/supabase-js": "2.112.3",
+    "monaco-editor": "0.55.1"
+  },
+  "devDependencies": {
+    "vite": "7.3.6"
+  }
+}

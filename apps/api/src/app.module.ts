@@ -1,7 +1,12 @@
+import { TalentController } from './talent/talent.controller.js';
+import { TalentService } from './talent/talent.service.js';
 import { Module } from '@nestjs/common';
 import { AuthTokenVerifier } from './auth/auth-token-verifier.js';
 import { JwtAuthGuard } from './auth/jwt-auth.guard.js';
 import { DatabaseService } from './database/database.service.js';
+import { EducationController } from './education/education.controller.js';
+import { EducationPilotGuard } from './education/education-pilot.guard.js';
+import { EducationService } from './education/education.service.js';
 import { HealthController } from './health/health.controller.js';
 import { MatchesController } from './matches/matches.controller.js';
 import { MatchesService } from './matches/matches.service.js';
@@ -27,7 +32,9 @@ import { UsersService } from './users/users.service.js';
     ProblemsController,
     PracticeController,
     MatchesController,
-    MatchmakingController
+    MatchmakingController,
+    EducationController,
+    TalentController
   ],
   providers: [
     DatabaseService,
@@ -35,6 +42,9 @@ import { UsersService } from './users/users.service.js';
     JwtAuthGuard,
     AlphaPolicyService,
     UsersService,
+    EducationPilotGuard,
+    EducationService,
+    TalentService,
     ProblemsService,
     PracticeService,
     RuntimePolicyService,

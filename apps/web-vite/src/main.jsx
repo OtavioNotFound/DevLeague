@@ -1,0 +1,269 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { initialPreview, teacher } from './education.js';
+import { EducationWorkspace } from './education-workspace.jsx';
+import { ConnectedTalent } from './talent-connected.jsx';
+import { TalentWorkspace } from './talent-workspace.jsx';
+import { ConnectedEducation } from './education-connected.jsx';
+import { PlatformApi } from './platform-api.jsx';
+import { Brand } from './ui.jsx';
+import { Landing } from './landing.jsx';
+import './styles.css';
+import './education-teacher.css';
+
+const navigation = [
+  { path: '/education', title: 'Education' },
+  { path: '/talent', title: 'Talent' },
+  { path: '/developers', title: 'Desenvolvedores' },
+  { path: '/arena', title: 'Arena' }
+];
+const defaultLegacyUrl = 'http://localhost:3000';
+
+function readPath() {
+  return location.pathname.replace(/\/+$/, '') || '/';
+}
+
+function legacyUrl() {
+  try {
+    const url = new URL(
+      import.meta.env.VITE_LEGACY_WEB_URL || defaultLegacyUrl
+    );
+    if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+  } catch {
+    // A configuração inválida usa o endereço local.
+  }
+  return defaultLegacyUrl;
+}
+
+function Destination({ path, navigate }) {
+  if (path === '/talent') return <TalentArea />;
+  if (path === '/developers') return <PlatformApi />;
+  if (path === '/arena')
+    return (
+      <article className="destination arena">
+        <p className="kicker">Frontend original</p>
+        <h1>Arena</h1>
+        <p className="lead">
+          Acesse a interface original do DevLeague para explorar a prática e a
+          demonstração do X1.
+        </p>
+        <section>
+          <h2>Disponibilidade no piloto</h2>
+          <p className="muted">
+            O ranqueado e a avaliação competitiva permanecem bloqueados. O X1 de
+            demonstração é casual, sem verificação oficial e sem alteração de
+            rating.
+          </p>
+          <p className="muted">
+            Para abrir a Arena, inicie o frontend original com{' '}
+            <code>pnpm dev:web</code>.
+          </p>
+        </section>
+        <a className="button primary" href={legacyUrl()}>
+          Abrir frontend da Arena <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+    );
+  return (
+    <article className="destination">
+      <h1>Página indisponível</h1>
+      <p className="lead">
+        Confira o endereço ou volte para a área de Education.
+      </p>
+      <a className="button secondary" href="/education" onClick={navigate}>
+        Voltar para Education
+      </a>
+    </article>
+  );
+}
+
+function EducationArea(props) {
+  const [mode, setMode] = useState('connected');
+  return (
+    <>
+      <div
+        className="workspace-bar"
+        role="group"
+        aria-label="Modo de Education"
+      >
+        <button
+          className="button secondary"
+          aria-pressed={mode === 'connected'}
+          onClick={() => setMode('connected')}
+        >
+          Ambiente conectado
+        </button>
+        <button
+          className="button quiet"
+          aria-pressed={mode === 'preview'}
+          onClick={() => setMode('preview')}
+        >
+          Prévia em memória
+        </button>
+      </div>
+      {mode === 'preview' ? (
+        <EducationWorkspace {...props} />
+      ) : (
+        <>
+          <header className="page-intro education-intro">
+            <div>
+              <p className="kicker">Education · piloto local 18+</p>
+              <h1>Aprender, entregar, evoluir.</h1>
+              <p className="lead">
+                Atividades de programação com revisão humana e acompanhamento do
+                aluno.
+              </p>
+            </div>
+            <p className="preview-note">
+              Ambiente conectado à API · dados persistidos somente após
+              confirmação do servidor.
+            </p>
+          </header>
+          <ConnectedEducation />
+        </>
+      )}
+    </>
+  );
+}
+
+function TalentArea() {
+  const [mode, setMode] = useState('connected');
+  return (
+    <>
+      <div className="workspace-bar" role="group" aria-label="Modo de Talent">
+        <button
+          className="button secondary"
+          aria-pressed={mode === 'connected'}
+          onClick={() => setMode('connected')}
+        >
+          Ambiente conectado
+        </button>
+        <button
+          className="button quiet"
+          aria-pressed={mode === 'preview'}
+          onClick={() => setMode('preview')}
+        >
+          Prévia em memória
+        </button>
+      </div>
+      {mode === 'preview' ? (
+        <TalentWorkspace />
+      ) : (
+        <>
+          <header className="page-intro">
+            <div>
+              <p className="kicker">Talent · piloto local 18+</p>
+              <h1>Avaliações com contexto.</h1>
+              <p className="lead">
+                Critérios visíveis, consentimento específico e revisão humana.
+              </p>
+            </div>
+            <p className="preview-note">
+              Fluxo conectado à API. Sem contratação real ou decisão
+              automatizada.
+            </p>
+          </header>
+          <ConnectedTalent />
+        </>
+      )}
+    </>
+  );
+}
+
+function App() {
+  const [path, setPath] = useState(readPath);
+  const [state, setState] = useState(initialPreview);
+  const [view, setView] = useState({ actor: teacher });
+  const main = useRef(null);
+  const focusOnRouteChange = useRef(false);
+  const title =
+    navigation.find((item) => item.path === path)?.title ??
+    (path === '/' ? 'Seu código. Seu próximo nível.' : 'Página indisponível');
+
+  useEffect(() => {
+    function onPopState() {
+      const nextPath = readPath();
+      if (nextPath !== path) {
+        focusOnRouteChange.current = true;
+        setPath(nextPath);
+      }
+    }
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [path]);
+
+  useEffect(() => {
+    document.title = `${title} | DevLeague`;
+    if (focusOnRouteChange.current) {
+      main.current.focus();
+      window.scrollTo(0, 0);
+      focusOnRouteChange.current = false;
+    }
+  }, [title]);
+
+  function navigate(event) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    event.preventDefault();
+    const nextPath = event.currentTarget.pathname;
+    if (location.pathname !== nextPath) history.pushState(null, '', nextPath);
+    if (path !== nextPath) {
+      focusOnRouteChange.current = true;
+      setPath(nextPath);
+    }
+  }
+
+  return (
+    <>
+      <a className="skip-link" href="#conteudo">
+        Pular para o conteúdo
+      </a>
+      <header className="site-header">
+        <div className="frame header-inner">
+          <Brand navigate={navigate} />
+          <nav aria-label="Navegação principal">
+            {navigation.map((item) => (
+              <a
+                key={item.path}
+                href={item.path}
+                aria-current={path === item.path ? 'page' : undefined}
+                onClick={navigate}
+              >
+                {item.title}
+              </a>
+            ))}
+          </nav>
+          <span className="edition">Piloto acadêmico</span>
+        </div>
+      </header>
+      <main
+        id="conteudo"
+        className={`frame main ${path === '/' ? 'public-main' : 'product-main'}`}
+        ref={main}
+        tabIndex={-1}
+      >
+        {path === '/' ? (
+          <Landing navigate={navigate} />
+        ) : path === '/education' ? (
+          <EducationArea
+            state={state}
+            setState={setState}
+            view={view}
+            setView={setView}
+          />
+        ) : (
+          <Destination path={path} navigate={navigate} />
+        )}
+      </main>
+    </>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<App />);

@@ -1,0 +1,632 @@
+import React, { useRef, useState } from 'react';
+import { CodeEditor } from './code-editor.jsx';
+export function AssignmentForm({
+  pending,
+  onSave,
+  assignments = [],
+  initial = {},
+  guided = false,
+  onDirty
+}) {
+  const [type, setType] = useState(
+      initial.configuration?.type || 'coding_exercise'
+    ),
+    [rubric, setRubric] = useState(
+      initial.configuration?.rubric
+        ?.map((r) => `${r.name} | ${r.maximumPoints} | ${r.description}`)
+        .join('\n') || ''
+    ),
+    [error, setError] = useState('');
+  const [step, setStep] = useState(0);
+  const formRef = useRef(null);
+  const stepHeading = useRef(null);
+  const steps = ['Atividade', 'Conteúdo', 'Avaliação'];
+  function goStep(next) {
+    if (next > step) {
+      const fields = formRef.current.querySelectorAll(
+        `[data-author-step="${step}"] input, [data-author-step="${step}"] textarea, [data-author-step="${step}"] select`
+      );
+      for (const field of fields) if (!field.reportValidity()) return;
+    }
+    setStep(next);
+    requestAnimationFrame(() => stepHeading.current?.focus());
+  }
+  const project = type === 'software_project';
+  const field = (name, label, multiline = false) => (
+    <label>
+      {label}
+      {multiline ? (
+        <textarea
+          name={name}
+          defaultValue={initial.configuration?.[name] || ''}
+          rows={4}
+          maxLength={10000}
+        />
+      ) : (
+        <input
+          name={name}
+          defaultValue={initial.configuration?.[name] || ''}
+          maxLength={160}
+        />
+      )}
+    </label>
+  );
+  return (
+    <form
+      className={`connected-form ${guided ? 'teacher-author-form' : ''}`}
+      ref={formRef}
+      noValidate={guided}
+      onInput={onDirty}
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (guided && step < 2) {
+          goStep(step + 1);
+          return;
+        }
+        const form = e.currentTarget;
+        if (guided) {
+          for (const field of form.querySelectorAll(
+            'input, textarea, select'
+          )) {
+            if (!field.checkValidity()) {
+              setStep(
+                Number(field.closest('[data-author-step]').dataset.authorStep)
+              );
+              requestAnimationFrame(() => field.reportValidity());
+              return;
+            }
+          }
+        }
+        const v = Object.fromEntries(new FormData(form));
+        try {
+          const parseLines = (v, fn) =>
+            String(v || '')
+              .split('\n')
+              .filter((x) => x.trim())
+              .map((x) => fn(x.split('|').map((s) => s.trim())));
+          const configuration = {
+            type,
+            description: v.description,
+            deadline: v.deadline ? new Date(v.deadline).toISOString() : null,
+            language: project ? 'plaintext' : v.language,
+            starterCode: v.starterCode || '',
+            examples: v.examples || '',
+            expectedBehavior: v.expectedBehavior || '',
+            requirements: v.requirements || '',
+            technologies: v.technologies || '',
+            deliverables: v.deliverables || '',
+            milestones: parseLines(
+              v.milestones,
+              ([name, description = '', deadline = '']) => ({
+                name,
+                description,
+                deadline: deadline ? new Date(deadline).toISOString() : null
+              })
+            ),
+            rubric: parseLines(
+              rubric,
+              ([name, maximumPoints, description = '']) => ({
+                name,
+                maximumPoints: Number(maximumPoints),
+                description
+              })
+            )
+          };
+          if (
+            configuration.rubric.some(
+              (x) =>
+                !x.name ||
+                !Number.isFinite(x.maximumPoints) ||
+                x.maximumPoints <= 0
+            )
+          )
+            throw Error('Informe nome e pontuação positiva em cada critério.');
+          setError('');
+          if (
+            await onSave({
+              title: v.title,
+              instructions: v.instructions,
+              configuration
+            })
+          )
+            form.reset();
+        } catch (err) {
+          setError(err.message);
+        }
+      }}
+    >
+      {guided && (
+        <>
+          <ol className="teacher-steps" aria-label="Etapas de criação">
+            {steps.map((label, i) => (
+              <li key={label} aria-current={step === i ? 'step' : undefined}>
+                <button
+                  type="button"
+                  disabled={pending || i > step}
+                  onClick={() => {
+                    if (i <= step) goStep(i);
+                  }}
+                  aria-disabled={i > step}
+                >
+                  <span>{i + 1}</span>
+                  {label}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <h3 ref={stepHeading} tabIndex={-1}>
+            {steps[step]}
+          </h3>
+        </>
+      )}
+      <fieldset data-author-step="0" hidden={guided && step !== 0}>
+        <legend className="sr-only">Identificação da atividade</legend>
+        <label>
+          Tipo de atividade
+          <select
+            aria-label="Tipo de atividade"
+            value={type}
+            onChange={(e) => setType(e.target.value)}
+            disabled={pending}
+          >
+            <option value="coding_exercise">Exercício de programação</option>
+            <option value="software_project">Projeto completo</option>
+          </select>
+        </label>
+        <label>
+          Título da atividade
+          <input
+            name="title"
+            defaultValue={initial.title || ''}
+            required
+            maxLength={160}
+          />
+        </label>
+        {field('description', 'Descrição', true)}
+      </fieldset>
+      <fieldset data-author-step="1" hidden={guided && step !== 1}>
+        <legend className="sr-only">Conteúdo da atividade</legend>
+        <label>
+          Orientações
+          <textarea
+            name="instructions"
+            defaultValue={initial.instructions || ''}
+            required
+            rows={4}
+            maxLength={10000}
+          />
+        </label>
+        {project ? (
+          <>
+            {field('requirements', 'Requisitos funcionais', true)}
+            {field('technologies', 'Tecnologias recomendadas')}
+            {field('deliverables', 'Entregáveis obrigatórios', true)}
+            <label>
+              Marcos — um por linha: nome | descrição | prazo opcional
+              <textarea
+                name="milestones"
+                rows={3}
+                defaultValue={
+                  initial.configuration?.milestones
+                    ?.map(
+                      (m) =>
+                        `${m.name} | ${m.description} | ${m.deadline || ''}`
+                    )
+                    .join('\n') || ''
+                }
+              />
+            </label>
+          </>
+        ) : (
+          <>
+            <label>
+              Linguagem
+              <select
+                name="language"
+                defaultValue={initial.configuration?.language || 'javascript'}
+              >
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+                <option value="java">Java</option>
+                <option value="plaintext">Outra (revisão de texto)</option>
+              </select>
+            </label>
+            {field('starterCode', 'Código inicial', true)}
+            {field('examples', 'Exemplos públicos de entrada e saída', true)}
+            {field('expectedBehavior', 'Comportamento esperado', true)}
+          </>
+        )}
+      </fieldset>
+      <fieldset data-author-step="2" hidden={guided && step !== 2}>
+        <legend className="sr-only">Prazo e avaliação</legend>
+        <label>
+          Prazo (horário local)
+          <input
+            name="deadline"
+            type="datetime-local"
+            defaultValue={
+              initial.configuration?.deadline
+                ? new Date(
+                    new Date(initial.configuration.deadline).getTime() -
+                      new Date(
+                        initial.configuration.deadline
+                      ).getTimezoneOffset() *
+                        60000
+                  )
+                    .toISOString()
+                    .slice(0, 16)
+                : ''
+            }
+          />
+        </label>
+        <label>
+          Reutilizar rubrica de uma atividade
+          <select
+            defaultValue=""
+            onChange={(e) => {
+              const c = assignments.find(
+                (a) => a.assignmentId === e.target.value
+              )?.configuration;
+              if (c)
+                setRubric(
+                  c.rubric
+                    .map(
+                      (r) => `${r.name} | ${r.maximumPoints} | ${r.description}`
+                    )
+                    .join('\n')
+                );
+            }}
+          >
+            <option value="">Selecionar atividade</option>
+            {assignments
+              .filter((a) => a.configuration?.rubric?.length)
+              .map((a) => (
+                <option key={a.assignmentId} value={a.assignmentId}>
+                  {a.title}
+                </option>
+              ))}
+          </select>
+        </label>
+        <label>
+          Rubrica — um critério por linha: nome | pontos máximos | descrição
+          <textarea
+            value={rubric}
+            onChange={(e) => setRubric(e.target.value)}
+            rows={4}
+          />
+        </label>
+        <p className="muted">
+          Revisão humana. Pontos com até duas casas decimais. Feedback fica
+          privado até a publicação.
+        </p>
+      </fieldset>
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+      <div className="teacher-author-actions">
+        {guided && step > 0 && (
+          <button
+            type="button"
+            className="button quiet"
+            disabled={pending}
+            onClick={() => goStep(step - 1)}
+          >
+            Voltar
+          </button>
+        )}
+        {guided && step < 2 ? (
+          <button
+            type="button"
+            className="button primary"
+            disabled={pending}
+            onClick={(e) => {
+              e.preventDefault();
+              goStep(step + 1);
+            }}
+          >
+            Continuar
+          </button>
+        ) : (
+          <button
+            key="save"
+            type="submit"
+            className="button secondary"
+            disabled={pending}
+          >
+            Salvar rascunho
+          </button>
+        )}
+      </div>
+    </form>
+  );
+}
+export function AssignmentBrief({ assignment }) {
+  const c = assignment.configuration;
+  if (!c) return null;
+  return (
+    <section className="assignment-brief">
+      <p className="kicker">
+        {c.type === 'software_project'
+          ? 'Projeto completo'
+          : 'Exercício de programação'}
+        {c.language && c.type !== 'software_project' ? ` · ${c.language}` : ''}
+      </p>
+      {c.description && <p className="instruction-text">{c.description}</p>}
+      {c.deadline && (
+        <p>Prazo: {new Date(c.deadline).toLocaleString('pt-BR')}</p>
+      )}
+      {[
+        ['requirements', 'Requisitos'],
+        ['technologies', 'Tecnologias recomendadas'],
+        ['deliverables', 'Entregáveis'],
+        ['examples', 'Exemplos públicos'],
+        ['expectedBehavior', 'Comportamento esperado']
+      ].map(([k, label]) =>
+        c[k] ? (
+          <section key={k}>
+            <h4>{label}</h4>
+            <p className="instruction-text">{c[k]}</p>
+          </section>
+        ) : null
+      )}
+      {c.rubric?.length > 0 && (
+        <section>
+          <h4>Critérios de avaliação</h4>
+          <ul>
+            {c.rubric.map((r) => (
+              <li key={r.name}>
+                {r.name}: até {r.maximumPoints} pontos. {r.description}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </section>
+  );
+}
+export function Delivery({ body, project = false }) {
+  if (!project) return <pre className="solution-text">{body}</pre>;
+  let d;
+  try {
+    d = JSON.parse(body);
+  } catch {
+    return <pre className="solution-text">{body}</pre>;
+  }
+  // Defense in depth: only canonical public HTTPS repository links become anchors.
+  const safe =
+    /^https:\/\/(github\.com|gitlab\.com|bitbucket\.org)\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(
+      d.repositoryUrl
+    );
+  return (
+    <section>
+      <p>
+        {safe ? (
+          <a href={d.repositoryUrl} target="_blank" rel="noopener noreferrer">
+            {d.repositoryUrl}
+          </a>
+        ) : (
+          String(d.repositoryUrl)
+        )}
+      </p>
+      <p>
+        Branch ou commit: <code>{String(d.reference)}</code>
+      </p>
+      <p className="instruction-text">{String(d.notes || '')}</p>
+      <p className="instruction-text">{String(d.deliverables || '')}</p>
+      <p className="muted">
+        Referência declarada pelo aluno; propriedade e existência do commit não
+        verificadas. Nenhum repositório foi clonado ou executado.
+      </p>
+    </section>
+  );
+}
+export function Grade({ assessment }) {
+  return assessment ? (
+    <section className="feedback">
+      <h4>
+        Resultado: {assessment.totalPoints} / {assessment.maximumPoints} pontos
+      </h4>
+      <ul>
+        {assessment.criteria.map((c) => (
+          <li key={c.name}>
+            {c.name}: {c.awardedPoints} / {c.maximumPoints}. {c.feedback}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : null;
+}
+export function StudentWork({ detail, pending, onSubmit, onDraft }) {
+  const c =
+      (detail.submission ? detail.configuration : null) ||
+      detail.assignment.configuration ||
+      {},
+    project = c.type === 'software_project';
+  const [body, setBody] = useState(detail.draft?.body || c.starterCode || '');
+  const [milestones, setMilestones] = useState(
+    detail.draft?.milestones ||
+      c.milestones?.map(() => ({ completed: false, reference: '' })) ||
+      []
+  );
+  const [repo, setRepo] = useState(() => {
+    try {
+      return JSON.parse(detail.draft?.body || '{}');
+    } catch {
+      return {};
+    }
+  });
+  const payload = project
+    ? JSON.stringify({
+        repositoryUrl: repo.repositoryUrl || '',
+        reference: repo.reference || '',
+        notes: repo.notes || '',
+        deliverables: repo.deliverables || ''
+      })
+    : body;
+  return (
+    <>
+      <AssignmentBrief assignment={detail.assignment} />
+      <p className="instruction-text">{detail.assignment.instructions}</p>
+      {project && (
+        <section>
+          <h4>Progresso declarado pelo aluno</h4>
+          <p className="muted">
+            Marcar um marco não significa aprovação do professor. Salve o
+            rascunho para persistir o progresso.
+          </p>
+          {c.milestones?.map((m, i) => (
+            <div className="milestone" key={m.name}>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={milestones[i]?.completed || false}
+                  disabled={pending}
+                  onChange={(e) =>
+                    setMilestones((ms) =>
+                      ms.map((x, j) =>
+                        i === j ? { ...x, completed: e.target.checked } : x
+                      )
+                    )
+                  }
+                />
+                {m.name}
+              </label>
+              <p>{m.description}</p>
+              {m.deadline && (
+                <p>Prazo: {new Date(m.deadline).toLocaleString('pt-BR')}</p>
+              )}
+              <label>
+                Referência de entrega — {m.name}
+                <input
+                  value={milestones[i]?.reference || ''}
+                  maxLength={500}
+                  onChange={(e) =>
+                    setMilestones((ms) =>
+                      ms.map((x, j) =>
+                        i === j ? { ...x, reference: e.target.value } : x
+                      )
+                    )
+                  }
+                />
+              </label>
+            </div>
+          ))}
+        </section>
+      )}
+      {detail.submission ? (
+        <section>
+          <h4>Solução entregue</h4>
+          <Delivery body={detail.submission.body} project={project} />
+          <p>
+            Entrega persistida · versão {detail.submission.assignmentVersion}
+          </p>
+        </section>
+      ) : (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            onSubmit(payload);
+          }}
+        >
+          {project ? (
+            <>
+              <p className="muted">
+                Desenvolva na IDE de sua preferência. Aceitamos referências
+                HTTPS públicas de GitHub, GitLab e Bitbucket; nenhum acesso
+                OAuth é necessário.
+              </p>
+              {[
+                ['repositoryUrl', 'URL do repositório', 'url'],
+                ['reference', 'Branch ou commit', 'text'],
+                ['notes', 'Notas de entrega', 'text'],
+                ['deliverables', 'Entregáveis apresentados', 'text']
+              ].map(([key, label, type]) => (
+                <label key={key}>
+                  {label}
+                  <input
+                    type={type}
+                    required={['repositoryUrl', 'reference'].includes(key)}
+                    maxLength={key === 'repositoryUrl' ? 500 : 5000}
+                    value={repo[key] || ''}
+                    onChange={(e) =>
+                      setRepo({ ...repo, [key]: e.target.value })
+                    }
+                  />
+                </label>
+              ))}
+            </>
+          ) : (
+            <CodeEditor value={body} onChange={setBody} />
+          )}
+          <div className="actions">
+            <button
+              type="button"
+              className="button secondary"
+              disabled={pending}
+              onClick={() => onDraft(payload, milestones)}
+            >
+              Salvar rascunho e progresso
+            </button>
+            <button
+              className="button primary"
+              disabled={pending || !payload.trim()}
+            >
+              Enviar solução
+            </button>
+          </div>
+          <p className="muted">
+            O texto permanece nesta tela em caso de falha. Salve antes de sair
+            ou recarregar.
+          </p>
+        </form>
+      )}
+      {detail.submission && project && (
+        <button
+          className="button secondary"
+          disabled={pending}
+          onClick={() => onDraft(payload, milestones)}
+        >
+          Salvar progresso declarado
+        </button>
+      )}
+      <section>
+        <h4>Feedback do professor</h4>
+        {detail.feedback ? (
+          <>
+            <p className="instruction-text">{detail.feedback.body}</p>
+            <Grade assessment={detail.feedback.assessment} />
+          </>
+        ) : (
+          <p className="muted">
+            O feedback aparece aqui depois que o professor publicar.
+          </p>
+        )}
+      </section>
+    </>
+  );
+}
+
+export function AssignmentEditor({ assignment, pending, onSave }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <section>
+      <button
+        className="button secondary"
+        type="button"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? 'Fechar edição' : 'Editar atividade / nova versão'}
+      </button>
+      {open && (
+        <AssignmentForm
+          key={assignment.version}
+          initial={assignment}
+          pending={pending}
+          onSave={onSave}
+        />
+      )}
+    </section>
+  );
+}

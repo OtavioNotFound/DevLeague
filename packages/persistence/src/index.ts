@@ -8,3 +8,7 @@ export * from './practice/practice-store.js';
 export * from './execution/execution-job-store.js';
 export * from './execution/match-execution-store.js';
 export * from './matchmaking/ranked-match-factory.js';
+export * from './education/education-store.js';
+
+export { TalentStore } from './talent/talent-store.js';
+export type { TalentActor, TalentScope } from './talent/talent-store.js';
