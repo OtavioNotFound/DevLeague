@@ -823,3 +823,24 @@
     padding-right: 24px;
   }
 }
+.milestone-fields {
+  display: grid;
+  gap: 18px;
+}
+.milestone-fields legend {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+.milestone-author {
+  display: grid;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding-block: 18px;
+}
+.milestone-author label {
+  display: grid;
+  gap: 8px;
+}
+.milestone-author .button {
+  justify-self: start;
+}

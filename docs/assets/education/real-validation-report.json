@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "frontend": "https://dev-league-mino18dkp-otavio-moury-s-projects.vercel.app",
+  "api": "https://devleague-api-pilot.onrender.com",
+  "httpInterception": false,
+  "accounts": "dedicated synthetic adults",
+  "flows": [
+    "hosted-login",
+    "profile-consent",
+    "classroom-enrollment",
+    "exercise-project-publication",
+    "monaco-draft",
+    "milestones-repository-submission",
+    "private-review",
+    "rubric-grade",
+    "published-feedback",
+    "refresh",
+    "signout-signin-persistence",
+    "classroom-isolation",
+    "student-role-denial"
+  ],
+  "viewports": [
+    1440,
+    768,
+    320
+  ],
+  "pageErrors": []
+}

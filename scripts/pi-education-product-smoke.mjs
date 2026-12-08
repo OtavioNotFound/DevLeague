@@ -92,7 +92,13 @@ try {
       await page
         .getByLabel('Entregáveis obrigatórios')
         .fill('Repositório e README.');
-      await page.getByLabel(/Marcos/).fill('Protótipo | Fluxo inicial');
+      await button('Adicionar marco').click();
+      await page
+        .getByLabel('Nome do marco 1', { exact: true })
+        .fill('Protótipo');
+      await page
+        .getByLabel('Descrição do marco 1', { exact: true })
+        .fill('Fluxo inicial');
     }
     await button('Continuar').click();
     await button('Adicionar critério').click();

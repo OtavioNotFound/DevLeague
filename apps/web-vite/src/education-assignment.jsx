@@ -1,5 +1,81 @@
 ﻿import React, { useRef, useState } from 'react';
 import { CodeEditor } from './code-editor.jsx';
+function localDateTime(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 16);
+}
+function MilestoneFields({ value, onChange, disabled }) {
+  function update(index, field, next) {
+    onChange(
+      value.map((milestone, i) =>
+        i === index ? { ...milestone, [field]: next } : milestone
+      )
+    );
+  }
+  return (
+    <fieldset className="milestone-fields">
+      <legend>Etapas do projeto</legend>
+      <p className="muted">
+        Divida a entrega em marcos que o aluno possa acompanhar. O prazo de cada
+        etapa é opcional.
+      </p>
+      {value.map((milestone, index) => (
+        <div className="milestone-author" key={index}>
+          <label>
+            Nome do marco {index + 1}
+            <input
+              value={milestone.name}
+              required
+              maxLength={160}
+              disabled={disabled}
+              onChange={(e) => update(index, 'name', e.target.value)}
+            />
+          </label>
+          <label>
+            Descrição do marco {index + 1}
+            <textarea
+              value={milestone.description}
+              maxLength={5000}
+              rows={3}
+              disabled={disabled}
+              onChange={(e) => update(index, 'description', e.target.value)}
+            />
+          </label>
+          <label>
+            Prazo do marco {index + 1}
+            <input
+              type="datetime-local"
+              value={milestone.deadline}
+              disabled={disabled}
+              onChange={(e) => update(index, 'deadline', e.target.value)}
+            />
+          </label>
+          <button
+            type="button"
+            className="button quiet"
+            disabled={disabled}
+            onClick={() => onChange(value.filter((_, i) => i !== index))}
+          >
+            Remover marco {index + 1}
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="button secondary"
+        disabled={disabled || value.length >= 20}
+        onClick={() =>
+          onChange([...value, { name: '', description: '', deadline: '' }])
+        }
+      >
+        Adicionar marco
+      </button>
+    </fieldset>
+  );
+}
 function RubricFields({ value, onChange, disabled }) {
   const rows = value ? value.split('\n').map((line) => line.split('|')) : [];
   function update(index, column, next) {
@@ -102,6 +178,12 @@ export function AssignmentForm({
     ),
     [error, setError] = useState('');
   const [step, setStep] = useState(0);
+  const [milestones, setMilestones] = useState(() =>
+    (initial.configuration?.milestones || []).map((m) => ({
+      ...m,
+      deadline: localDateTime(m.deadline)
+    }))
+  );
   const formRef = useRef(null);
   const stepHeading = useRef(null);
   const steps = ['Atividade', 'Conteúdo', 'Avaliação'];
@@ -179,14 +261,15 @@ export function AssignmentForm({
             requirements: v.requirements || '',
             technologies: v.technologies || '',
             deliverables: v.deliverables || '',
-            milestones: parseLines(
-              v.milestones,
-              ([name, description = '', deadline = '']) => ({
-                name,
-                description,
-                deadline: deadline ? new Date(deadline).toISOString() : null
-              })
-            ),
+            milestones: project
+              ? milestones.map((m) => ({
+                  name: m.name.trim(),
+                  description: m.description.trim(),
+                  deadline: m.deadline
+                    ? new Date(m.deadline).toISOString()
+                    : null
+                }))
+              : [],
             rubric: parseLines(
               rubric,
               ([name, maximumPoints, description = '']) => ({
@@ -243,7 +326,11 @@ export function AssignmentForm({
           </h3>
         </>
       )}
-      <fieldset data-author-step="0" hidden={guided && step !== 0}>
+      <fieldset
+        data-author-step="0"
+        hidden={guided && step !== 0}
+        disabled={pending}
+      >
         <legend className="sr-only">Identificação da atividade</legend>
         <label>
           Tipo de atividade
@@ -268,7 +355,11 @@ export function AssignmentForm({
         </label>
         {field('description', 'Descrição', true)}
       </fieldset>
-      <fieldset data-author-step="1" hidden={guided && step !== 1}>
+      <fieldset
+        data-author-step="1"
+        hidden={guided && step !== 1}
+        disabled={pending}
+      >
         <legend className="sr-only">Conteúdo da atividade</legend>
         <label>
           Orientações
@@ -285,21 +376,14 @@ export function AssignmentForm({
             {field('requirements', 'Requisitos funcionais', true)}
             {field('technologies', 'Tecnologias recomendadas')}
             {field('deliverables', 'Entregáveis obrigatórios', true)}
-            <label>
-              Marcos — um por linha: nome | descrição | prazo opcional
-              <textarea
-                name="milestones"
-                rows={3}
-                defaultValue={
-                  initial.configuration?.milestones
-                    ?.map(
-                      (m) =>
-                        `${m.name} | ${m.description} | ${m.deadline || ''}`
-                    )
-                    .join('\n') || ''
-                }
-              />
-            </label>
+            <MilestoneFields
+              value={milestones}
+              onChange={(next) => {
+                setMilestones(next);
+                onDirty?.();
+              }}
+              disabled={pending}
+            />
           </>
         ) : (
           <>
@@ -321,7 +405,11 @@ export function AssignmentForm({
           </>
         )}
       </fieldset>
-      <fieldset data-author-step="2" hidden={guided && step !== 2}>
+      <fieldset
+        data-author-step="2"
+        hidden={guided && step !== 2}
+        disabled={pending}
+      >
         <legend className="sr-only">Prazo e avaliação</legend>
         <label>
           Prazo (horário local)
@@ -371,7 +459,14 @@ export function AssignmentForm({
               ))}
           </select>
         </label>
-        <RubricFields value={rubric} onChange={setRubric} disabled={pending} />
+        <RubricFields
+          value={rubric}
+          onChange={(next) => {
+            setRubric(next);
+            onDirty?.();
+          }}
+          disabled={pending}
+        />
         <p className="muted">
           Revisão humana. Pontos com até duas casas decimais. Feedback fica
           privado até a publicação.

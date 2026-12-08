@@ -476,110 +476,114 @@ function RemoteWorkspace({ auth }) {
       await loadClass();
       await loadAssignment();
     }, message);
-  const assignmentDetail = selected ? (
-    <article className="assignment-detail" id="education-work">
-      <h3>{selected.title}</h3>
-      {teacher && <AssignmentBrief assignment={selected} />}
-      {teacher ? (
-        <>
-          <p className="instruction-text">{selected.instructions}</p>
-          {!selected.publishedAt && (
-            <button
-              className="button primary"
-              disabled={pending}
-              onClick={() =>
+  const assignmentDetail = (reviewing = false) =>
+    selected ? (
+      <article className="assignment-detail" id="education-work">
+        <h3>{selected.title}</h3>
+        {teacher ? (
+          <>
+            <details open={!reviewing} className="assignment-context">
+              <summary>Enunciado e configuração da atividade</summary>
+              <AssignmentBrief assignment={selected} />
+              <p className="instruction-text">{selected.instructions}</p>
+              {!selected.publishedAt && (
+                <button
+                  className="button primary"
+                  disabled={pending}
+                  onClick={() =>
+                    mutate(
+                      () => api.publish(assignmentScope, selected.version),
+                      'Atividade publicada para os alunos matriculados.'
+                    )
+                  }
+                >
+                  Publicar atividade
+                </button>
+              )}
+              <AssignmentEditor
+                key={selected.assignmentId + selected.version}
+                assignment={selected}
+                pending={pending}
+                onSave={(content) =>
+                  mutate(
+                    () =>
+                      api.saveAssignmentDraft(
+                        assignmentScope,
+                        selected.publishedAt
+                          ? selected.version + 1
+                          : selected.version,
+                        content
+                      ),
+                    'Versão em rascunho salva.'
+                  )
+                }
+              />
+            </details>
+            <h4 id="education-reviews">Entregas para revisão</h4>
+            {!reviews.length && (
+              <p className="muted">Nenhuma entrega recebida.</p>
+            )}
+            <ReviewQueue
+              reviews={reviews.map((r) => ({
+                ...r,
+                configuration:
+                  r.configuration ??
+                  assignments.find(
+                    (a) =>
+                      a.assignmentId === aid &&
+                      a.version === r.submission.assignmentVersion
+                  )?.configuration
+              }))}
+              pending={pending}
+              onSave={(studentId, body, scores) =>
                 mutate(
-                  () => api.publish(assignmentScope, selected.version),
-                  'Atividade publicada para os alunos matriculados.'
+                  () =>
+                    api.saveFeedback(assignmentScope, studentId, body, scores),
+                  'Rascunho de feedback salvo.'
                 )
               }
-            >
-              Publicar atividade
-            </button>
-          )}
-          <AssignmentEditor
-            key={selected.assignmentId + selected.version}
-            assignment={selected}
+              onPublish={(studentId) =>
+                mutate(
+                  () => api.publishFeedback(assignmentScope, studentId),
+                  'Feedback publicado para o aluno.'
+                )
+              }
+            />
+          </>
+        ) : assignmentData ? (
+          <StudentWork
+            key={aid}
+            detail={assignmentData}
             pending={pending}
-            onSave={(content) =>
+            onDraft={(body, milestones) =>
               mutate(
                 () =>
-                  api.saveAssignmentDraft(
+                  api.saveStudentDraft(
                     assignmentScope,
-                    selected.publishedAt
-                      ? selected.version + 1
-                      : selected.version,
-                    content
+                    assignmentData.assignment.version,
+                    body,
+                    milestones
                   ),
-                'Versão em rascunho salva.'
+                'Rascunho e progresso salvos.'
               )
             }
-          />
-          <h4 id="education-reviews">Entregas para revisão</h4>
-          {!reviews.length && (
-            <p className="muted">Nenhuma entrega recebida.</p>
-          )}
-          <ReviewQueue
-            reviews={reviews.map((r) => ({
-              ...r,
-              configuration:
-                r.configuration ??
-                assignments.find(
-                  (a) =>
-                    a.assignmentId === aid &&
-                    a.version === r.submission.assignmentVersion
-                )?.configuration
-            }))}
-            pending={pending}
-            onSave={(studentId, body, scores) =>
+            onSubmit={(body) =>
               mutate(
                 () =>
-                  api.saveFeedback(assignmentScope, studentId, body, scores),
-                'Rascunho de feedback salvo.'
-              )
-            }
-            onPublish={(studentId) =>
-              mutate(
-                () => api.publishFeedback(assignmentScope, studentId),
-                'Feedback publicado para o aluno.'
+                  api.submit(
+                    assignmentScope,
+                    assignmentData.assignment.version,
+                    body
+                  ),
+                'Solução recebida e persistida.'
               )
             }
           />
-        </>
-      ) : assignmentData ? (
-        <StudentWork
-          key={aid}
-          detail={assignmentData}
-          pending={pending}
-          onDraft={(body, milestones) =>
-            mutate(
-              () =>
-                api.saveStudentDraft(
-                  assignmentScope,
-                  assignmentData.assignment.version,
-                  body,
-                  milestones
-                ),
-              'Rascunho e progresso salvos.'
-            )
-          }
-          onSubmit={(body) =>
-            mutate(
-              () =>
-                api.submit(
-                  assignmentScope,
-                  assignmentData.assignment.version,
-                  body
-                ),
-              'Solução recebida e persistida.'
-            )
-          }
-        />
-      ) : (
-        <p role="status">Carregando a atividade…</p>
-      )}
-    </article>
-  ) : null;
+        ) : (
+          <p role="status">Carregando a atividade…</p>
+        )}
+      </article>
+    ) : null;
   if (teacher)
     return (
       <TeacherWorkspace
@@ -656,7 +660,7 @@ function RemoteWorkspace({ auth }) {
           />
         }
       >
-        {assignmentDetail}
+        {(view) => assignmentDetail(view === 'reviews')}
       </TeacherWorkspace>
     );
   return (
@@ -691,7 +695,7 @@ function RemoteWorkspace({ auth }) {
         }, 'Sessão encerrada.')
       }
     >
-      {assignmentDetail}
+      {assignmentDetail()}
     </StudentWorkspace>
   );
 }

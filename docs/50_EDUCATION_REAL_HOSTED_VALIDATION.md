@@ -1,0 +1,92 @@
+﻿# 50 — Jornada Education hospedada real — 08/12/2026
+
+## Ambiente e contas
+
+Foram criadas duas contas adultas sintéticas dedicadas pelo Supabase Auth Admin
+oficial, com confirmação administrativa por usuário e senhas aleatórias de 32 bytes.
+A configuração global de confirmação de e-mail foi preservada. Nenhuma conta pessoal
+foi alterada. A identificação e as senhas ficam somente no .env ignorado, nos campos
+TEST_TEACHER_EMAIL/PASSWORD e TEST_STUDENT_EMAIL/PASSWORD.
+
+SUPABASE_TEST_ADMIN_KEY também fica somente no .env. A chave fornecida na conversa
+precisa ser rotacionada após o uso. A senha temporária do PostgreSQL continua sujeita
+à rotação coordenada do ambiente local e Render. Nenhuma dessas chaves foi enviada
+ao frontend, repositório, captura ou relatório de teste.
+
+O teste usa o Preview Vercel de hosting/render-pilot, o Render Free existente e
+Supabase Auth/PostgreSQL reais. O acesso ao Preview protegido foi feito com link
+temporário oficial de compartilhamento, salvo em TEST_HOSTED_SHARE_URL no .env.
+Não houve interceptação ou substituição de respostas HTTP.
+
+Os perfis e os consentimentos foram concluídos na interface. A organização dedicada
+e os vínculos TEACHER/STUDENT foram inseridos pelo operador, conforme documento 32.
+Não existe endpoint público que conceda papéis. Esse provisionamento usa transação
+aditiva e restringe as contas aos identificadores dos dois usuários de teste.
+Matrícula em turma ocorreu pela UI e pela API existente.
+
+## Primeira validação hospedada
+
+No Preview do commit 1ec9e3e passaram
+
+- Login real dos dois usuários, perfil, declaração de adulto e consentimentos.
+- Criação de turma pelo professor e matrícula do aluno.
+- Criação/publicação de exercício com rubrica e projeto com marco.
+- Monaco real, rascunho de exercício recuperado após recarga e entrega.
+- Progresso de projeto recuperado após recarga, referência de repositório e entrega.
+- Rubrica, comentário por critério, feedback privado oculto para o aluno e publicação.
+- Resultado de 8,5/10 para exercício e projeto, visível após novo login.
+- Novo login de professor e aluno usando autenticação real Supabase.
+- Turma de isolamento existente acessível ao professor e recusada ao aluno sem matrícula.
+- Recusa ao aluno de consulta à fila de entregas e de criação de turma, HTTP 404.
+- Recusa de acesso sem token ao workspace, HTTP 401.
+- Tela do aluno sem overflow em 1440, 768 e 320 px, sem pageerrors.
+
+Dados sintéticos criados permanecem na organização E2E. Não foram apagados registros,
+executadas migrations ou alterados schema, políticas de auth e tenant isolation.
+
+## Refinamentos seguintes
+
+- Autoria dos marcos por campos de nome, descrição e prazo local, com até 20 marcos,
+  preservando payload, prazos ISO e edição de configurações antigas.
+- Inclusão/remoção de marco e critério agora marcam o formulário como alterado,
+  ativando a confirmação de descarte já existente.
+- Campos da autoria ficam desabilitados durante a gravação, protegendo alterações
+  feitas enquanto a solicitação está em andamento.
+- Em Correções, o enunciado/configuração fica recolhido, acessível por summary nativo.
+  A entrega e a rubrica recebem prioridade. Em Atividades, o conteúdo permanece aberto.
+
+Componentes existentes foram reutilizados. JavaScript/React/Vite e tokens aprovados
+foram preservados. Skill React best practices aplicada. As demais skills de design
+solicitadas continuam indisponíveis no catálogo desta sessão. Playwright foi usado
+pela dependência existente. A skill access-protected-vercel-deployment orientou o
+acesso ao Preview. Referências de design continuam as documentadas em 44 e 48.
+
+## Reproduzir
+
+Com os valores privados já preenchidos no .env e Node 24/pnpm 11.16
+
+    pnpm --filter devleague --filter @devleague/web-vite --filter @devleague/persistence... install --frozen-lockfile
+    node scripts/pi-real-accounts.mjs
+    node scripts/pi-real-education-smoke.mjs
+
+O script de contas reutiliza somente usuários marcados como education-e2e. Se a senha
+local estiver ausente, ele interrompe o processo para recuperação oficial da conta.
+A jornada real é opt-in, escreve dados sintéticos no projeto de desenvolvimento e
+não faz parte dos testes unitários. Cada execução cria atividades/uma turma de
+isolamento próprias e mantém os dados anteriores. Não executar em produção.
+
+Para outra máquina, obtenha as credenciais pelo mecanismo seguro de sua escolha ou
+recupere as contas pela administração oficial. Não comite o .env nem sessões.
+O link de Preview expira e precisa ser renovado pelo conector oficial quando necessário.
+
+## Evidência
+
+output/playwright/education-real/report.json registra resultado e cobertura.
+teacher-review.png e student-grade.png são capturas da integração hospedada real.
+student-real-1440/768/320.png registra a tela hospedada do aluno.
+Os scripts de contrato com HTTP interceptado continuam separados e identificados.
+A evidência real não depende deles.
+
+Lint, build, 12 testes unitários e os smokes locais de demonstração/contrato passaram
+após os refinamentos. O aviso de chunks grandes do Monaco/bundle permanece.
+A validação do novo Preview será registrada após a sincronização deste incremento.

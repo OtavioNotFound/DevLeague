@@ -495,7 +495,11 @@ export function TeacherWorkspace({
                       aria-label="Detalhe da atividade"
                     >
                       {hasSelected ? (
-                        children
+                        typeof children === 'function' ? (
+                          children(view)
+                        ) : (
+                          children
+                        )
                       ) : (
                         <div className="teacher-empty">
                           <h3>Escolha uma atividade.</h3>

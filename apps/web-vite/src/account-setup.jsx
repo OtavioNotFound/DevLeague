@@ -207,7 +207,8 @@ export function AccountSetup({ auth, user, children }) {
             <p className="muted">
               No piloto Education atual, código e referências são revisados por
               pessoas. Judge e ranked permanecem bloqueados. Os dados da
-              aplicação ficam no banco local; a identidade usa Supabase Auth.
+              aplicação ficam no banco de desenvolvimento configurado para o
+              piloto; a identidade usa Supabase Auth.
             </p>
           </details>
           {me.eligibility.reasons.includes('EMAIL_NOT_VERIFIED') && (
