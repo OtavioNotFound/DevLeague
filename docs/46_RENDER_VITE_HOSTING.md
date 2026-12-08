@@ -69,14 +69,37 @@ em `127.0.0.1`, com nome terminado em `_test`; nunca use `DATABASE_URL` remoto
 nesse smoke test. Integrações sem `TEST_DATABASE_URL`/`TEST_REDIS_URL` são
 SKIP, não PASS. Para desenvolver a interface: `pnpm dev:pi`.
 
-## Status registrado
+## Validação hospedada — 08/12/2026
 
-- Configuração frontend-only da Vercel dry-run validada antes da publicação.
-- Render e Vercel hospedados precisam ser verificados após o deploy deste
-  branch. Um build verde não comprova readiness, conectividade do banco ou
-  workflow autenticado.
-- Endpoints a conferir: `/api/v1/health`, `/api/v1/health/ready` e
-  `/api/v1/me` (sem token deve negar acesso, normalmente 401).
-- Supabase Auth e fluxos Educação devem ser testados com contas sintéticas
-  autorizadas; não registrar credenciais pessoais neste repositório.
+Commit `e10cc001` foi publicado apenas em `hosting/render-pilot`. O Preview
+Vercel correspondente ficou READY em
+`https://dev-league-kzmxsvr4c-otavio-moury-s-projects.vercel.app`; a página
+`/education` e uma atualização direta da rota responderam HTTP 200. A proteção
+SSO foi mantida. Build Vite remoto completou; aviso de chunks Monaco acima de
+500 kB permanece.
+
+O deployment Render `dep-dcc3cqd9fdbs73bftovg` ficou live, com build e suíte da
+API aprovados (15 arquivos, 73 testes). O teste hospedado confirmou:
+
+- `/api/v1/health`: HTTP 200.
+- `/api/v1/me` sem token: HTTP 401, como esperado.
+- `/api/v1/health/ready`: HTTP 503, dependência `postgres`, razão genérica
+  `connection_failed`.
+
+Assim, o frontend, proxy Vercel→Render e autenticação negativa estão verificados;
+conectividade do Render ao banco, login Supabase e workflows persistentes ainda
+não estão aprovados. O serviço iniciou corretamente e montou as rotas. O
+`DATABASE_URL` atual usa o endpoint direto Supabase; o erro detalhado de socket
+é ocultado intencionalmente pela API. A causa específica ainda não foi provada.
+Como orientação, a documentação do Supabase recomenda Shared Pooler em modo
+Session para redes IPv4-only; copie host, usuário e conexão completos no botão
+Connect do projeto, sem compor o hostname manualmente. Não habilitar add-on IPv4
+pago. Depois de atualizar `DATABASE_URL` no Render e fazer Save and Deploy,
+repetir readiness. Rotacionar a senha temporária ao concluir.
+
+Playwright/Chromium local não conseguiu entrar no Preview: o browser local
+recebeu a página de login SSO. Acesso via Playwright também não ficou disponível
+pelo host CUA. O MCP Vercel autorizado confirmou status HTTP/HTML e proxy, mas
+não substitui verificação visual de navegador nem o fluxo autenticado. Não foram
+usadas contas reais/sintéticas para login ou escrita no banco hospedado.
 
