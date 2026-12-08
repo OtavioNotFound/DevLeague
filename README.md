@@ -140,3 +140,11 @@ Não há backend institucional, matrícula ou persistência neste incremento.
 
 Inicie com `pnpm dev:web` e abra `http://localhost:3000/schools`.
 Veja [o escopo e a validação](docs/27_ESCOLAS_FRONTEND_2026_12_04.md).
+
+## Ambiente e direção de frontend — dezembro de 2026
+
+Consulte [o setup e os resultados de verificação](docs/29_ENVIRONMENT_SETUP.md),
+[as instruções para agentes](AGENTS.md) e [a avaliação de migração](docs/28_FRONTEND_MIGRATION_ASSESSMENT.md).
+A preferência atual é HTML/CSS/JavaScript sem React/Next.js. O aplicativo existente
+permanece operacional enquanto decisões de roteamento, assets e hospedagem aguardam
+aprovação; esta avaliação ainda não altera a stack descrita no histórico acima.

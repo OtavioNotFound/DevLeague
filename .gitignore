@@ -11,3 +11,5 @@ coverage/
 *.tsbuildinfo
 .pnpm-debug.log
 .taste-skill/
+playwright-report/
+test-results/
