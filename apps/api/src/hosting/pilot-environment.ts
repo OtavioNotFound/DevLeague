@@ -8,16 +8,21 @@ const competitiveGates = [
   'RANKED_MATCHMAKING_ENABLED'
 ] as const;
 
+export function isAuthorizedHostedPilot(env: NodeJS.ProcessEnv = process.env): boolean {
+  if (env.DEVLEAGUE_HOSTED_PILOT !== 'true') return false;
+  if (env.VERCEL === '1') return env.VERCEL_ENV === 'preview' && env.RENDER !== 'true';
+  return env.RENDER === 'true' &&
+    env.DEVLEAGUE_RENDER_PILOT === 'true' &&
+    env.RENDER_GIT_BRANCH === 'hosting/render-pilot' &&
+    env.RENDER_SERVICE_TYPE === 'web';
+}
+
 export function assertHostedPilotEnvironment(
   env: NodeJS.ProcessEnv = process.env,
   workingDirectory: string = process.cwd()
 ): void {
-  if (
-    env.VERCEL !== '1' ||
-    env.VERCEL_ENV !== 'preview' ||
-    env.DEVLEAGUE_HOSTED_PILOT !== 'true'
-  ) {
-    throw new Error('Only the authorized Vercel preview pilot may start this entrypoint.');
+  if (!isAuthorizedHostedPilot(env)) {
+    throw new Error('Only the authorized development hosted pilot may start this entrypoint.');
   }
 
   for (const name of competitiveGates) {
