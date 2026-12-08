@@ -135,3 +135,9 @@ O commit foi tentado e bloqueado pela ausência de user.name/user.email nesta m�
 HEAD continua 441f01a7aadde086b81fa01e3e4468e57aa9a610. A identidade de autoria precisa
 ser configurada pelo proprietário. Nenhum push ocorreu. Capturas são artefatos locais
 ignorados pelo Git.
+
+## Continuação em 08/12/2026
+
+O shell, navegação, overview, lista pesquisável de alunos e fila de revisão passaram
+para componentes compartilhados. Consulte docs/49_EDUCATION_SHARED_INTEGRATION.md
+para o estado atual da integração e a recuperação do PostgreSQL no Render.

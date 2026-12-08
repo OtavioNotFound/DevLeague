@@ -354,3 +354,45 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.review-split {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.7fr) minmax(0, 2fr);
+  gap: 24px;
+}
+.review-selected {
+  min-width: 0;
+}
+.review-split .edu-list button[aria-current='true'] {
+  background: var(--surface-2);
+  box-shadow: inset 2px 0 var(--accent);
+}
+.review-workspace {
+  margin-top: 24px;
+}
+.review-workspace .submission-review {
+  border: 0;
+  margin-top: 0;
+  padding: 0;
+}
+@media (max-width: 900px) {
+  .review-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.classroom-roster label {
+  display: grid;
+  gap: 8px;
+  margin-block: 18px;
+}
+.classroom-roster code {
+  overflow-wrap: anywhere;
+}
+.edu-product .review-workspace input,
+.edu-product .classroom-roster input {
+  width: 100%;
+}
+.edu-product details > summary {
+  cursor: pointer;
+  padding-block: 16px;
+  color: var(--muted);
+}

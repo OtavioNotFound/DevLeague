@@ -1,3 +1,5 @@
+﻿import { StudentWorkspace } from './education-student.jsx';
+import { ReviewQueue } from './education-review.jsx';
 import { TeacherWorkspace } from './teacher-workspace.jsx';
 import { AccountSetup } from './account-setup.jsx';
 import React, {
@@ -11,11 +13,8 @@ import { createEducationApi, errorMessage } from './education-api.js';
 import { getAuthClient } from './session.js';
 import {
   AssignmentEditor,
-  AssignmentForm,
   AssignmentBrief,
-  StudentWork,
-  Delivery,
-  Grade
+  StudentWork
 } from './education-assignment.jsx';
 
 export function ActionForm({ fields, submit, onSave, disabled = false }) {
@@ -520,43 +519,32 @@ function RemoteWorkspace({ auth }) {
           {!reviews.length && (
             <p className="muted">Nenhuma entrega recebida.</p>
           )}
-          {reviews.map((r) => (
-            <Review
-              key={r.submission.studentId + String(r.feedback?.releasedAt)}
-              review={r}
-              configuration={
+          <ReviewQueue
+            reviews={reviews.map((r) => ({
+              ...r,
+              configuration:
                 r.configuration ??
                 assignments.find(
                   (a) =>
                     a.assignmentId === aid &&
                     a.version === r.submission.assignmentVersion
                 )?.configuration
-              }
-              pending={pending}
-              onSave={(body, scores) =>
-                mutate(
-                  () =>
-                    api.saveFeedback(
-                      assignmentScope,
-                      r.submission.studentId,
-                      body,
-                      scores
-                    ),
-                  'Rascunho de feedback salvo.'
-                )
-              }
-              onPublish={() =>
-                mutate(
-                  () =>
-                    api.publishFeedback(
-                      assignmentScope,
-                      r.submission.studentId
-                    ),
-                  'Feedback publicado para o aluno.'
-                )
-              }
-            />
-          ))}
+            }))}
+            pending={pending}
+            onSave={(studentId, body, scores) =>
+              mutate(
+                () =>
+                  api.saveFeedback(assignmentScope, studentId, body, scores),
+                'Rascunho de feedback salvo.'
+              )
+            }
+            onPublish={(studentId) =>
+              mutate(
+                () => api.publishFeedback(assignmentScope, studentId),
+                'Feedback publicado para o aluno.'
+              )
+            }
+          />
         </>
       ) : assignmentData ? (
         <StudentWork
@@ -672,404 +660,38 @@ function RemoteWorkspace({ auth }) {
       </TeacherWorkspace>
     );
   return (
-    <div aria-busy={pending}>
-      <header className="workspace-bar">
-        <div>
-          <strong>{me?.username ?? 'Conta do piloto'}</strong>
-          <p className="muted">
-            Seu ID para matrícula: <code>{me?.id}</code>
-          </p>
-        </div>
-        <div className="actions">
-          <button
-            className="button secondary"
-            disabled={pending}
-            onClick={() =>
-              run(async () => {
-                await refreshWorkspace();
-                await loadClass();
-                await loadAssignment();
-              }, 'Dados atualizados da API.')
-            }
-          >
-            Atualizar dados
-          </button>
-          <button
-            className="button quiet"
-            disabled={pending}
-            onClick={() =>
-              run(async () => {
-                const { error } = await auth.auth.signOut({ scope: 'local' });
-                if (error) throw error;
-              }, 'Sessão encerrada.')
-            }
-          >
-            Sair
-          </button>
-        </div>
-      </header>
-      <p role="status" className="status">
-        {pending ? 'Consultando a API…' : notice}
-      </p>
-      <p role="alert" className="connected-error">
-        {error}
-      </p>
-      {workspace && !membership && (
-        <section className="auth-panel">
-          <h2>Nenhum vínculo disponível</h2>
-          <p>
-            Seu cadastro está autenticado. O operador do piloto precisa vincular
-            sua conta a uma organização como professor ou aluno.
-          </p>
-        </section>
-      )}
-      {membership && (
-        <>
-          <nav className="education-nav" aria-label="Navegação de Education">
-            <a href="#education-overview">Visão geral</a>
-            <a href="#education-classrooms">
-              {teacher ? 'Turmas' : 'Minhas turmas'}
-            </a>
-            <a href="#education-assignments">Atividades e exercícios</a>
-            <a href="#education-work">
-              {teacher
-                ? 'Entregas e feedback'
-                : 'Projetos, entregas e feedback'}
-            </a>
-          </nav>
-          <label id="education-overview" className="organization-select">
-            Organização
-            <select
-              value={membership.organizationId}
-              disabled={pending}
-              onChange={(e) => {
-                setOrganization(e.target.value);
-                setClassroom('');
-                setError('');
-              }}
-            >
-              {workspace.memberships.map((m) => (
-                <option key={m.organizationId} value={m.organizationId}>
-                  {m.name} · {m.role === 'TEACHER' ? 'Professor' : 'Aluno'}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div className="workspace">
-            <aside className="classroom-index" id="education-classrooms">
-              <h2>Turmas</h2>
-              {teacher && (
-                <ActionForm
-                  submit="Criar turma"
-                  disabled={pending}
-                  fields={[{ name: 'name', label: 'Nome da turma' }]}
-                  onSave={(v) =>
-                    run(async () => {
-                      const c = await api.createClassroom(org, v.name);
-                      await refreshWorkspace();
-                      setClassroom(c.classroomId);
-                    }, 'Turma criada e persistida.')
-                  }
-                />
-              )}
-              {membership.classrooms.length ? (
-                <ul className="index-list">
-                  {membership.classrooms.map((c) => (
-                    <li key={c.classroomId}>
-                      <button
-                        disabled={pending}
-                        aria-current={
-                          cls === c.classroomId ? 'true' : undefined
-                        }
-                        onClick={() => {
-                          setClassroom(c.classroomId);
-                          setError('');
-                        }}
-                      >
-                        {c.name}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="muted">
-                  {teacher
-                    ? 'Crie sua primeira turma.'
-                    : 'Aguardando matrícula pelo professor.'}
-                </p>
-              )}
-            </aside>
-            <section className="workspace-content">
-              {scope && (
-                <>
-                  <h2>{selectedClass.name}</h2>
-                  <p className="kicker">
-                    {teacher ? 'Professor responsável' : 'Aluno matriculado'} ·
-                    dados da API
-                  </p>
-                  {teacher && (
-                    <details>
-                      <summary>Matricular aluno</summary>
-                      <p className="muted">
-                        O aluno deve ter cadastro e vínculo STUDENT nesta
-                        organização.
-                      </p>
-                      <ActionForm
-                        submit="Matricular aluno"
-                        disabled={pending}
-                        fields={[
-                          {
-                            name: 'studentId',
-                            label: 'ID do aluno',
-                            maxLength: 36
-                          }
-                        ]}
-                        onSave={(v) =>
-                          mutate(
-                            () => api.enroll(scope, v.studentId),
-                            'Matrícula registrada.'
-                          )
-                        }
-                      />
-                      <p>
-                        {classData?.enrollments?.length ?? 0} matrícula(s) nesta
-                        turma.
-                      </p>
-                    </details>
-                  )}
-                  {teacher && (
-                    <details>
-                      <summary>Criar atividade</summary>
-                      <AssignmentForm
-                        pending={pending}
-                        assignments={assignments}
-                        onSave={(v) =>
-                          run(async () => {
-                            const a = await api.createAssignment(scope, v);
-                            await loadClass();
-                            setAssignment(a.assignmentId);
-                          }, 'Rascunho salvo na API.')
-                        }
-                      />
-                    </details>
-                  )}
-                  {teacher && classData?.projectProgress?.length > 0 && (
-                    <details>
-                      <summary>Progresso dos projetos</summary>
-                      <p className="muted">
-                        Conclusão declarada pelo aluno; não verificada pelo
-                        professor.
-                      </p>
-                      {classData.projectProgress.map((p) => (
-                        <section key={p.studentId + p.assignmentId + p.version}>
-                          <h4>
-                            Aluno {p.studentId} · versão {p.version}
-                          </h4>
-                          <ul>
-                            {p.milestones.map((m, i) => (
-                              <li key={i}>
-                                Marco {i + 1}:{' '}
-                                {m.completed
-                                  ? 'Declarado concluído'
-                                  : 'Pendente'}{' '}
-                                — {m.reference}
-                              </li>
-                            ))}
-                          </ul>
-                        </section>
-                      ))}
-                    </details>
-                  )}
-                  <details>
-                    <summary>Biblioteca de exercícios da turma</summary>
-                    {assignments
-                      .filter(
-                        (a) => a.configuration?.type !== 'software_project'
-                      )
-                      .map((a) => (
-                        <button
-                          type="button"
-                          className="button quiet"
-                          key={a.assignmentId}
-                          onClick={() => setAssignment(a.assignmentId)}
-                        >
-                          {a.title}
-                        </button>
-                      ))}
-                  </details>
-                  <h3 id="education-assignments">Atividades</h3>
-                  {!assignments.length && (
-                    <p className="muted">
-                      {teacher
-                        ? 'Nenhuma atividade criada.'
-                        : 'Aguardando uma atividade publicada.'}
-                    </p>
-                  )}
-                  <ul className="assignment-list">
-                    {assignments.map((a) => (
-                      <li key={a.assignmentId}>
-                        <button
-                          disabled={pending}
-                          aria-current={
-                            aid === a.assignmentId ? 'true' : undefined
-                          }
-                          onClick={() => {
-                            setAssignment(a.assignmentId);
-                            setError('');
-                          }}
-                        >
-                          <strong>{a.title}</strong>
-                          <span>
-                            {a.configuration?.type === 'software_project'
-                              ? 'Projeto'
-                              : 'Exercício'}{' '}
-                            · {a.publishedAt ? 'Publicada' : 'Rascunho'} ·
-                            versão {a.version}
-                          </span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  {selected && assignmentDetail}
-                  {!teacher && (
-                    <section>
-                      <h3>Seu progresso</h3>
-                      <ul className="scope-list">
-                        {(classData ?? []).map((a) => (
-                          <li key={a.assignmentId}>
-                            <strong>{a.title}</strong> —{' '}
-                            {a.feedbackReleasedAt
-                              ? 'Feedback disponível'
-                              : a.submittedAt
-                                ? 'Entregue · aguardando revisão'
-                                : 'Aguardando entrega'}
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  )}
-                </>
-              )}
-            </section>
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
-function Review({ review, configuration, pending, onSave, onPublish }) {
-  const [body, setBody] = useState(review.feedback?.body ?? '');
-  const [scores, setScores] = useState(
-    configuration?.rubric?.map((_, i) => ({
-      awardedPoints:
-        review.feedback?.assessment?.criteria?.[i]?.awardedPoints ?? 0,
-      feedback: review.feedback?.assessment?.criteria?.[i]?.feedback ?? ''
-    })) || []
-  );
-  return (
-    <section className="submission-review">
-      <h4>
-        Aluno <code>{review.submission.studentId}</code>
-      </h4>
-      <Delivery
-        body={review.submission.body}
-        project={configuration?.type === 'software_project'}
-      />
-      {review.feedback?.releasedAt ? (
-        <>
-          <p className="status">Feedback publicado</p>
-          <p className="instruction-text">{review.feedback.body}</p>
-          <Grade assessment={review.feedback.assessment} />
-        </>
-      ) : (
-        <>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (body.trim()) onSave(body, scores.length ? scores : undefined);
-            }}
-          >
-            {configuration?.rubric?.map((c, i) => (
-              <fieldset key={c.name}>
-                <legend>
-                  {c.name} — máximo {c.maximumPoints}
-                </legend>
-                <p>{c.description}</p>
-                <label>
-                  Pontos — {c.name}
-                  <input
-                    type="number"
-                    min="0"
-                    max={c.maximumPoints}
-                    step="0.01"
-                    required
-                    value={scores[i]?.awardedPoints ?? 0}
-                    onChange={(e) =>
-                      setScores((ss) =>
-                        ss.map((x, j) =>
-                          i === j
-                            ? { ...x, awardedPoints: Number(e.target.value) }
-                            : x
-                        )
-                      )
-                    }
-                  />
-                </label>
-                <label>
-                  Comentário — {c.name}
-                  <input
-                    value={scores[i]?.feedback || ''}
-                    maxLength={2000}
-                    onChange={(e) =>
-                      setScores((ss) =>
-                        ss.map((x, j) =>
-                          i === j ? { ...x, feedback: e.target.value } : x
-                        )
-                      )
-                    }
-                  />
-                </label>
-              </fieldset>
-            ))}
-            <label>
-              Feedback manual
-              <textarea
-                value={body}
-                maxLength={10000}
-                rows={4}
-                onChange={(e) => setBody(e.target.value)}
-                required
-                disabled={pending}
-              />
-            </label>
-            <button
-              className="button secondary"
-              disabled={pending || !body.trim()}
-            >
-              Salvar feedback
-            </button>
-          </form>
-          <button
-            className="button primary"
-            disabled={
-              pending ||
-              !review.feedback ||
-              body !== review.feedback.body ||
-              (scores.length > 0 &&
-                JSON.stringify(scores) !==
-                  JSON.stringify(
-                    review.feedback?.assessment?.criteria?.map((c) => ({
-                      awardedPoints: c.awardedPoints,
-                      feedback: c.feedback
-                    }))
-                  ))
-            }
-            onClick={onPublish}
-          >
-            Publicar feedback
-          </button>
-        </>
-      )}
-    </section>
+    <StudentWorkspace
+      me={me}
+      workspace={workspace}
+      membership={membership}
+      selectedClass={selectedClass}
+      assignments={assignments}
+      progress={Array.isArray(classData) ? classData : []}
+      selectedId={aid}
+      pending={pending}
+      notice={notice}
+      error={error}
+      onOrganization={(value) => {
+        setOrganization(value);
+        setClassroom('');
+      }}
+      onClassroom={setClassroom}
+      onAssignment={setAssignment}
+      onRefresh={() =>
+        run(async () => {
+          await refreshWorkspace();
+          await loadClass();
+          await loadAssignment();
+        }, 'Dados atualizados da API.')
+      }
+      onSignOut={() =>
+        run(async () => {
+          const { error } = await auth.auth.signOut({ scope: 'local' });
+          if (error) throw error;
+        }, 'Sessão encerrada.')
+      }
+    >
+      {assignmentDetail}
+    </StudentWorkspace>
   );
 }

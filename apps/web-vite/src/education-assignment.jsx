@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+﻿import React, { useRef, useState } from 'react';
 import { CodeEditor } from './code-editor.jsx';
 function RubricFields({ value, onChange, disabled }) {
   const rows = value ? value.split('\n').map((line) => line.split('|')) : [];
@@ -515,7 +515,13 @@ export function Grade({ assessment }) {
     </section>
   ) : null;
 }
-export function StudentWork({ detail, pending, onSubmit, onDraft, inMemory = false }) {
+export function StudentWork({
+  detail,
+  pending,
+  onSubmit,
+  onDraft,
+  inMemory = false
+}) {
   const c =
       (detail.submission ? detail.configuration : null) ||
       detail.assignment.configuration ||
@@ -543,145 +549,154 @@ export function StudentWork({ detail, pending, onSubmit, onDraft, inMemory = fal
       })
     : body;
   return (
-    <>
-      <AssignmentBrief assignment={detail.assignment} />
-      <p className="instruction-text">{detail.assignment.instructions}</p>
-      {project && (
-        <section>
-          <h4>Progresso declarado pelo aluno</h4>
-          <p className="muted">
-            Marcar um marco não significa aprovação do professor. Salve o
-            rascunho para persistir o progresso.
-          </p>
-          {c.milestones?.map((m, i) => (
-            <div className="milestone" key={m.name}>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={milestones[i]?.completed || false}
-                  disabled={pending}
-                  onChange={(e) =>
-                    setMilestones((ms) =>
-                      ms.map((x, j) =>
-                        i === j ? { ...x, completed: e.target.checked } : x
-                      )
-                    )
-                  }
-                />
-                {m.name}
-              </label>
-              <p>{m.description}</p>
-              {m.deadline && (
-                <p>Prazo: {new Date(m.deadline).toLocaleString('pt-BR')}</p>
-              )}
-              <label>
-                Referência de entrega — {m.name}
-                <input
-                  value={milestones[i]?.reference || ''}
-                  maxLength={500}
-                  onChange={(e) =>
-                    setMilestones((ms) =>
-                      ms.map((x, j) =>
-                        i === j ? { ...x, reference: e.target.value } : x
-                      )
-                    )
-                  }
-                />
-              </label>
-            </div>
-          ))}
-        </section>
-      )}
-      {detail.submission ? (
-        <section>
-          <h4>Solução entregue</h4>
-          <Delivery body={detail.submission.body} project={project} />
-          <p>
-            {inMemory ? 'Entrega nesta demonstração' : 'Entrega persistida'} · versão {detail.submission.assignmentVersion}
-          </p>
-        </section>
-      ) : (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            onSubmit(payload);
-          }}
-        >
-          {project ? (
-            <>
-              <p className="muted">
-                Desenvolva na IDE de sua preferência. Aceitamos referências
-                HTTPS públicas de GitHub, GitLab e Bitbucket; nenhum acesso
-                OAuth é necessário.
-              </p>
-              {[
-                ['repositoryUrl', 'URL do repositório', 'url'],
-                ['reference', 'Branch ou commit', 'text'],
-                ['notes', 'Notas de entrega', 'text'],
-                ['deliverables', 'Entregáveis apresentados', 'text']
-              ].map(([key, label, type]) => (
-                <label key={key}>
-                  {label}
+    <div className="student-work">
+      <section className="student-work-brief">
+        <AssignmentBrief assignment={detail.assignment} />
+        <p className="instruction-text">{detail.assignment.instructions}</p>
+      </section>
+      <section className="student-work-solution">
+        {project && (
+          <section>
+            <h4>Progresso declarado pelo aluno</h4>
+            <p className="muted">
+              Marcar um marco não significa aprovação do professor. Salve o
+              rascunho para persistir o progresso.
+            </p>
+            {c.milestones?.map((m, i) => (
+              <div className="milestone" key={m.name}>
+                <label>
                   <input
-                    type={type}
-                    required={['repositoryUrl', 'reference'].includes(key)}
-                    maxLength={key === 'repositoryUrl' ? 500 : 5000}
-                    value={repo[key] || ''}
+                    type="checkbox"
+                    checked={milestones[i]?.completed || false}
+                    disabled={pending}
                     onChange={(e) =>
-                      setRepo({ ...repo, [key]: e.target.value })
+                      setMilestones((ms) =>
+                        ms.map((x, j) =>
+                          i === j ? { ...x, completed: e.target.checked } : x
+                        )
+                      )
+                    }
+                  />
+                  {m.name}
+                </label>
+                <p>{m.description}</p>
+                {m.deadline && (
+                  <p>Prazo: {new Date(m.deadline).toLocaleString('pt-BR')}</p>
+                )}
+                <label>
+                  Referência de entrega — {m.name}
+                  <input
+                    value={milestones[i]?.reference || ''}
+                    maxLength={500}
+                    onChange={(e) =>
+                      setMilestones((ms) =>
+                        ms.map((x, j) =>
+                          i === j ? { ...x, reference: e.target.value } : x
+                        )
+                      )
                     }
                   />
                 </label>
-              ))}
+              </div>
+            ))}
+          </section>
+        )}
+        {detail.submission ? (
+          <section>
+            <h4>Solução entregue</h4>
+            <Delivery body={detail.submission.body} project={project} />
+            <p>
+              {inMemory ? 'Entrega nesta demonstração' : 'Entrega persistida'} ·
+              versão {detail.submission.assignmentVersion}
+            </p>
+          </section>
+        ) : (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              onSubmit(payload);
+            }}
+          >
+            {project ? (
+              <>
+                <p className="muted">
+                  Desenvolva na IDE de sua preferência. Aceitamos referências
+                  HTTPS públicas de GitHub, GitLab e Bitbucket; nenhum acesso
+                  OAuth é necessário.
+                </p>
+                {[
+                  ['repositoryUrl', 'URL do repositório', 'url'],
+                  ['reference', 'Branch ou commit', 'text'],
+                  ['notes', 'Notas de entrega', 'text'],
+                  ['deliverables', 'Entregáveis apresentados', 'text']
+                ].map(([key, label, type]) => (
+                  <label key={key}>
+                    {label}
+                    <input
+                      type={type}
+                      required={['repositoryUrl', 'reference'].includes(key)}
+                      maxLength={key === 'repositoryUrl' ? 500 : 5000}
+                      value={repo[key] || ''}
+                      onChange={(e) =>
+                        setRepo({ ...repo, [key]: e.target.value })
+                      }
+                    />
+                  </label>
+                ))}
+              </>
+            ) : (
+              <CodeEditor
+                value={body}
+                onChange={setBody}
+                language={c.language}
+              />
+            )}
+            <div className="actions">
+              <button
+                type="button"
+                className="button secondary"
+                disabled={pending}
+                onClick={() => onDraft(payload, milestones)}
+              >
+                Salvar rascunho e progresso
+              </button>
+              <button
+                className="button primary"
+                disabled={pending || !payload.trim()}
+              >
+                Enviar solução
+              </button>
+            </div>
+            <p className="muted">
+              O texto permanece nesta tela em caso de falha. Salve antes de sair
+              ou recarregar.
+            </p>
+          </form>
+        )}
+        {detail.submission && project && (
+          <button
+            className="button secondary"
+            disabled={pending}
+            onClick={() => onDraft(payload, milestones)}
+          >
+            Salvar progresso declarado
+          </button>
+        )}
+        <section>
+          <h4>Feedback do professor</h4>
+          {detail.feedback ? (
+            <>
+              <p className="instruction-text">{detail.feedback.body}</p>
+              <Grade assessment={detail.feedback.assessment} />
             </>
           ) : (
-            <CodeEditor value={body} onChange={setBody} language={c.language} />
+            <p className="muted">
+              O feedback aparece aqui depois que o professor publicar.
+            </p>
           )}
-          <div className="actions">
-            <button
-              type="button"
-              className="button secondary"
-              disabled={pending}
-              onClick={() => onDraft(payload, milestones)}
-            >
-              Salvar rascunho e progresso
-            </button>
-            <button
-              className="button primary"
-              disabled={pending || !payload.trim()}
-            >
-              Enviar solução
-            </button>
-          </div>
-          <p className="muted">
-            O texto permanece nesta tela em caso de falha. Salve antes de sair
-            ou recarregar.
-          </p>
-        </form>
-      )}
-      {detail.submission && project && (
-        <button
-          className="button secondary"
-          disabled={pending}
-          onClick={() => onDraft(payload, milestones)}
-        >
-          Salvar progresso declarado
-        </button>
-      )}
-      <section>
-        <h4>Feedback do professor</h4>
-        {detail.feedback ? (
-          <>
-            <p className="instruction-text">{detail.feedback.body}</p>
-            <Grade assessment={detail.feedback.assessment} />
-          </>
-        ) : (
-          <p className="muted">
-            O feedback aparece aqui depois que o professor publicar.
-          </p>
-        )}
+        </section>
       </section>
-    </>
+    </div>
   );
 }
 

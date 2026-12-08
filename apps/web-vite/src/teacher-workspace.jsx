@@ -1,7 +1,15 @@
+﻿import { ClassroomRoster } from './education-classroom.jsx';
+import {
+  EducationLayout,
+  EducationNavigation,
+  EducationOverview
+} from './education-shell.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { AssignmentForm } from './education-assignment.jsx';
 
 const views = [
+  ['home', 'Início', 'M4 12l8-8 8 8v8H4z'],
+  ['classes', 'Turmas', 'M4 5h16v14H4z'],
   ['activities', 'Atividades', 'M4 5h16v14H4zM8 9h8M8 13h5'],
   ['library', 'Biblioteca de exercícios', 'M4 4h6v16H4zM14 4h6v16h-6z'],
   ['reviews', 'Entregas e feedback', 'M4 4h16v12H9l-5 4zM8 8h8M8 12h5'],
@@ -26,7 +34,7 @@ function Icon({ path }) {
 }
 function readView() {
   const value = new URLSearchParams(location.search).get('educationView');
-  return views.some(([id]) => id === value) ? value : 'activities';
+  return views.some(([id]) => id === value) ? value : 'home';
 }
 
 export function TeacherWorkspace({
@@ -134,7 +142,7 @@ export function TeacherWorkspace({
   const hasSelected = list.some((a) => a.assignmentId === selectedId);
   const title = views.find(([id]) => id === view)?.[1];
   return (
-    <div
+    <EducationLayout
       className={`teacher-shell ${collapsed ? 'teacher-shell--compact' : ''}`}
       aria-busy={pending}
       data-view={view}
@@ -152,20 +160,12 @@ export function TeacherWorkspace({
             <Icon path="M4 4h16v16H4zM9 4v16" />
           </button>
         </div>
-        <nav aria-label="Navegação do professor">
-          {views.map(([id, label, path]) => (
-            <a
-              key={id}
-              href={`?educationView=${id}`}
-              onClick={(e) => navigate(e, id)}
-              aria-current={view === id ? 'page' : undefined}
-              title={collapsed ? label : undefined}
-            >
-              <Icon path={path} />
-              <span className="teacher-sidebar-label">{label}</span>
-            </a>
-          ))}
-        </nav>
+        <EducationNavigation
+          items={views}
+          current={view}
+          collapsed={collapsed}
+          onNavigate={(id) => navigate({ button: 0, preventDefault() {} }, id)}
+        />
         <div className="teacher-sidebar-section">
           <label className="teacher-sidebar-label">
             Organização
@@ -305,7 +305,52 @@ export function TeacherWorkspace({
                 {enrollmentForm}
               </details>
             </div>
-            {view === 'projects' ? (
+            {view === 'home' ? (
+              <>
+                <EducationOverview
+                  pendingCount={null}
+                  scopeLabel={selectedClass.name}
+                  onOpen={() =>
+                    navigate({ button: 0, preventDefault() {} }, 'reviews')
+                  }
+                />
+                <p className="muted">
+                  Esta visão usa somente os dados da turma selecionada. Abra uma
+                  atividade para carregar suas entregas.
+                </p>
+                <h3>Atividades da turma</h3>
+                <ul className="edu-list">
+                  {assignments.map((a) => (
+                    <li key={a.assignmentId}>
+                      <button
+                        disabled={pending}
+                        onClick={() => {
+                          onSelectAssignment(a.assignmentId);
+                          navigate(
+                            { button: 0, preventDefault() {} },
+                            'activities'
+                          );
+                        }}
+                      >
+                        <span>
+                          <strong>{a.title}</strong>
+                          <small>
+                            {a.publishedAt ? 'Publicada' : 'Rascunho'} · versão{' '}
+                            {a.version}
+                          </small>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : view === 'classes' ? (
+              <ClassroomRoster
+                students={(classData?.enrollments || []).map((e) => ({
+                  id: e.studentId
+                }))}
+              />
+            ) : view === 'projects' ? (
               <section className="teacher-projects">
                 <p className="preview-note">
                   Conclusão declarada pelo aluno; não verificada pelo professor.
@@ -526,6 +571,6 @@ export function TeacherWorkspace({
           </p>
         )}
       </dialog>
-    </div>
+    </EducationLayout>
   );
 }

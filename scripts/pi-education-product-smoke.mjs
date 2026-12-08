@@ -24,11 +24,11 @@ try {
   });
   await page.getByRole('link', { name: /Correções/ }).click();
   await button(/Transformando listas/).click();
-  await page.getByLabel(/Clareza da solução/).fill('8.5');
+  await page.getByLabel(/Pontos — Clareza/).fill('8.5');
   await page
-    .getByLabel('Feedback para o aluno')
+    .getByLabel('Feedback manual')
     .fill('Boa solução. Explique também o caso de lista vazia.');
-  await button('Salvar revisão privada').click();
+  await button('Salvar feedback').click();
   await button('Aluno').click();
   await page.getByRole('link', { name: 'Atividades', exact: true }).click();
   await button(/Transformando listas/).click();
@@ -36,8 +36,23 @@ try {
   await button('Professor').click();
   await page.getByRole('link', { name: /Correções/ }).click();
   await button(/Transformando listas/).click();
-  await button('Salvar revisão privada').click();
+  await button('Salvar feedback').click();
   await button('Publicar feedback').click();
+  await button('Próxima entrega').click();
+  await expect(
+    page.getByRole('heading', { name: 'Marina · perfil fictício', exact: true })
+  ).toBeVisible();
+  await page.getByLabel(/Pontos — Clareza/).fill('9');
+  await page.getByLabel('Feedback manual').fill('Boa organização do laço.');
+  await button('Salvar feedback').click();
+  await button('Publicar feedback').click();
+  await page
+    .getByLabel('Estado do feedback', { exact: true })
+    .selectOption('published');
+  await expect(page.getByRole('button', { name: /Marina/ })).toBeVisible();
+  await page.getByLabel('Buscar aluno').fill('inexistente');
+  await expect(page.getByText(/Nenhuma entrega nesta seleção/)).toBeVisible();
+  await page.getByLabel('Buscar aluno').fill('');
   await page.screenshot({
     path: directory + '/after-review.png',
     fullPage: true

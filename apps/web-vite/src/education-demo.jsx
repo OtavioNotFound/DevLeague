@@ -1,11 +1,17 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+﻿import { initialData } from './education-demo-data.js';
+import { ClassroomRoster } from './education-classroom.jsx';
+import {
+  EducationLayout,
+  EducationNavigation,
+  EducationOverview
+} from './education-shell.jsx';
+import { ReviewQueue } from './education-review.jsx';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AssignmentForm,
   AssignmentBrief,
   AssignmentEditor,
-  StudentWork,
-  Delivery,
-  Grade
+  StudentWork
 } from './education-assignment.jsx';
 import './education-product.css';
 
@@ -15,87 +21,6 @@ const destinations = [
   ['activities', 'Atividades'],
   ['reviews', 'Correções']
 ];
-const rubric = [
-  {
-    name: 'Clareza da solução',
-    maximumPoints: 10,
-    description: 'Organização e atendimento ao enunciado.'
-  }
-];
-const configuration = {
-  type: 'coding_exercise',
-  language: 'javascript',
-  description: 'Pratique transformações de dados com JavaScript.',
-  starterCode: '// Escreva sua solução aqui\n',
-  examples: '[2, 4, 6] → 12',
-  expectedBehavior: 'Retorne a soma dos valores.',
-  requirements: '',
-  technologies: '',
-  deliverables: '',
-  milestones: [],
-  rubric,
-  deadline: '2026-12-16T21:00:00Z'
-};
-function initialData() {
-  const data = {
-    classrooms: [
-      {
-        id: 'class-1',
-        name: 'Fundamentos de programação',
-        students: ['Aluno de demonstração']
-      }
-    ],
-    assignments: [
-      {
-        assignmentId: 'exercise-1',
-        classroomId: 'class-1',
-        title: 'Transformando listas em resultados',
-        instructions:
-          'Crie uma função que receba uma lista de números e retorne sua soma. Explique sua escolha de implementação.',
-        configuration,
-        version: 1,
-        publishedAt: '2026-12-08T12:00:00Z'
-      },
-      {
-        assignmentId: 'project-1',
-        classroomId: 'class-1',
-        title: 'Uma biblioteca para a comunidade',
-        instructions:
-          'Desenvolva uma aplicação de catálogo de livros. Registre as decisões no README e entregue a referência do repositório.',
-        version: 1,
-        publishedAt: '2026-12-08T12:00:00Z',
-        configuration: {
-          ...configuration,
-          type: 'software_project',
-          language: 'plaintext',
-          description: 'Do planejamento à entrega de uma aplicação completa.',
-          requirements: 'Cadastrar livros e pesquisar por título.',
-          technologies: 'JavaScript, React e CSS',
-          deliverables: 'Repositório público, README e aplicação funcional.',
-          milestones: [
-            {
-              name: 'Protótipo navegável',
-              description: 'Fluxos de cadastro e busca.',
-              deadline: null
-            }
-          ]
-        }
-      }
-    ],
-    work: {
-      'exercise-1': {
-        submission: {
-          body: 'function soma(valores) { return valores.reduce((total, valor) => total + valor, 0); }',
-          assignmentVersion: 1
-        }
-      }
-    }
-  };
-  data.work['exercise-1'].submittedAssignment = structuredClone(
-    data.assignments[0]
-  );
-  return data;
-}
 function readLocation() {
   const params = new URLSearchParams(location.search);
   const screen = params.get('educationView');
@@ -103,136 +28,6 @@ function readLocation() {
     screen: destinations.some(([id]) => id === screen) ? screen : 'home',
     id: params.get('activity')
   };
-}
-function Review({ assignment, work, onSave, onPublish }) {
-  const [saved, setSaved] = useState(false);
-  const [error, setError] = useState('');
-  const feedback = work.feedback;
-  if (!work.submission)
-    return (
-      <p className="edu-empty">
-        Aguardando a primeira entrega desta atividade.
-      </p>
-    );
-  return (
-    <div className="edu-review">
-      <section>
-        <p className="kicker">
-          Aluno de demonstração · versão {work.submission.assignmentVersion}
-        </p>
-        <h3>Solução entregue</h3>
-        <Delivery
-          body={work.submission.body}
-          project={assignment.configuration.type === 'software_project'}
-        />
-      </section>
-      <section>
-        <h3>
-          {feedback?.published ? 'Avaliação publicada' : 'Revisão privada'}
-        </h3>
-        <p className="muted">
-          O aluno recebe a nota e o comentário após a publicação.
-        </p>
-        {feedback?.published ? (
-          <>
-            <p>{feedback.body}</p>
-            <Grade assessment={feedback.assessment} />
-          </>
-        ) : (
-          <form
-            className="connected-form"
-            onInput={() => setSaved(false)}
-            onSubmit={(e) => {
-              e.preventDefault();
-              const values = new FormData(e.currentTarget);
-              const criteria = assignment.configuration.rubric.map(
-                (criterion, index) => ({
-                  ...criterion,
-                  awardedPoints: Number(values.get('score-' + index)),
-                  feedback: ''
-                })
-              );
-              if (
-                criteria.some(
-                  (c) =>
-                    !Number.isFinite(c.awardedPoints) ||
-                    c.awardedPoints < 0 ||
-                    c.awardedPoints > c.maximumPoints ||
-                    Math.abs(
-                      c.awardedPoints * 100 - Math.round(c.awardedPoints * 100)
-                    ) > 0.000001
-                )
-              ) {
-                setError(
-                  'Confira os limites de cada critério e use até duas casas decimais.'
-                );
-                return;
-              }
-              onSave({
-                body: String(values.get('feedback')),
-                assessment: {
-                  criteria,
-                  totalPoints:
-                    criteria.reduce(
-                      (sum, c) => sum + Math.round(c.awardedPoints * 100),
-                      0
-                    ) / 100,
-                  maximumPoints: criteria.reduce(
-                    (sum, c) => sum + c.maximumPoints,
-                    0
-                  )
-                },
-                published: false
-              });
-              setSaved(true);
-              setError('');
-            }}
-          >
-            {assignment.configuration.rubric.map((criterion, index) => (
-              <label key={criterion.name}>
-                {criterion.name} · até {criterion.maximumPoints} pontos
-                <input
-                  name={'score-' + index}
-                  type="number"
-                  min="0"
-                  max={criterion.maximumPoints}
-                  step="0.01"
-                  required
-                  defaultValue={
-                    feedback?.assessment?.criteria[index]?.awardedPoints ?? ''
-                  }
-                />
-                <span className="muted">{criterion.description}</span>
-              </label>
-            ))}
-            <label>
-              Feedback para o aluno
-              <textarea
-                name="feedback"
-                required
-                maxLength={10000}
-                defaultValue={feedback?.body || ''}
-              />
-            </label>
-            {error && <p role="alert">{error}</p>}
-            <div className="actions">
-              <button className="button secondary">
-                Salvar revisão privada
-              </button>
-              <button
-                type="button"
-                className="button primary"
-                disabled={!saved}
-                onClick={onPublish}
-              >
-                Publicar feedback
-              </button>
-            </div>
-          </form>
-        )}
-      </section>
-    </div>
-  );
 }
 export function EducationDemo() {
   const [data, setData] = useState(initialData);
@@ -311,11 +106,14 @@ export function EducationDemo() {
       (teacher || a.publishedAt || data.work[a.assignmentId]?.submission) &&
       (classId === 'all' || a.classroomId === classId)
   );
-  const reviews = available.filter(
-    (a) =>
-      data.work[a.assignmentId]?.submission &&
-      !data.work[a.assignmentId]?.feedback?.published
-  );
+  const reviewCount = available.reduce((total, a) => {
+    const work = data.work[a.assignmentId];
+    return (
+      total +
+      (work?.submission && !work.feedback?.published ? 1 : 0) +
+      (work?.extraReviews || []).filter((r) => !r.feedback?.releasedAt).length
+    );
+  }, 0);
   const selected = available.find((a) => a.assignmentId === route.id);
   const visible = available.filter(
     (a) =>
@@ -402,34 +200,19 @@ export function EducationDemo() {
           </button>
         </div>
       </div>
-      <div className="edu-layout">
+      <EducationLayout>
         <aside className="edu-sidebar">
           <p className="kicker">Education</p>
           <p className="edu-person">
             {teacher ? 'Espaço do professor' : 'Meu aprendizado'}
           </p>
-          <nav aria-label="Navegação de Education">
-            {destinations
-              .filter(([id]) => teacher || id !== 'reviews')
-              .map(([id, label]) => (
-                <a
-                  key={id}
-                  href={'?educationView=' + id + '&mode=preview'}
-                  aria-current={route.screen === id ? 'page' : undefined}
-                  onClick={(e) => {
-                    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)
-                      return;
-                    e.preventDefault();
-                    navigate(id);
-                  }}
-                >
-                  {label}
-                  {id === 'reviews' && reviews.length > 0 && (
-                    <span>{reviews.length}</span>
-                  )}
-                </a>
-              ))}
-          </nav>
+          <EducationNavigation
+            items={destinations.filter(([id]) => teacher || id !== 'reviews')}
+            current={route.screen}
+            onNavigate={navigate}
+            preview
+            counts={{ reviews: reviewCount }}
+          />
           <label className="edu-class-filter">
             Turma
             <select
@@ -504,85 +287,167 @@ export function EducationDemo() {
               </div>
               {teacher ? (
                 <>
-                  <AssignmentBrief assignment={selected} />
-                  <p className="instruction-text">{selected.instructions}</p>
-                  <div className="actions">
-                    {!selected.publishedAt && (
-                      <button
-                        className="button primary"
-                        onClick={() => {
-                          const c = selected.configuration;
-                          if (
-                            c.type === 'software_project' &&
-                            (!c.requirements.trim() ||
-                              !c.deliverables.trim() ||
-                              !c.rubric.length)
-                          ) {
-                            setNotice(
-                              'Preencha requisitos, entregáveis e ao menos um critério antes de publicar o projeto.'
-                            );
-                            return;
-                          }
-                          setData((current) => ({
-                            ...current,
-                            assignments: current.assignments.map((a) =>
-                              a === selected
+                  <details open={route.screen !== 'reviews'}>
+                    <summary>Enunciado e configuração da atividade</summary>
+                    <AssignmentBrief assignment={selected} />
+                    <p className="instruction-text">{selected.instructions}</p>
+                    <div className="actions">
+                      {!selected.publishedAt && (
+                        <button
+                          className="button primary"
+                          onClick={() => {
+                            const c = selected.configuration;
+                            if (
+                              c.type === 'software_project' &&
+                              (!c.requirements.trim() ||
+                                !c.deliverables.trim() ||
+                                !c.rubric.length)
+                            ) {
+                              setNotice(
+                                'Preencha requisitos, entregáveis e ao menos um critério antes de publicar o projeto.'
+                              );
+                              return;
+                            }
+                            setData((current) => ({
+                              ...current,
+                              assignments: current.assignments.map((a) =>
+                                a === selected
+                                  ? {
+                                      ...a,
+                                      publishedAt: new Date().toISOString()
+                                    }
+                                  : a
+                              )
+                            }));
+                            setNotice('Atividade publicada para a turma.');
+                          }}
+                        >
+                          Publicar atividade
+                        </button>
+                      )}
+                    </div>
+                    <AssignmentEditor
+                      key={selected.assignmentId + selected.version}
+                      assignment={selected}
+                      onSave={async (values) => {
+                        setData((current) => ({
+                          ...current,
+                          assignments: current.assignments.map((a) =>
+                            a === selected
+                              ? {
+                                  ...a,
+                                  ...values,
+                                  publishedAt: null,
+                                  version: a.publishedAt
+                                    ? a.version + 1
+                                    : a.version
+                                }
+                              : a
+                          )
+                        }));
+                        setNotice('Nova versão salva como rascunho.');
+                        return true;
+                      }}
+                    />
+                  </details>
+                  <hr />
+                  <ReviewQueue
+                    reviews={[
+                      ...(work.submission
+                        ? [
+                            {
+                              submission: {
+                                ...work.submission,
+                                studentId: 'demo-student'
+                              },
+                              studentName: 'Aluno de demonstração',
+                              configuration: (
+                                work.submittedAssignment || selected
+                              ).configuration,
+                              feedback: work.feedback
                                 ? {
-                                    ...a,
-                                    publishedAt: new Date().toISOString()
+                                    ...work.feedback,
+                                    releasedAt: work.feedback.published
+                                      ? 'demo-published'
+                                      : null
                                   }
-                                : a
-                            )
-                          }));
-                          setNotice('Atividade publicada para a turma.');
-                        }}
-                      >
-                        Publicar atividade
-                      </button>
-                    )}
-                  </div>
-                  <AssignmentEditor
-                    key={selected.assignmentId + selected.version}
-                    assignment={selected}
-                    onSave={async (values) => {
-                      setData((current) => ({
-                        ...current,
-                        assignments: current.assignments.map((a) =>
-                          a === selected
-                            ? {
-                                ...a,
-                                ...values,
-                                publishedAt: null,
-                                version: a.publishedAt
-                                  ? a.version + 1
-                                  : a.version
-                              }
-                            : a
-                        )
+                                : null
+                            }
+                          ]
+                        : []),
+                      ...(work.extraReviews || [])
+                    ]}
+                    onSave={(studentId, body, scores) => {
+                      const config = (work.submittedAssignment || selected)
+                        .configuration;
+                      const criteria = (scores || []).map((score, index) => ({
+                        ...config.rubric[index],
+                        ...score
                       }));
-                      setNotice('Nova versão salva como rascunho.');
+                      const feedback = {
+                        body,
+                        published: false,
+                        assessment: {
+                          criteria,
+                          totalPoints:
+                            criteria.reduce(
+                              (sum, c) =>
+                                sum + Math.round(c.awardedPoints * 100),
+                              0
+                            ) / 100,
+                          maximumPoints: criteria.reduce(
+                            (sum, c) => sum + c.maximumPoints,
+                            0
+                          )
+                        }
+                      };
+                      if (!criteria.length) feedback.assessment = null;
+                      if (studentId === 'demo-student')
+                        saveWork(
+                          selected.assignmentId,
+                          { feedback },
+                          'Revisão salva. Visível somente ao professor.'
+                        );
+                      else
+                        saveWork(
+                          selected.assignmentId,
+                          {
+                            extraReviews: work.extraReviews.map((r) =>
+                              r.submission.studentId === studentId
+                                ? { ...r, feedback }
+                                : r
+                            )
+                          },
+                          'Revisão privada salva.'
+                        );
                       return true;
                     }}
-                  />
-                  <hr />
-                  <Review
-                    key={selected.assignmentId}
-                    assignment={work.submittedAssignment || selected}
-                    work={work}
-                    onSave={(feedback) =>
-                      saveWork(
-                        selected.assignmentId,
-                        { feedback },
-                        'Revisão salva. Visível somente ao professor.'
-                      )
-                    }
-                    onPublish={() =>
-                      saveWork(
-                        selected.assignmentId,
-                        { feedback: { ...work.feedback, published: true } },
-                        'Feedback publicado para o aluno.'
-                      )
-                    }
+                    onPublish={(studentId) => {
+                      if (studentId === 'demo-student')
+                        saveWork(
+                          selected.assignmentId,
+                          { feedback: { ...work.feedback, published: true } },
+                          'Feedback publicado para o aluno.'
+                        );
+                      else
+                        saveWork(
+                          selected.assignmentId,
+                          {
+                            extraReviews: work.extraReviews.map((r) =>
+                              r.submission.studentId === studentId
+                                ? {
+                                    ...r,
+                                    feedback: {
+                                      ...r.feedback,
+                                      releasedAt: 'demo-published'
+                                    }
+                                  }
+                                : r
+                            )
+                          },
+                          'Feedback publicado.'
+                        );
+                    }}
                   />
                 </>
               ) : (
@@ -643,35 +508,17 @@ export function EducationDemo() {
             </>
           ) : route.screen === 'home' ? (
             <>
-              <section className="edu-focus">
-                <div>
-                  <p className="kicker">
-                    {teacher ? 'Para sua atenção' : 'Seu percurso'}
-                  </p>
-                  <h2>
-                    {teacher
-                      ? reviews.length +
-                        (reviews.length === 1
-                          ? ' entrega para revisar'
-                          : ' entregas para revisar')
-                      : available.filter(
-                          (a) => !data.work[a.assignmentId]?.submission
-                        ).length + ' atividades para explorar'}
-                  </h2>
-                  <p className="muted">
-                    {teacher
-                      ? 'Uma devolutiva clara ajuda o aluno a dar o próximo passo.'
-                      : 'Abra o enunciado, salve seu progresso e envie quando estiver pronto.'}
-                  </p>
-                </div>
-                <button
-                  className="button secondary"
-                  onClick={() => navigate(teacher ? 'reviews' : 'activities')}
-                >
-                  {teacher ? 'Abrir correções' : 'Ver atividades'}{' '}
-                  <span aria-hidden="true">→</span>
-                </button>
-              </section>
+              <EducationOverview
+                teacher={teacher}
+                pendingCount={
+                  teacher
+                    ? reviewCount
+                    : available.filter(
+                        (a) => !data.work[a.assignmentId]?.submission
+                      ).length
+                }
+                onOpen={() => navigate(teacher ? 'reviews' : 'activities')}
+              />
               <section className="edu-section">
                 <h2>Próximas entregas</h2>
                 {activityRows(upcoming)}
@@ -708,7 +555,12 @@ export function EducationDemo() {
                 <section key={c.id}>
                   <p className="kicker">Turma</p>
                   <h2>{c.name}</h2>
-                  <p className="muted">{c.students.join(', ')}</p>
+                  <ClassroomRoster
+                    students={c.students.map((name, index) => ({
+                      id: String(index),
+                      name
+                    }))}
+                  />
                   <button
                     className="button secondary"
                     onClick={() => {
@@ -758,7 +610,7 @@ export function EducationDemo() {
             </>
           )}
         </div>
-      </div>
+      </EducationLayout>
       <dialog
         ref={dialog}
         className="edu-dialog"
@@ -795,7 +647,10 @@ export function EducationDemo() {
                   {
                     id: crypto.randomUUID(),
                     name,
-                    students: ['Aluno de demonstração']
+                    students: [
+                      'Aluno de demonstração',
+                      'Marina · perfil fictício'
+                    ]
                   }
                 ]
               }));
