@@ -1,6 +1,11 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
-export function CodeEditor({ value, onChange, readOnly = false }) {
+export function CodeEditor({
+  value,
+  onChange,
+  readOnly = false,
+  language = 'plaintext'
+}) {
   const [enhanced, setEnhanced] = useState(false);
   const [error, setError] = useState('');
   const host = useRef(null),
@@ -39,7 +44,7 @@ export function CodeEditor({ value, onChange, readOnly = false }) {
         });
         editor.current = monaco.editor.create(host.current, {
           value: initial.current,
-          language: 'plaintext',
+          language,
           readOnly,
           automaticLayout: true,
           minimap: { enabled: false },
@@ -69,7 +74,7 @@ export function CodeEditor({ value, onChange, readOnly = false }) {
       model?.dispose();
       editor.current = null;
     };
-  }, [enhanced, readOnly]);
+  }, [enhanced, readOnly, language]);
   useEffect(() => {
     initial.current = value;
     if (editor.current && editor.current.getValue() !== value)

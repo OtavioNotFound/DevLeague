@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { initialPreview, teacher } from './education.js';
-import { EducationWorkspace } from './education-workspace.jsx';
+import { EducationDemo } from './education-demo.jsx';
 import { ConnectedTalent } from './talent-connected.jsx';
 import { TalentWorkspace } from './talent-workspace.jsx';
 import { ConnectedEducation } from './education-connected.jsx';
@@ -77,8 +76,12 @@ function Destination({ path, navigate }) {
   );
 }
 
-function EducationArea(props) {
-  const [mode, setMode] = useState('connected');
+function EducationArea() {
+  const [mode, setMode] = useState(() =>
+    new URLSearchParams(location.search).get('mode') === 'preview'
+      ? 'preview'
+      : 'connected'
+  );
   return (
     <>
       <div
@@ -89,20 +92,30 @@ function EducationArea(props) {
         <button
           className="button secondary"
           aria-pressed={mode === 'connected'}
-          onClick={() => setMode('connected')}
+          onClick={() => {
+            const url = new URL(location.href);
+            url.searchParams.delete('mode');
+            history.replaceState(null, '', url);
+            setMode('connected');
+          }}
         >
           Ambiente conectado
         </button>
         <button
           className="button quiet"
           aria-pressed={mode === 'preview'}
-          onClick={() => setMode('preview')}
+          onClick={() => {
+            const url = new URL(location.href);
+            url.searchParams.set('mode', 'preview');
+            history.replaceState(null, '', url);
+            setMode('preview');
+          }}
         >
           Prévia em memória
         </button>
       </div>
       {mode === 'preview' ? (
-        <EducationWorkspace {...props} />
+        <EducationDemo />
       ) : (
         <>
           <header className="page-intro education-intro">
@@ -172,8 +185,6 @@ function TalentArea() {
 
 function App() {
   const [path, setPath] = useState(readPath);
-  const [state, setState] = useState(initialPreview);
-  const [view, setView] = useState({ actor: teacher });
   const main = useRef(null);
   const focusOnRouteChange = useRef(false);
   const title =
@@ -252,12 +263,7 @@ function App() {
         {path === '/' ? (
           <Landing navigate={navigate} />
         ) : path === '/education' ? (
-          <EducationArea
-            state={state}
-            setState={setState}
-            view={view}
-            setView={setView}
-          />
+          <EducationArea />
         ) : (
           <Destination path={path} navigate={navigate} />
         )}

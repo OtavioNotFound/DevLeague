@@ -1,5 +1,89 @@
 import React, { useRef, useState } from 'react';
 import { CodeEditor } from './code-editor.jsx';
+function RubricFields({ value, onChange, disabled }) {
+  const rows = value ? value.split('\n').map((line) => line.split('|')) : [];
+  function update(index, column, next) {
+    const changed = rows.map((row, i) =>
+      i === index
+        ? [row[0] || '', row[1] || '', row[2] || ''].map((part, j) =>
+            j === column ? next.replaceAll('|', '') : part
+          )
+        : row
+    );
+    onChange(changed.map((row) => row.join('|')).join('\n'));
+  }
+  return (
+    <fieldset className="rubric-fields">
+      <legend>Critérios de avaliação</legend>
+      <p className="muted">
+        Defina o que será avaliado e quantos pontos cada critério vale.
+      </p>
+      {rows.map((row, index) => (
+        <div className="rubric-row" key={index}>
+          <label>
+            Nome do critério {index + 1}
+            <input
+              value={row[0] || ''}
+              required
+              maxLength={160}
+              disabled={disabled}
+              onChange={(e) => update(index, 0, e.target.value)}
+            />
+          </label>
+          <label>
+            Pontos máximos {index + 1}
+            <input
+              type="number"
+              min="0.01"
+              max="1000"
+              step="0.01"
+              value={row[1]?.trim() || ''}
+              required
+              disabled={disabled}
+              onChange={(e) => update(index, 1, e.target.value)}
+            />
+          </label>
+          <label>
+            Descrição do critério {index + 1}
+            <input
+              value={row[2] || ''}
+              maxLength={500}
+              disabled={disabled}
+              onChange={(e) => update(index, 2, e.target.value)}
+            />
+          </label>
+          <button
+            type="button"
+            className="button quiet"
+            disabled={disabled}
+            onClick={() =>
+              onChange(
+                rows
+                  .filter((_, i) => i !== index)
+                  .map((parts) => parts.join('|'))
+                  .join('\n')
+              )
+            }
+          >
+            Remover critério {index + 1}
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="button secondary"
+        disabled={disabled || rows.length >= 20}
+        onClick={() =>
+          onChange(
+            [...rows, ['', '', '']].map((row) => row.join('|')).join('\n')
+          )
+        }
+      >
+        Adicionar critério
+      </button>
+    </fieldset>
+  );
+}
 export function AssignmentForm({
   pending,
   onSave,
@@ -287,14 +371,7 @@ export function AssignmentForm({
               ))}
           </select>
         </label>
-        <label>
-          Rubrica — um critério por linha: nome | pontos máximos | descrição
-          <textarea
-            value={rubric}
-            onChange={(e) => setRubric(e.target.value)}
-            rows={4}
-          />
-        </label>
+        <RubricFields value={rubric} onChange={setRubric} disabled={pending} />
         <p className="muted">
           Revisão humana. Pontos com até duas casas decimais. Feedback fica
           privado até a publicação.
@@ -438,7 +515,7 @@ export function Grade({ assessment }) {
     </section>
   ) : null;
 }
-export function StudentWork({ detail, pending, onSubmit, onDraft }) {
+export function StudentWork({ detail, pending, onSubmit, onDraft, inMemory = false }) {
   const c =
       (detail.submission ? detail.configuration : null) ||
       detail.assignment.configuration ||
@@ -520,7 +597,7 @@ export function StudentWork({ detail, pending, onSubmit, onDraft }) {
           <h4>Solução entregue</h4>
           <Delivery body={detail.submission.body} project={project} />
           <p>
-            Entrega persistida · versão {detail.submission.assignmentVersion}
+            {inMemory ? 'Entrega nesta demonstração' : 'Entrega persistida'} · versão {detail.submission.assignmentVersion}
           </p>
         </section>
       ) : (
@@ -558,7 +635,7 @@ export function StudentWork({ detail, pending, onSubmit, onDraft }) {
               ))}
             </>
           ) : (
-            <CodeEditor value={body} onChange={setBody} />
+            <CodeEditor value={body} onChange={setBody} language={c.language} />
           )}
           <div className="actions">
             <button

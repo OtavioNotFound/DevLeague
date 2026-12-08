@@ -777,3 +777,24 @@
     transform: none;
   }
 }
+.rubric-fields {
+  display: grid;
+  gap: 18px;
+}
+.rubric-fields legend {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+.rubric-row {
+  display: grid;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-block: 16px;
+}
+.rubric-row label {
+  display: grid;
+  gap: 8px;
+}
+.rubric-row .button {
+  justify-self: start;
+}
