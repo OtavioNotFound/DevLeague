@@ -170,3 +170,10 @@ Clone a branch `hosting/render-pilot` para obter o MVP completo e siga
 Vite em memória, fixture PostgreSQL local, Render/Supabase e a reinstalação do
 bridge privado. O banco hospedado ainda exige configuração da Session pooler no
 Render; isso não bloqueia a demonstração local em memória.
+
+## Prática individual Standard
+
+O Vite oferece `/dashboard`, `/practice` e `/practice/:problemId` conectados ao
+catálogo autenticado e a rascunhos privados por conta, versão e linguagem.
+`/dashboard?mode=preview` mantém a demonstração local separada, sem importação
+automática de código. Consulte [contratos, migration e validação local](docs/52_STANDARD_SYNCHRONIZED_DRAFTS.md).

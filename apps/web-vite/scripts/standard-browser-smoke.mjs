@@ -25,6 +25,7 @@ const check = (name) => checks.push(name);
 try {
   await page.goto(origin + '/');
   await page.getByRole('link', { name: 'Standard', exact: true }).click();
+  await button('Demonstração local').click();
   await expect(
     page.getByRole('heading', { name: /Um problema/ })
   ).toBeVisible();
@@ -100,7 +101,7 @@ try {
   await expect(
     page.getByRole('heading', { name: 'Escolha sua próxima ideia.' })
   ).toBeVisible();
-  await page.goto(origin + '/practice/conta-da-expedicao');
+  await page.goto(origin + '/practice/conta-da-expedicao?mode=preview');
   check('direct route and browser back/forward');
   for (const width of [1440, 768, 320]) {
     await page.setViewportSize({ width, height: 1000 });
@@ -109,7 +110,7 @@ try {
       '/practice',
       '/practice/conta-da-expedicao'
     ]) {
-      await page.goto(origin + route);
+      await page.goto(origin + route + '?mode=preview');
       if (width < 1024 && route.includes('/practice/')) {
         await button('Editor').click();
         await expect(solution()).toHaveValue(/Monaco preservado/);
@@ -144,7 +145,7 @@ try {
   );
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(origin + '/practice/conta-da-expedicao');
+  await page.goto(origin + '/practice/conta-da-expedicao?mode=preview');
   await solution().focus();
   await page.keyboard.press('Tab');
   await expect(button('Salvar rascunho')).toBeFocused();
@@ -179,14 +180,14 @@ try {
   await expect(solution()).toHaveValue('unsaved in session');
   await button('Salvar rascunho').click();
   check('unsaved edits preserved during internal navigation');
-  await page.goto(origin + '/dashboard');
+  await page.goto(origin + '/dashboard?mode=preview');
   page.once('dialog', (dialog) => dialog.accept());
   await button('Apagar todos os rascunhos').click();
   await expect(
     page.getByText('Ainda não há rascunhos.', { exact: false })
   ).toBeVisible();
   check('explicit reset of all demonstration drafts');
-  await page.goto(origin + '/practice/inexistente');
+  await page.goto(origin + '/practice/inexistente?mode=preview');
   await expect(
     page.getByRole('heading', { name: 'Desafio não encontrado.' })
   ).toBeVisible();
@@ -199,7 +200,7 @@ try {
       localStorage.setItem(key, '{broken');
   });
   const recovery = await broken.newPage();
-  await recovery.goto(origin + '/practice/conta-da-expedicao');
+  await recovery.goto(origin + '/practice/conta-da-expedicao?mode=preview');
   await expect(recovery.getByRole('alert')).toContainText(
     'Não foi possível acessar'
   );
@@ -224,7 +225,7 @@ try {
     });
   });
   const unavailable = await blocked.newPage();
-  await unavailable.goto(origin + '/practice/conta-da-expedicao');
+  await unavailable.goto(origin + '/practice/conta-da-expedicao?mode=preview');
   await unavailable
     .getByRole('textbox', { name: 'Código da solução' })
     .fill('preservado sem storage');
@@ -249,7 +250,7 @@ try {
   const fallbackContext = await browser.newContext();
   const fallback = await fallbackContext.newPage();
   await fallback.route(/editor(?:\.|__)api/, (route) => route.abort());
-  await fallback.goto(origin + '/practice/conta-da-expedicao');
+  await fallback.goto(origin + '/practice/conta-da-expedicao?mode=preview');
   await fallback
     .getByRole('textbox', { name: 'Código da solução' })
     .fill('fallback intact');

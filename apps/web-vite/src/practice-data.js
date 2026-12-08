@@ -105,13 +105,12 @@ const normalize = (value) =>
     .replace(/\p{Diacritic}/gu, '')
     .toLocaleLowerCase('pt-BR')
     .trim();
-export function filterChallenges({
-  query = '',
-  difficulty = '',
-  topic = ''
-} = {}) {
+export function filterChallenges(
+  { query = '', difficulty = '', topic = '' } = {},
+  collection = challenges
+) {
   const search = normalize(query);
-  return challenges.filter(
+  return collection.filter(
     (challenge) =>
       (!difficulty || challenge.difficulty === difficulty) &&
       (!topic || challenge.topics.includes(topic)) &&

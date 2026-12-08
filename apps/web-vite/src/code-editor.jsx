@@ -5,6 +5,7 @@ export function CodeEditor({
   onChange,
   readOnly = false,
   language = 'plaintext',
+  maxLength = 20000,
   description = 'Texto para revisão humana. Seu código não será executado. Tab sai do editor.'
 }) {
   const [enhanced, setEnhanced] = useState(false);
@@ -122,7 +123,7 @@ export function CodeEditor({
           id={`${labelId}-input`}
           aria-labelledby={labelId}
           rows={12}
-          maxLength={20000}
+          maxLength={maxLength}
           value={value}
           readOnly={readOnly}
           onChange={(e) => onChange(e.target.value)}

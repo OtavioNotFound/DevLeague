@@ -7,7 +7,7 @@ import { ConnectedEducation } from './education-connected.jsx';
 import { PlatformApi } from './platform-api.jsx';
 import { Brand } from './ui.jsx';
 import { Landing } from './landing.jsx';
-import { Standard } from './standard.jsx';
+import { Standard } from './standard-area.jsx';
 import './styles.css';
 import './education-teacher.css';
 
@@ -188,6 +188,16 @@ function TalentArea() {
 function App() {
   const [path, setPath] = useState(readPath);
   const main = useRef(null);
+  const currentUrl = useRef(location.pathname + location.search);
+  const historyIndex = useRef(history.state?.devleagueIndex ?? 0);
+  const restoringHistory = useRef(false);
+  useEffect(() => {
+    history.replaceState(
+      { ...history.state, devleagueIndex: historyIndex.current },
+      '',
+      location.href
+    );
+  }, []);
   const focusOnRouteChange = useRef(false);
   const title =
     navigation.find((item) => item.path === path)?.title ??
@@ -199,7 +209,35 @@ function App() {
 
   useEffect(() => {
     function onPopState() {
+      if (restoringHistory.current) {
+        restoringHistory.current = false;
+        return;
+      }
       const nextPath = readPath();
+      const nextIndex = history.state?.devleagueIndex;
+      if (
+        !window.dispatchEvent(
+          new Event('devleague-before-navigation', { cancelable: true })
+        )
+      ) {
+        if (
+          typeof nextIndex === 'number' &&
+          nextIndex !== historyIndex.current
+        ) {
+          restoringHistory.current = true;
+          history.go(historyIndex.current - nextIndex);
+        } else {
+          history.pushState(
+            { devleagueIndex: historyIndex.current },
+            '',
+            currentUrl.current
+          );
+        }
+        return;
+      }
+      historyIndex.current =
+        typeof nextIndex === 'number' ? nextIndex : historyIndex.current;
+      currentUrl.current = location.pathname + location.search;
       if (nextPath !== path) {
         focusOnRouteChange.current = true;
         setPath(nextPath);
@@ -230,11 +268,22 @@ function App() {
       return;
     event.preventDefault();
     const nextPath = event.currentTarget.pathname;
-    if (location.pathname !== nextPath) history.pushState(null, '', nextPath);
+    const nextUrl = nextPath + event.currentTarget.search;
+    if (location.pathname + location.search === nextUrl) return true;
+    if (
+      !window.dispatchEvent(
+        new Event('devleague-before-navigation', { cancelable: true })
+      )
+    )
+      return false;
+    historyIndex.current += 1;
+    history.pushState({ devleagueIndex: historyIndex.current }, '', nextUrl);
+    currentUrl.current = nextUrl;
     if (path !== nextPath) {
       focusOnRouteChange.current = true;
       setPath(nextPath);
     }
+    return true;
   }
 
   return (
@@ -249,7 +298,12 @@ function App() {
             {navigation.map((item) => (
               <a
                 key={item.path}
-                href={item.path}
+                href={
+                  item.path === '/dashboard' &&
+                  new URLSearchParams(location.search).get('mode') === 'preview'
+                    ? '/dashboard?mode=preview'
+                    : item.path
+                }
                 aria-current={
                   path === item.path ||
                   (item.path === '/dashboard' && path.startsWith('/practice'))

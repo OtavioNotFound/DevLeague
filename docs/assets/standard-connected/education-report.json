@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "httpChecks": 22,
+  "browser": [
+    "project authoring",
+    "milestone reload",
+    "repository delivery",
+    "rubric boundaries",
+    "private then published grade",
+    "grade reload",
+    "responsive teacher/student"
+  ],
+  "pageErrors": 0,
+  "identity": "local JWT issuer; no hosted Supabase"
+}

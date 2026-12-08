@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "checks": [
+    "upgrade from migrations 0001–0016 applies only 0017",
+    "existing identity, Education and catalog data unchanged",
+    "migration re-run verifies checksums and applies nothing"
+  ]
+}

@@ -51,14 +51,14 @@ export async function startFixture({
     ])
   );
   let issuer;
-  async function sign(account) {
+  async function sign(account, expiration = '5m') {
     return new SignJWT({ email_verified: true, role: 'authenticated' })
       .setProtectedHeader({ alg: 'ES256', kid: jwk.kid })
       .setIssuer(`${issuer}/auth/v1`)
       .setAudience('authenticated')
       .setSubject(account.subject)
       .setIssuedAt()
-      .setExpirationTime('5m')
+      .setExpirationTime(expiration)
       .sign(privateKey);
   }
   const user = (a) => ({
@@ -205,7 +205,7 @@ export async function startFixture({
       organizationId,
       otherOrganizationId,
       db,
-      sign: (name) => sign(accounts[name]),
+      sign: (name, expiration = '5m') => sign(accounts[name], expiration),
       close: async () => {
         await app.close();
         await closeDatabase(db);

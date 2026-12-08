@@ -1,5 +1,7 @@
 # 51 — Standard: primeira jornada individual
 
+> Continuação: [52 — rascunhos sincronizados](52_STANDARD_SYNCHRONIZED_DRAFTS.md). Este documento registra o primeiro incremento demonstrativo.
+
 Incremento de desenvolvimento de 08/12/2026. Demonstração explícita, sem execução
 ou avaliação de código. Implementação isolada na branch `feat/standard-practice`.
 

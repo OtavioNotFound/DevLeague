@@ -147,8 +147,10 @@ try {
   browser = await chromium.launch();
   const teacher = await browser.newPage(),
     student = await browser.newPage();
-  for (const page of [teacher, student])
+  for (const page of [teacher, student]) {
+    page.setDefaultTimeout(10000);
     page.on('pageerror', (e) => errors.push(e.message));
+  }
   async function login(page, email) {
     await page.goto(origin + '/education');
     await page.getByLabel('E-mail', { exact: true }).fill(email);
@@ -157,9 +159,12 @@ try {
     await expect(
       page.getByRole('button', { name: 'Sair', exact: true })
     ).toBeVisible();
-    await page
-      .getByRole('button', { name: 'Exercícios e projetos', exact: true })
-      .click();
+    if (email === 'student@example.test') {
+      await page.getByLabel('Turma', { exact: false }).selectOption(c.classroomId);
+    } else {
+      await page.getByRole('button', { name: 'Exercícios e projetos', exact: true }).click();
+    }
+    await page.getByRole('link', { name: 'Atividades', exact: true }).click();
   }
   await login(teacher, 'teacher@example.test');
   await teacher
@@ -181,13 +186,33 @@ try {
   await teacher
     .getByLabel('Entregáveis obrigatórios', { exact: true })
     .fill('README e código.');
-  await teacher.getByLabel(/Marcos —/).fill('Protótipo | Descrever decisões');
-  await teacher.getByRole('button', { name: 'Continuar', exact: true }).click();
   await teacher
-    .getByLabel(/Rubrica —/)
-    .fill(
-      'Clareza | 5 | Explicar decisões\nFuncionalidade | 5 | Atender requisitos'
-    );
+    .getByRole('button', { name: 'Adicionar marco', exact: true })
+    .click();
+  await teacher
+    .getByLabel('Nome do marco 1', { exact: true })
+    .fill('Protótipo');
+  await teacher
+    .getByLabel('Descrição do marco 1', { exact: true })
+    .fill('Descrever decisões');
+  await teacher.getByRole('button', { name: 'Continuar', exact: true }).click();
+  for (const [index, [name, description]] of [
+    ['Clareza', 'Explicar decisões'],
+    ['Funcionalidade', 'Atender requisitos']
+  ].entries()) {
+    await teacher
+      .getByRole('button', { name: 'Adicionar critério', exact: true })
+      .click();
+    await teacher
+      .getByLabel(`Nome do critério ${index + 1}`, { exact: true })
+      .fill(name);
+    await teacher
+      .getByLabel(`Pontos máximos ${index + 1}`, { exact: true })
+      .fill('5');
+    await teacher
+      .getByLabel(`Descrição do critério ${index + 1}`, { exact: true })
+      .fill(description);
+  }
   await teacher
     .getByRole('button', { name: 'Salvar rascunho', exact: true })
     .click();
@@ -216,9 +241,7 @@ try {
     'Rascunho e progresso salvos.'
   );
   await student.reload();
-  await student
-    .getByRole('button', { name: 'Exercícios e projetos', exact: true })
-    .click();
+  await student.getByLabel('Turma', { exact: false }).selectOption(c.classroomId);
   await student
     .getByRole('button', { name: /Projeto completo no navegador/ })
     .click();
@@ -244,6 +267,7 @@ try {
     400
   );
   await request('otherTeacher', `${pp}/submissions`, 'GET', undefined, 404);
+  student.once('dialog', (dialog) => dialog.accept());
   await student
     .getByRole('button', { name: 'Enviar solução', exact: true })
     .click();
@@ -260,6 +284,9 @@ try {
     { body: 'inválido', scores: [{ awardedPoints: 6 }, { awardedPoints: 5 }] },
     400
   );
+  await teacher
+    .getByRole('link', { name: 'Entregas e feedback', exact: true })
+    .click();
   await teacher
     .getByLabel('Feedback manual', { exact: true })
     .fill('Projeto revisado.');
@@ -285,9 +312,7 @@ try {
     student.getByText('Resultado: 8.75 / 10 pontos', { exact: true })
   ).toBeVisible();
   await student.reload();
-  await student
-    .getByRole('button', { name: 'Exercícios e projetos', exact: true })
-    .click();
+  await student.getByLabel('Turma', { exact: false }).selectOption(c.classroomId);
   await student
     .getByRole('button', { name: /Projeto completo no navegador/ })
     .click();
@@ -317,6 +342,7 @@ try {
         animations: 'disabled'
       });
     }
+  await teacher.getByRole('link', { name: 'Atividades', exact: true }).click();
   await teacher
     .getByRole('button', {
       name: 'Editar atividade / nova versão',
@@ -327,7 +353,12 @@ try {
   await expect(
     edit.getByLabel('Título da atividade', { exact: true })
   ).toHaveValue('Projeto completo no navegador');
-  await expect(edit.getByLabel(/Marcos —/)).toHaveValue(/Protótipo/);
+  await expect(edit.getByLabel('Nome do marco 1', { exact: true })).toHaveValue(
+    'Protótipo'
+  );
+  await expect(
+    edit.getByLabel('Descrição do marco 1', { exact: false })
+  ).toHaveValue('Descrever decisões');
   await edit
     .getByLabel('Título da atividade', { exact: true })
     .fill('Projeto revisado v2');

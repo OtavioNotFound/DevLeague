@@ -58,7 +58,7 @@ export function ActionForm({ fields, submit, onSave, disabled = false }) {
     </form>
   );
 }
-function SignIn({ auth }) {
+export function SignIn({ auth, introduction = null }) {
   const [mode, setMode] = useState('signin'),
     [error, setError] = useState(''),
     [notice, setNotice] = useState(''),
@@ -99,9 +99,10 @@ function SignIn({ auth }) {
         {signup ? 'Crie sua conta DevLeague' : 'Entrar no ambiente'}
       </h2>
       <p>
-        {signup
-          ? 'Cadastre seu e-mail e uma senha. O vínculo com turmas e o papel de professor ou aluno dependem de autorização posterior.'
-          : 'Use sua conta de professor ou aluno adulto do piloto. O vínculo é conferido pelo servidor.'}
+        {introduction ||
+          (signup
+            ? 'Cadastre seu e-mail e uma senha. O vínculo com turmas e o papel de professor ou aluno dependem de autorização posterior.'
+            : 'Use sua conta de professor ou aluno adulto do piloto. O vínculo é conferido pelo servidor.')}
       </p>
       {signup && fixture ? (
         <p className="preview-note">

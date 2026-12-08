@@ -757,7 +757,7 @@
 .teacher-shell[data-view='reviews'] .assignment-detail > .instruction-text,
 .teacher-shell[data-view='reviews']
   .assignment-detail
-  > section:not(.submission-review) {
+  > section:not(.submission-review):not(.review-workspace) {
   display: none;
 }
 .teacher-shell[data-view='reviews'] .assignment-detail > h4 {

@@ -414,3 +414,32 @@
   background: #951020;
   border-color: #951020;
 }
+.standard-account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+.standard-problem-text {
+  white-space: pre-wrap;
+  color: var(--muted);
+  margin: 20px 0 32px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.standard-language {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.standard-language select {
+  min-height: 44px;
+  background: var(--canvas);
+  color: var(--text);
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+  padding: 8px;
+}

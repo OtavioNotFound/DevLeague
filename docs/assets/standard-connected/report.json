@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "persistence": "real disposable local PostgreSQL",
+  "authentication": "local synthetic issuer with real ES256/JWKS verification; not hosted Supabase",
+  "checks": [
+    "real HTTP/JWT/PostgreSQL: empty code, independent owners, metadata, 400/401/404, expired signature, concurrent 200/409",
+    "real browser UI: save/refresh/sign-out, separate browser context recovery, two-user isolation and account switch",
+    "real browser concurrent 409 preserves current code and reload requires confirmation",
+    "real network offline failure/retry; unsaved navigation/language guard; per-language empty draft restored",
+    "real backend response delayed in transit cannot replace newer editor text; real expired-token 401 preserves text and retries",
+    "real challenge switch, saved dashboard continuation and 320/768/1440 without overflow",
+    "browser back cancellation preserves code and history; confirmed discard and forward recover persisted draft",
+    "delayed real response from account A cannot reveal or replace account B code after sign-out/sign-in"
+  ],
+  "errors": []
+}
