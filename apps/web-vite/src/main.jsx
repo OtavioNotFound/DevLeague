@@ -7,10 +7,12 @@ import { ConnectedEducation } from './education-connected.jsx';
 import { PlatformApi } from './platform-api.jsx';
 import { Brand } from './ui.jsx';
 import { Landing } from './landing.jsx';
+import { Standard } from './standard.jsx';
 import './styles.css';
 import './education-teacher.css';
 
 const navigation = [
+  { path: '/dashboard', title: 'Standard' },
   { path: '/education', title: 'Education' },
   { path: '/talent', title: 'Talent' },
   { path: '/developers', title: 'Desenvolvedores' },
@@ -189,7 +191,11 @@ function App() {
   const focusOnRouteChange = useRef(false);
   const title =
     navigation.find((item) => item.path === path)?.title ??
-    (path === '/' ? 'Seu código. Seu próximo nível.' : 'Página indisponível');
+    (path.startsWith('/practice')
+      ? 'Prática individual'
+      : path === '/'
+        ? 'Seu código. Seu próximo nível.'
+        : 'Página indisponível');
 
   useEffect(() => {
     function onPopState() {
@@ -210,7 +216,7 @@ function App() {
       window.scrollTo(0, 0);
       focusOnRouteChange.current = false;
     }
-  }, [title]);
+  }, [title, path]);
 
   function navigate(event) {
     if (
@@ -244,7 +250,12 @@ function App() {
               <a
                 key={item.path}
                 href={item.path}
-                aria-current={path === item.path ? 'page' : undefined}
+                aria-current={
+                  path === item.path ||
+                  (item.path === '/dashboard' && path.startsWith('/practice'))
+                    ? 'page'
+                    : undefined
+                }
                 onClick={navigate}
               >
                 {item.title}
@@ -262,6 +273,10 @@ function App() {
       >
         {path === '/' ? (
           <Landing navigate={navigate} />
+        ) : path === '/dashboard' ||
+          path === '/practice' ||
+          path.startsWith('/practice/') ? (
+          <Standard path={path} navigate={navigate} />
         ) : path === '/education' ? (
           <EducationArea />
         ) : (

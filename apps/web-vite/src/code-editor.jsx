@@ -4,7 +4,8 @@ export function CodeEditor({
   value,
   onChange,
   readOnly = false,
-  language = 'plaintext'
+  language = 'plaintext',
+  description = 'Texto para revisão humana. Seu código não será executado. Tab sai do editor.'
 }) {
   const [enhanced, setEnhanced] = useState(false);
   const [error, setError] = useState('');
@@ -20,9 +21,27 @@ export function CodeEditor({
     if (!enhanced) return;
     let disposed = false,
       subscription;
-    import('monaco-editor/esm/vs/editor/editor.api')
-      .then((monaco) => {
+    Promise.all([
+      import('monaco-editor/esm/vs/editor/editor.api'),
+      language === 'javascript'
+        ? import('monaco-editor/esm/vs/basic-languages/javascript/javascript')
+        : Promise.resolve()
+    ])
+      .then(([monaco, syntax]) => {
         if (disposed) return;
+        if (
+          syntax &&
+          !monaco.languages
+            .getLanguages()
+            .some((item) => item.id === 'javascript')
+        ) {
+          monaco.languages.register({ id: 'javascript' });
+          monaco.languages.setMonarchTokensProvider(
+            'javascript',
+            syntax.language
+          );
+          monaco.languages.setLanguageConfiguration('javascript', syntax.conf);
+        }
         globalThis.MonacoEnvironment = { getWorker: () => new EditorWorker() };
         monaco.editor.defineTheme('devleague', {
           base: 'vs-dark',
@@ -55,7 +74,7 @@ export function CodeEditor({
           scrollBeyondLastLine: false
         });
         subscription = editor.current.onDidChangeModelContent(() =>
-          change.current(editor.current.getValue())
+          change.current((initial.current = editor.current.getValue()))
         );
       })
       .catch(() => {
@@ -82,15 +101,17 @@ export function CodeEditor({
   }, [value]);
   return (
     <div className="code-input">
-      <label id={labelId}>Código da solução</label>
-      <p className="muted">
-        Texto para revisão humana. Seu código não será executado. Tab sai do
-        editor.
-      </p>
+      <label id={labelId} htmlFor={`${labelId}-input`}>
+        Código da solução
+      </label>
+      <p className="muted">{description}</p>
       <button
         className="button quiet"
         type="button"
-        onClick={() => setEnhanced(!enhanced)}
+        onClick={() => {
+          setError('');
+          setEnhanced(!enhanced);
+        }}
       >
         {enhanced ? 'Usar editor de texto' : 'Usar Monaco'}
       </button>
@@ -98,6 +119,7 @@ export function CodeEditor({
         <div className="monaco-host" ref={host} aria-labelledby={labelId} />
       ) : (
         <textarea
+          id={`${labelId}-input`}
           aria-labelledby={labelId}
           rows={12}
           maxLength={20000}

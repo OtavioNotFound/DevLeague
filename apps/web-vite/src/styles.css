@@ -1261,6 +1261,7 @@ p {
   .header-inner nav {
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 0;
   }
   .header-inner nav a {

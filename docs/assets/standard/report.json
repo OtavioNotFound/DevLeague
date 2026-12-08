@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "origin": "http://localhost:5173",
+  "checks": [
+    "search, combined filters, empty state and reset",
+    "dashboard → catalog → edit → save → leave → resume → refresh; real Monaco preserves edits",
+    "direct route and browser back/forward",
+    "dashboard, catalog, workspace: 320/768/1440, no horizontal overflow, mobile panel changes preserve code",
+    "keyboard exit, visible focus, reduced motion, reset cancel/confirm and refresh",
+    "unsaved edits preserved during internal navigation",
+    "explicit reset of all demonstration drafts",
+    "unknown challenge recovery; zero Standard API calls or judging",
+    "browser corrupted storage recovery and unavailable storage session retention",
+    "Monaco loading failure restores accessible textarea without losing text",
+    "Education entry and explicit demonstration navigation preserved"
+  ],
+  "errors": [],
+  "standardApiRequests": 0
+}
