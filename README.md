@@ -1,10 +1,14 @@
 # DevLeague — documentação de produto e arquitetura
 
-> Status: **implementação inicial da V0.1; núcleo competitivo em desenvolvimento**  
-> Última revisão documental: 2026-08-11  
+> Status: **implementação inicial da V0.1; núcleo competitivo em desenvolvimento**
+>
+> Última revisão documental: 2026-12-07
+>
 > Nome: `DevLeague` é um codinome provisório.
 
-DevLeague é uma plataforma Brazil-first de prática e competição em programação. A V0.1 existe para validar uma hipótese: duas pessoas querem disputar um problema, concluir a partida e jogar novamente.
+DevLeague é uma plataforma Brazil-first de prática e competição em programação. A V0.1 original valida se duas pessoas querem disputar um problema, concluir a partida e jogar novamente.
+
+O [MVP acadêmico do PI](docs/30_PI_MVP_SCOPE.md), com entrega em **18/12/2026**, prioriza **Education, Talent e Platform API** em um piloto local com dados sintéticos e perfis adultos. Arena segue acessível como área secundária. O [ADR-011](docs/16_DECISOES_ARQUITETURAIS.md#adr-011--escopo-acadêmico-do-pi-e-frontend-paralelo) registra a autorização local para introduzir JavaScript ES modules, React e Vite incrementalmente em `apps/web-vite`, com `apps/web` (Next.js) como fallback e o monólito NestJS/TypeScript como backend.
 
 ## Estado da implementação
 
@@ -27,6 +31,8 @@ Incrementos de domínio e persistência concluídos:
 - matchmaking Redis com heartbeat, faixa progressiva e reserva recuperável antes da criação transacional da partida;
 - gateway Socket.IO para `match.join`/`match.resync` e presença mínima;
 - OpenAPI 3.0 em `/api/docs` e `/api/docs-json`;
+- [API autenticada de Education para o piloto local](docs/33_PI_EDUCATION_HTTP.md), com turmas, matrículas, atividades, entregas e feedback manual;
+- [Portal Platform API no Vite](docs/34_PI_PLATFORM_API.md), com quickstart HTTP local e playground simulado;
 - pacote público `@devleague/contracts` e [handoff de frontend](docs/18_FRONTEND_HANDOFF.md);
 - envelope de erro correlacionado por `X-Request-Id` e CORS por allowlist;
 - `apps/api`: liveness `GET /api/v1/health` e readiness PostgreSQL `GET /api/v1/health/ready`;
@@ -75,13 +81,13 @@ docs/              especificação e ADRs
 
 ## Como usar esta documentação
 
-1. Leia [Visão do produto](docs/01_VISAO_DO_PRODUTO.md) e [Escopo da V0.1](docs/02_ESCOPO_MVP_V0_1.md).
+1. Leia [Visão do produto](docs/01_VISAO_DO_PRODUTO.md), [Escopo original da V0.1](docs/02_ESCOPO_MVP_V0_1.md) e [Escopo acadêmico do PI](docs/30_PI_MVP_SCOPE.md).
 2. Para comportamento, a fonte de verdade é [Regras de negócio](docs/03_REGRAS_DE_NEGOCIO.md).
 3. Para contratos verificáveis, consulte [Requisitos funcionais](docs/05_REQUISITOS_FUNCIONAIS.md) e [não funcionais](docs/06_REQUISITOS_NAO_FUNCIONAIS.md).
 4. Para implementação, leia [Arquitetura](docs/07_ARQUITETURA_DO_SISTEMA.md), [Dados](docs/08_MODELO_DE_DADOS.md), [API](docs/09_API_SPEC.md), [Judge](docs/10_CODE_JUDGE_SPEC.md) e [Realtime](docs/11_REALTIME_MATCH_SPEC.md).
 5. Agentes de implementação devem cumprir [CODEX_INSTRUCTIONS](docs/17_CODEX_INSTRUCTIONS.md).
 
-Quando houver divergência, não escolha silenciosamente. Use esta precedência: decisão aprovada/ADR aceita → regra de negócio → requisito → especificação técnica → especificação de tela. Registre e resolva a inconsistência antes de implementar.
+Em divergências, siga a ordem de precedência: decisão aprovada/ADR aceita → regra de negócio → requisito → especificação técnica → especificação de tela. O recorte do PI prevalece para a entrega acadêmica nos pontos aprovados pelo ADR-011. Registre e resolva inconsistências antes de implementar.
 
 ## Índice
 
@@ -104,8 +110,11 @@ Quando houver divergência, não escolha silenciosamente. Use esta precedência:
 | [15 — Roadmap](docs/15_ROADMAP.md) | horizontes e checkpoints |
 | [16 — ADRs](docs/16_DECISOES_ARQUITETURAIS.md) | decisões e consequências |
 | [17 — Agentes](docs/17_CODEX_INSTRUCTIONS.md) | regras para futuras mudanças |
+| [30 — MVP acadêmico do PI](docs/30_PI_MVP_SCOPE.md) | recorte local aprovado, sequência, estado e critérios de aceite |
 
 ### Horizontes futuros
+
+As notas abaixo registram as propostas completas. O PI aprova o recorte local descrito no documento 30.
 
 [Education](docs/future/EDUCATION.md) · [VS Code](docs/future/VSCODE_EXTENSION.md) · [Talent](docs/future/TALENT.md) · [Platform API](docs/future/PLATFORM_API.md) · [Marketplace](docs/future/MARKETPLACE.md) · [Monetização](docs/future/MONETIZACAO.md) · [Integridade e IA](docs/future/INTEGRIDADE_E_IA.md)
 
@@ -124,7 +133,7 @@ Quando houver divergência, não escolha silenciosamente. Use esta precedência:
 - A V0.1 usará execução gerenciada após diligência de fornecedor; provider ainda não selecionado.
 - O domínio depende de uma porta interna simples de execução, nunca da API específica do provider.
 
-## Pendências bloqueantes antes de implementar
+## Gates da alpha competitiva
 
 1. Contratar e validar o provider de judge conforme ADR-004 e `10_CODE_JUDGE_SPEC.md`.
 2. Realizar teste técnico (spike descartável) de latência, concorrência, callbacks, limites e retenção com credenciais de avaliação.
@@ -135,8 +144,21 @@ Quando houver divergência, não escolha silenciosamente. Use esta precedência:
 
 A rota pública `/schools` apresenta a área do professor com busca e seleção de
 turmas, criação de turma e rascunhos de atividades com prazo e orientações.
-Os dados são fictícios; sair da página ou recarregar restaura os exemplos.
-Não há backend institucional, matrícula ou persistência neste incremento.
+O fluxo demonstrativo usa dados fictícios em memória e restaura os exemplos
+ao recarregar ou sair da página.
 
 Inicie com `pnpm dev:web` e abra `http://localhost:3000/schools`.
 Veja [o escopo e a validação](docs/27_ESCOLAS_FRONTEND_2026_12_04.md).
+
+## Recuperação do piloto — 08/12/2026
+
+O worktree acadêmico agora oferece Education e Talent conectados à API NestJS e
+PostgreSQL, com revisão humana, além das prévias isoladas e do portal `/developers`.
+A validação local usa identidades sintéticas separadas e JWKS ES256 descartável;
+não equivale a testar Supabase hospedado. O Next.js permanece como fallback.
+
+Consulte [recuperação, comandos e evidências](docs/35_PI_RECOVERY_2026_12_08.md) e
+[Talent: persistência, HTTP e rollback](docs/36_PI_TALENT_PERSISTENCE_HTTP.md).
+A demonstração local é iniciada com `npm run pi:dev` na pasta do bridge, ou
+`pnpm dev:pi:fixture` neste worktree com TEST_DATABASE_URL descartável. Os gates
+competitivos e a restrição do piloto a dados adultos sintéticos continuam ativos.

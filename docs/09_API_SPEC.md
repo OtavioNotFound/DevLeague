@@ -173,3 +173,14 @@ Persistir hash do payload, status e resposta por janela. Mesma chave+mesmo paylo
 
 Mudança aditiva é permitida. Remover/renomear campos, alterar semântica de evento ou código exige nova versão ou período de compatibilidade. O cliente deve ignorar campos desconhecidos e não interpretar mensagem humana como código.
 
+## 14. Education no PI
+
+Consulte o [contrato HTTP do piloto](33_PI_EDUCATION_HTTP.md) para rotas, permissões por recurso, limites e semântica de repetição das operações de Education.
+
+
+## Talent — piloto acadêmico local
+
+O incremento autorizado no ADR-011 expõe contratos internos autenticados de empresa,
+avaliação, convite, consentimento, entrega e feedback humano. Veja
+[36 — Talent persistente](36_PI_TALENT_PERSISTENCE_HTTP.md). As rotas do piloto
+respondem 404 em produção. Não é uma API pública externa de execução de código.

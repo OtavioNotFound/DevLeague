@@ -1,12 +1,27 @@
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { AppModule } from './app.module.js';
 import { ApiExceptionFilter } from './http/api-exception.filter.js';
 import { requestIdMiddleware } from './http/request-id.js';
+import { assertHostedPilotEnvironment } from './hosting/pilot-environment.js';
+import type { AppModule } from './app.module.js';
+import type { PilotHttpModule } from './hosting/pilot-http.module.js';
+
+const hostedPilot = process.env.VERCEL === '1';
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule, { bufferLogs: true });
+  let rootModule:
+    | typeof AppModule
+    | typeof PilotHttpModule;
+
+  if (hostedPilot) {
+    assertHostedPilotEnvironment();
+    ({ PilotHttpModule: rootModule } = await import('./hosting/pilot-http.module.js'));
+  } else {
+    ({ AppModule: rootModule } = await import('./app.module.js'));
+  }
+
+  const app = await NestFactory.create(rootModule, { bufferLogs: true });
   app.setGlobalPrefix('api/v1');
   app.enableShutdownHooks();
   app.use(requestIdMiddleware);
@@ -15,6 +30,7 @@ async function bootstrap(): Promise<void> {
     response.setHeader('X-Frame-Options', 'DENY');
     response.setHeader('Referrer-Policy', 'no-referrer');
     response.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+    if (hostedPilot) response.setHeader('Cache-Control', 'no-store');
     next();
   });
   app.useGlobalFilters(new ApiExceptionFilter());

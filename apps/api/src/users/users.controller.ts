@@ -7,7 +7,10 @@ import {
   Post,
   UseGuards
 } from '@nestjs/common';
-import { CurrentPrincipal, type AuthPrincipal } from '../auth/auth-principal.js';
+import {
+  CurrentPrincipal,
+  type AuthPrincipal
+} from '../auth/auth-principal.js';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { UsersService, type MeResponse } from './users.service.js';
 
@@ -32,7 +35,10 @@ export class UsersController {
     @CurrentPrincipal() principal: AuthPrincipal,
     @Body() body: BootstrapBody
   ): Promise<MeResponse> {
-    if (typeof body.username !== 'string' || !/^[A-Za-z0-9_]{3,24}$/.test(body.username)) {
+    if (
+      typeof body.username !== 'string' ||
+      !/^[A-Za-z0-9_]{3,24}$/.test(body.username)
+    ) {
       throw new BadRequestException({
         code: 'INVALID_USERNAME',
         field: 'username',
@@ -40,6 +46,11 @@ export class UsersController {
       });
     }
     return this.users.bootstrap(principal, body.username);
+  }
+
+  @Get('me/policy')
+  policyVersions() {
+    return this.users.policyVersions;
   }
 
   @Get('me')

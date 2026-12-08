@@ -81,3 +81,15 @@
 **Alternativas:** pools totalmente separados (duplica conteúdo e agrava cold start); impedir partida sem inédito (disponibilidade); geração automática (fora do MVP).  
 **Consequências:** justiça mensurável, não perfeita; requer conteúdo suficiente e rotação.
 
+## ADR-011 — Escopo acadêmico do PI e frontend paralelo
+
+**Status:** Accepted para o PI de 18/12/2026.
+
+**Contexto.** A V0.1 documenta a hipótese competitiva original. A entrega acadêmica foi aprovada como piloto local com perfis adultos e dados sintéticos.
+
+**Decisão.** Priorizar Education, Talent e Platform API, com Arena acessível como área secundária. O operador local autoriza a migração incremental do frontend para JavaScript ES modules, React e Vite em `apps/web-vite`, com `apps/web` (Next.js) como fallback conforme o ADR-007. Preservar o backend NestJS/TypeScript, o worker existente, as regras de negócio, os contratos, os dados e os gates.
+
+**Limites.** Persistência dos fluxos acadêmicos no monólito, autorização no servidor e avaliação humana. Platform API entrega documentação e simulação local. Menores, operação institucional ou de contratação real, contratação automatizada, execução arbitrária, serviços pagos e implantação/cutover de produção ficam bloqueados.
+
+**Consequências:** validar a navegação do frontend paralelo primeiro, depois Education, Talent, portal e regressões. A coexistência dos frontends exige verificar o fallback e preservar os contratos. O [escopo do PI](30_PI_MVP_SCOPE.md) define a sequência e o aceite. Os ADRs anteriores seguem como histórico e referência para a V0.1 competitiva.
+

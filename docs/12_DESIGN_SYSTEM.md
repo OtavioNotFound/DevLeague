@@ -1,5 +1,12 @@
 # 12 — Design system
 
+> Atualização de referência visual — 08/12/2026: a restauração autorizada do
+> Vite adota os valores implementados em `apps/web/app/redesign.css`, a marca
+> de `apps/web/components/brand.tsx` e os padrões de `schools/schools.css`.
+> A proposta azul registrada abaixo é histórica, não a paleta atual do Vite.
+> Ver `docs/37_RESTAURACAO_VISUAL_VITE.md` para tokens, escopo e evidências.
+
+
 ## 1. Direção
 
 Gamificado e profissional: competição, tecnologia, progresso e clareza. Evitar cassino, infantilização, cyberpunk excessivo e aparência de LMS/ERP. A interface usa energia visual no `Jogar`, countdown e resultado; o editor permanece calmo e legível.
