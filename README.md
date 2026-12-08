@@ -162,3 +162,11 @@ Consulte [recuperação, comandos e evidências](docs/35_PI_RECOVERY_2026_12_08.
 A demonstração local é iniciada com `npm run pi:dev` na pasta do bridge, ou
 `pnpm dev:pi:fixture` neste worktree com TEST_DATABASE_URL descartável. Os gates
 competitivos e a restrição do piloto a dados adultos sintéticos continuam ativos.
+
+## Continuar em outro computador
+
+Clone a branch `hosting/render-pilot` para obter o MVP completo e siga
+[docs/47_CROSS_DEVICE_SETUP.md](docs/47_CROSS_DEVICE_SETUP.md). Esse guia cobre
+Vite em memória, fixture PostgreSQL local, Render/Supabase e a reinstalação do
+bridge privado. O banco hospedado ainda exige configuração da Session pooler no
+Render; isso não bloqueia a demonstração local em memória.
