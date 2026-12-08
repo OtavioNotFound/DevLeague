@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "frontend": "https://dev-league-hwftn16cy-otavio-moury-s-projects.vercel.app",
+  "commit": "6af8f59d95085db85b8e82a9381a349016a3b438",
+  "checks": [
+    {
+      "route": "/education",
+      "status": 200
+    },
+    {
+      "route": "/education?educationView=activities",
+      "status": 200
+    },
+    {
+      "route": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "route": "/api/v1/health/ready",
+      "status": 200
+    },
+    {
+      "route": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "route": "Supabase Auth settings",
+      "status": 200
+    },
+    {
+      "route": "Teacher sign-in and refresh",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": []
+}

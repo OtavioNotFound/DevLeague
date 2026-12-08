@@ -186,3 +186,27 @@ Os procedimentos para continuar em casa estão no documento 47.
 
 Próxima prioridade de produto registrada — DevLeague Standard MVP. Nenhum recurso
 desse produto foi implementado durante o encerramento.
+
+## Conferência curta executada no encerramento
+
+O Preview de 6af8f59 ficou READY e foi conferido por Playwright com acesso protegido
+oficial, sem interceptação HTTP. /education e a navegação direta com educationView
+retornaram 200. Pelo proxy da Vercel, health e readiness PostgreSQL retornaram 200,
+e /me sem token retornou 401. Supabase Auth settings retornou 200 com e-mail ativo.
+O professor sintético fez login, abriu Atividades e recarregou a página com sucesso.
+Zero pageerrors. Esta sessão fez somente essa conferência curta; a jornada completa,
+13 testes, lint e build são evidências das sessões de validação registradas acima.
+
+Registro sanitizado e captura foram sincronizados em
+
+- docs/assets/education/handoff-report.json
+- docs/assets/education/handoff-preview.png
+
+Bridge remoto acessível, HEAD observado 1cc87e21226f974241b585ad47fadd97cf2098f7.
+Sem clone em NERDFUDIDO/devleague-agent-bridge, não havia alterações locais do bridge
+a enviar. Nenhuma sessão autônoma foi iniciada.
+
+As contas sintéticas existentes continuam configuradas localmente. A conferência
+curta e a jornada real com essas contas dispensam a chave administrativa. O script
+de criação/administração de contas só é necessário quando houver provisionamento
+novo e credencial administrativa disponível de forma segura.

@@ -313,3 +313,18 @@ A próxima sessão prioriza DevLeague Standard MVP, começando pelo escopo do da
 individual, catálogo, workspace Monaco, trilhas, projetos independentes, progresso e
 perfil. Arena permanece secundária. Esses recursos ainda não foram implementados
 nesta sessão de handoff. Preserve o marco Education antes de iniciar esse trabalho.
+
+## Snapshot da conferência de encerramento
+
+Commit remoto conferido antes deste registro 6af8f59d95085db85b8e82a9381a349016a3b438.
+Preview conferido
+https://dev-league-hwftn16cy-otavio-moury-s-projects.vercel.app/education
+
+A URL estável da branch acima acompanha também os commits posteriores de documentação.
+As rotas, o proxy e o login de leitura foram aprovados. Consulte o registro sanitizado
+em docs/assets/education/handoff-report.json. Nenhuma alteração de aplicação ocorreu
+nestes commits de handoff.
+
+No PowerShell com bloqueio de scripts .ps1, use pnpm.cmd nos comandos equivalentes.
+Isso dispensa mudanças de política de execução. Se precisar instalar o gerenciador
+em casa, use a versão fixada npm install --global pnpm@11.16.0.
