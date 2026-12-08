@@ -1,0 +1,29 @@
+{
+  "projectRef": "pfyhseakxuhbcskauuii",
+  "environment": "development",
+  "migration": {
+    "version": "0017_practice_drafts.sql",
+    "checksum": "043cdadf6a84485065ef6384760f7365fc68abc9e32ff50713b3e19a82573db0",
+    "applied_at": "2026-12-08T23:29:44.304942+00:00"
+  },
+  "previousMigrationsVerified": 16,
+  "migrationCount": 17,
+  "rls": true,
+  "forcedRls": true,
+  "browserGrants": [],
+  "educationBefore": {
+    "feedback": 6,
+    "classrooms": 4,
+    "assignments": 6,
+    "submissions": 6,
+    "organizations": 2
+  },
+  "educationAfter": {
+    "feedback": 6,
+    "classrooms": 4,
+    "assignments": 6,
+    "submissions": 6,
+    "organizations": 2
+  },
+  "authenticatedWorkflow": "BLOCKED: dedicated synthetic credentials unavailable; no passwords reset"
+}

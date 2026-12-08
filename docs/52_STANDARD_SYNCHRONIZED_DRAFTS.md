@@ -1,5 +1,8 @@
 # 52 — Standard: catálogo real e rascunhos sincronizados
 
+Continuação operacional: [53 — piloto hospedado](53_STANDARD_HOSTED_PILOT.md).
+Este documento registra a implementação local anterior à publicação.
+
 Incremento de 08/12/2026 na branch `feat/standard-practice`, a partir de `d832dee`.
 A interface do documento 51 foi reutilizada. NestJS/TypeScript, React/JavaScript,
 Vite, Supabase Auth e PostgreSQL foram preservados. Sem dependências novas na

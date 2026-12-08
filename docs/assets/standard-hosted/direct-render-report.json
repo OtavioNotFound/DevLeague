@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "origin": "https://devleague-api-pilot.onrender.com",
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "path": "/health/ready",
+      "status": 200
+    },
+    {
+      "path": "/me/practice/drafts",
+      "status": 401
+    },
+    {
+      "path": "/problems",
+      "status": 401
+    },
+    {
+      "path": "/education/workspace",
+      "status": 401
+    }
+  ]
+}
