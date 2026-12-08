@@ -1,3 +1,5 @@
+import { PracticeDraftsController } from './practice/practice-drafts.controller.js';
+import { PracticeDraftsService } from './practice/practice-drafts.service.js';
 import { TalentController } from './talent/talent.controller.js';
 import { TalentService } from './talent/talent.service.js';
 import { Module } from '@nestjs/common';
@@ -28,6 +30,7 @@ import { UsersService } from './users/users.service.js';
 @Module({
   controllers: [
     HealthController,
+    PracticeDraftsController,
     UsersController,
     ProblemsController,
     PracticeController,
@@ -38,6 +41,7 @@ import { UsersService } from './users/users.service.js';
   ],
   providers: [
     DatabaseService,
+    PracticeDraftsService,
     AuthTokenVerifier,
     JwtAuthGuard,
     AlphaPolicyService,

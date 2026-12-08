@@ -158,3 +158,21 @@ export interface MatchRealtimeServerEvents {
     readonly connected: boolean;
   };
 }
+
+// Account-scoped draft state; never a submission or challenge completion.
+export interface PracticeDraft {
+  readonly problemVersionId: string;
+  readonly language: LanguageKey;
+  readonly source: string;
+  readonly revision: number;
+  readonly updatedAt: string;
+}
+export interface PracticeDraftSummary extends Omit<PracticeDraft, 'source'> {
+  readonly problemId: string;
+}
+export interface PracticeDraftResponse { readonly draft: PracticeDraft | null }
+export interface SavePracticeDraft { readonly source: string; readonly revision: number }
+export interface PracticeDraftList {
+  readonly items: readonly PracticeDraftSummary[];
+  readonly nextCursor: string | null;
+}

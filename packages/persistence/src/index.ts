@@ -12,3 +12,5 @@ export * from './education/education-store.js';
 
 export { TalentStore } from './talent/talent-store.js';
 export type { TalentActor, TalentScope } from './talent/talent-store.js';
+
+export * from './practice/practice-draft-store.js';

@@ -1,3 +1,7 @@
+import { ProblemsController } from '../problems/problems.controller.js';
+import { ProblemsService } from '../problems/problems.service.js';
+import { PracticeDraftsController } from '../practice/practice-drafts.controller.js';
+import { PracticeDraftsService } from '../practice/practice-drafts.service.js';
 import { Module } from '@nestjs/common';
 import { AuthTokenVerifier } from '../auth/auth-token-verifier.js';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
@@ -17,12 +21,16 @@ import { UsersService } from '../users/users.service.js';
 @Module({
   controllers: [
     HealthController,
+    ProblemsController,
+    PracticeDraftsController,
     UsersController,
     EducationController,
     TalentController
   ],
   providers: [
     DatabaseService,
+    ProblemsService,
+    PracticeDraftsService,
     AuthTokenVerifier,
     JwtAuthGuard,
     AlphaPolicyService,
