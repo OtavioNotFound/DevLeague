@@ -101,3 +101,31 @@ para conferir os dados antes de repetir a ação. Nenhum POST é repetido automa
 O teste de regressão cobre HTML em status 200, 502 e 503 e confirma uma única chamada.
 Os campos de descrição de marcos e critérios também foram alinhados ao limite
 operacional de 2000 caracteres do contrato.
+
+## Validação do Preview a58c8cb
+
+A jornada completa foi repetida no Preview
+https://dev-league-44dp88vu5-otavio-moury-s-projects.vercel.app, com o frontend
+refinado e os serviços reais. Resultado PASS. Nenhuma interceptação HTTP.
+Além da persistência após recarga, professor e aluno saíram e entraram novamente.
+Notas e feedback das duas atividades continuaram disponíveis.
+Foram três respostas 404 deliberadas nos testes negativos de autorização, além de
+401 sem token. Zero pageerrors. O console registrou os 404 esperados.
+
+A revisão responsiva do professor confirmou ausência de overflow em 1440/768/320.
+O teste de cancelamento com Escape encontrou uma interação entre o cancelamento
+nativo do dialog e a confirmação de descarte. O tratamento explícito de Escape no
+keydown preserva o rascunho quando o usuário cancela o descarte, mantendo o foco no
+fluxo. Ao confirmar o descarte, o foco retorna ao botão de criação.
+A correção foi aplicada aos diálogos de professor conectado e de demonstração.
+O smoke da demonstração cobre as duas escolhas, e a versão conectada foi verificada
+localmente com Supabase/Render reais antes da publicação do Preview final.
+
+Teste adicional reproduzível
+
+    node scripts/pi-real-teacher-accessibility.mjs
+
+Esse teste não publica uma atividade. Ele abre um rascunho, inspeciona os campos,
+valida responsividade e as escolhas de descarte. TEST_FRONTEND_ORIGIN opcional
+permite usar o Vite local com a API hospedada, explicitamente identificado na saída.
+O padrão usa exclusivamente o Preview configurado no .env.

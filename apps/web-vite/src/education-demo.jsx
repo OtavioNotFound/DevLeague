@@ -612,6 +612,13 @@ export function EducationDemo() {
         </div>
       </EducationLayout>
       <dialog
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            close();
+          }
+        }}
         ref={dialog}
         className="edu-dialog"
         aria-labelledby="edu-dialog-title"

@@ -1,4 +1,4 @@
-﻿import { chromium, expect } from '@playwright/test';
+import { chromium, expect } from '@playwright/test';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 process.loadEnvFile('.env');
@@ -93,14 +93,24 @@ async function login(page, role) {
 }
 async function reloadWorkspace(page) {
   await page.reload();
-  const navigation=page.getByRole('navigation',{name:'Navegação de Education',exact:true});
-  const problem=page.getByRole('alert').filter({hasText:/resposta inesperada|Unexpected token/});
-  await expect(navigation.or(problem).first()).toBeVisible({timeout:30000});
-  if(await problem.isVisible()) {
-    await page.screenshot({path:root+'/profile-response-recovery.png',fullPage:true});
-    await button(page,'Atualizar perfil').click();
+  const navigation = page.getByRole('navigation', {
+    name: 'Navegação de Education',
+    exact: true
+  });
+  const problem = page
+    .getByRole('alert')
+    .filter({ hasText: /resposta inesperada|Unexpected token/ });
+  await expect(navigation.or(problem).first()).toBeVisible({ timeout: 30000 });
+  if (await problem.isVisible()) {
+    await page.screenshot({
+      path: root + '/profile-response-recovery.png',
+      fullPage: true
+    });
+    if (await button(page, 'Atualizar perfil').count())
+      await button(page, 'Atualizar perfil').click();
+    else await button(page, 'Atualizar dados').click();
   }
-  await expect(navigation).toBeVisible({timeout:30000});
+  await expect(navigation).toBeVisible({ timeout: 30000 });
 }
 async function api(page, path, method = 'GET', body) {
   return page.evaluate(
@@ -529,5 +539,3 @@ try {
   await browser.close();
   await sql.end({ timeout: 1 });
 }
-
-

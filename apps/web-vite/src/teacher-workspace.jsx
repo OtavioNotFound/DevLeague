@@ -99,6 +99,12 @@ export function TeacherWorkspace({
     dialog.current.showModal();
   }
   function containDialogFocus(event) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      closeCreate();
+      return;
+    }
     if (event.key !== 'Tab') return;
     const controls = [
       ...dialog.current.querySelectorAll(

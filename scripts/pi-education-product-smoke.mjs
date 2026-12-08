@@ -175,6 +175,17 @@ try {
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(button('Criar atividade')).toBeFocused();
+  await button('Criar atividade').click();
+  await page
+    .getByLabel('Título da atividade', { exact: true })
+    .fill('Rascunho protegido');
+  page.once('dialog', (confirmation) => confirmation.dismiss());
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeVisible();
+  page.once('dialog', (confirmation) => confirmation.accept());
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+  await expect(button('Criar atividade')).toBeFocused();
   await page.keyboard.press('Tab');
   const focus = await page.evaluate(
     () => getComputedStyle(document.activeElement).outlineStyle
