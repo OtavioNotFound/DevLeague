@@ -1,44 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "frontend": {
-      "root": "apps/web-vite",
-      "framework": "vite",
-      "installCommand": "pnpm install --frozen-lockfile",
-      "buildCommand": "pnpm build",
-      "outputDirectory": "dist",
-      "rewrites": [
-        {
-          "source": "/(.*)",
-          "destination": "/index.html"
-        }
-      ]
-    },
-    "backend": {
-      "root": "apps/api",
-      "framework": "nestjs",
-      "installCommand": "pnpm install --frozen-lockfile",
-      "buildCommand": "pnpm --filter @devleague/api... build",
-      "functions": {
-        "src/main.ts": {
-          "includeFiles": "supabase-ca.crt",
-          "maxDuration": 30
-        }
-      }
-    }
-  },
+  "framework": "vite",
+  "installCommand": "pnpm install --filter @devleague/web-vite... --frozen-lockfile",
+  "buildCommand": "pnpm --filter @devleague/web-vite build",
+  "outputDirectory": "apps/web-vite/dist",
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": {
-        "service": "backend"
-      }
+      "source": "/api/:path*",
+      "destination": "https://devleague-api-pilot.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
-      "destination": {
-        "service": "frontend"
-      }
+      "destination": "/index.html"
     }
   ],
   "headers": [
@@ -60,7 +33,7 @@
       ]
     },
     {
-      "source": "/api/(.*)",
+      "source": "/api/:path*",
       "headers": [
         {
           "key": "Cache-Control",
