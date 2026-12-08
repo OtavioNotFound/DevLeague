@@ -67,10 +67,10 @@ $env:PI_API_PROXY_TARGET = "https://devleague-api-pilot.onrender.com"
 pnpm dev:pi
 ```
 
-O modo conectado ainda depende da prontidão do banco no Render. Enquanto
-`/api/v1/health/ready` retornar 503, a interface conectada não consegue
-completar o fluxo. Use a prévia em memória para apresentar a UI; identifique-a
-como demonstração, sem alegar autenticação ou persistência.
+A integração hospedada está operacional. A verificação de encerramento encontrou
+health 200, readiness PostgreSQL 200 e /me sem token 401. O problema anterior da
+conexão direta foi resolvido com a Session pooler do projeto Supabase existente.
+A demonstração em memória continua independente dessa infraestrutura.
 
 ## Supabase sem expor credenciais
 
@@ -85,8 +85,7 @@ Segredos de servidor, como `DATABASE_URL`, ficam somente no `.env` local
 ignorado pelo Git ou no painel Environment do serviço Render. Para o Render,
 copie no painel Supabase **Connect → Session pooler** e use essa URL em
 `DATABASE_URL`; não invente o host nem reutilize senha de produção. No Render,
-salve com **Save and Deploy**. O endpoint direto do banco está falhando neste
-piloto; a prontidão atual ainda é 503. Rotacione a senha temporária quando o
+salve com **Save and Deploy**. A Session pooler está configurada no piloto e a prontidão foi restaurada para 200. Rotacione a senha temporária quando o
 teste terminar. Mais detalhes em [hospedagem](./46_RENDER_VITE_HOSTING.md).
 
 Não cole tokens, senhas, arquivos `.env` ou URLs de conexão em issues, mensagens
@@ -223,8 +222,7 @@ Não faça merge para `main`, não use force-push e não publique em produção.
 ## Resolução de problemas
 
 - **Vite abre, mas o fluxo conectado falha:** confirme a URL pública do Preview
-  ou `PI_API_PROXY_TARGET`; a readiness do Render continua 503 até corrigir
-  `DATABASE_URL` com a Session pooler do Supabase.
+  ou `PI_API_PROXY_TARGET`. A verificação atual de readiness é 200. Caso volte a falhar, consulte o status e preserve a conexão Session pooler existente.
 - **Porta já ocupada:** encerre o servidor anterior ou escolha outra porta
   local; não exponha PostgreSQL na rede pública.
 - **pnpm/Node incompatíveis:** confirme Node 24.x e pnpm 11.16.0, feche o
@@ -239,9 +237,79 @@ Não faça merge para `main`, não use force-push e não publique em produção.
   visibilidade privada do repo, `targetRepo`, `baseRef` e versão compatível do
   Codex CLI. Não copie o login da máquina antiga.
 
-## Estado hospedado
+## Estado hospedado e marco Education
 
-No último teste, o Preview Vercel protegido serviu a SPA e `/education` com HTTP
-200. O Render respondeu liveness 200 e autenticou corretamente a negação sem
-token (401), mas readiness PostgreSQL permaneceu em 503. Nenhuma validação
-Education persistente autenticada foi declarada concluída.
+O marco v0.1.0-education-mvp aponta para 7456309a04c1b9521c001fb49313e942ea193a8c.
+O tag anotado foi publicado no GitHub e preserva o primeiro MVP Education funcional.
+O piloto é de desenvolvimento com perfis adultos sintéticos. Sua validação e suas
+limitações estão em docs/50_EDUCATION_REAL_HOSTED_VALIDATION.md.
+
+O frontend de hosting/render-pilot é publicado automaticamente como Preview protegido
+no projeto Vercel dev-league-web. Endereço estável da branch
+
+https://dev-league-web-git-hosting-render-pilot-otavio-moury-s-projects.vercel.app/education
+
+Snapshot do marco já publicado
+
+https://dev-league-plcufx72s-otavio-moury-s-projects.vercel.app/education
+
+Render existente https://devleague-api-pilot.onrender.com. Saúde e PostgreSQL
+retornam 200 e o endpoint de identidade sem sessão retorna 401. O backend não exige
+novo deploy para atualizar documentação ou frontend. Vercel mantém o rewrite da API.
+
+## Retomada rápida em casa
+
+Com Node 24.x e pnpm 11.16.0, em um diretório de sua escolha
+
+```sh
+git clone --single-branch --branch hosting/render-pilot https://github.com/OtavioNotFound/DevLeague.git devleague
+cd devleague
+git fetch origin --tags
+pnpm install --filter devleague --filter @devleague/web-vite... --frozen-lockfile
+pnpm dev:pi
+```
+
+Abra http://localhost:5173/education?mode=preview. Essa opção funciona sem credenciais.
+Se a pasta já existir, confira git status antes de atualizar. Com o checkout limpo
+
+```sh
+git switch hosting/render-pilot
+git pull --ff-only origin hosting/render-pilot
+git fetch origin --tags
+pnpm install --filter devleague --filter @devleague/web-vite... --frozen-lockfile
+pnpm dev:pi
+```
+
+Para o ambiente conectado, crie apps/web-vite/.env.local a partir de public-config.example
+somente se o arquivo ainda não existir. Preencha a URL e a chave publishable públicas
+do projeto Supabase DevLeague. Defina VITE_API_BASE_URL=/api/v1,
+VITE_AUTH_FIXTURE_MODE=false e PI_API_PROXY_TARGET=https://devleague-api-pilot.onrender.com.
+O Vite lê esse destino do arquivo local. Reinicie o Vite uma vez após a configuração,
+se necessário. Credenciais de banco e chave administrativa não são necessárias para
+usar o frontend com a API hospedada.
+
+Para validar alterações locais
+
+```sh
+pnpm --filter @devleague/web-vite build
+pnpm --filter @devleague/web-vite test
+pnpm exec eslint apps/web-vite/src --max-warnings=0
+```
+
+Consulte git rev-parse origin/hosting/render-pilot após fetch para obter o commit
+remoto mais recente. O commit deste handoff avança a documentação além do marco.
+Para inspecionar o marco recuperável, use git show v0.1.0-education-mvp.
+
+O computador acadêmico mantém repositórios, dependências, ferramentas e configuração.
+Apenas a chave administrativa temporária foi removida do .env local. Revogue-a no
+Supabase. Rotacione a senha temporária do banco de forma coordenada com Render e os
+ambientes locais. Não copie autenticação, sessões ou credenciais para o Git.
+
+O bridge não foi encontrado na pasta NERDFUDIDO/devleague-agent-bridge ao encerrar.
+O repositório privado continua disponível para clone separado e configuração local,
+conforme as instruções anteriores. Nenhuma sessão autônoma foi iniciada.
+
+A próxima sessão prioriza DevLeague Standard MVP, começando pelo escopo do dashboard
+individual, catálogo, workspace Monaco, trilhas, projetos independentes, progresso e
+perfil. Arena permanece secundária. Esses recursos ainda não foram implementados
+nesta sessão de handoff. Preserve o marco Education antes de iniciar esse trabalho.

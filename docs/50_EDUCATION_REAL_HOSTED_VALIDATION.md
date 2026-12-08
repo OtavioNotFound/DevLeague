@@ -157,3 +157,32 @@ Os avisos de tamanho de bundle/Monaco continuam. Safari, Firefox, leitor de tela
 revisão entre dois alunos reais distintos e convites continuam fora desta evidência.
 A jornada real usa exatamente as duas contas dedicadas autorizadas.
 A fila de múltiplos alunos segue coberta pelos exemplos e testes de contrato separados.
+
+## Encerramento e marco recuperável
+
+v0.1.0-education-mvp é um tag anotado publicado, apontando para
+7456309a04c1b9521c001fb49313e942ea193a8c. Esse commit reúne o frontend Education e
+as evidências validadas. A jornada real completa foi verificada no Preview a58c8cb,
+e o tratamento de Escape no Preview 40c4a39. 7456309 acrescentou documentação e
+capturas ao mesmo código validado. O marco continua um piloto de desenvolvimento.
+
+Na auditoria inicial deste encerramento, hosting/render-pilot local e remoto estavam
+em 7456309, com diretório de trabalho limpo e sem commits pendentes. O checkout
+anterior em DevLeague estava limpo em 441f01a. Não havia outro worktree do checkout
+ativo. O bridge não foi encontrado no destino previsto.
+
+O Preview de 7456309 está READY
+https://dev-league-plcufx72s-otavio-moury-s-projects.vercel.app/education
+
+Os commits de handoff atualizam apenas documentação. O endereço estável do Preview
+da branch acompanha a revisão mais recente
+https://dev-league-web-git-hosting-render-pilot-otavio-moury-s-projects.vercel.app/education
+
+A chave SUPABASE_TEST_ADMIN_KEY foi removida exclusivamente do .env acadêmico.
+As senhas das duas contas sintéticas, a configuração pública, os arquivos locais e
+as demais variáveis foram preservados. Revogue a chave temporária no Supabase e
+rotacione a senha temporária do banco com atualização coordenada do Render/local.
+Os procedimentos para continuar em casa estão no documento 47.
+
+Próxima prioridade de produto registrada — DevLeague Standard MVP. Nenhum recurso
+desse produto foi implementado durante o encerramento.
