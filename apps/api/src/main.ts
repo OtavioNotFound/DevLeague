@@ -7,7 +7,7 @@ import { assertHostedPilotEnvironment } from './hosting/pilot-environment.js';
 import type { AppModule } from './app.module.js';
 import type { PilotHttpModule } from './hosting/pilot-http.module.js';
 
-const hostedPilot = process.env.VERCEL === '1';
+const hostedPilot = process.env.VERCEL === '1' || process.env.RENDER === 'true';
 
 async function bootstrap(): Promise<void> {
   let rootModule:
