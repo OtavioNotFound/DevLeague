@@ -1,7 +1,7 @@
 import { EducationStore, StoreRuleError } from '@devleague/persistence';
 import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { GUARDS_METADATA } from '@nestjs/common/constants.js';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import type { DatabaseService } from '../database/database.service.js';
 import { formatException } from '../http/api-exception.filter.js';
@@ -29,6 +29,21 @@ function fixture(over18 = true) {
 }
 
 describe('Education HTTP boundary', () => {
+  beforeEach(() => {
+    // Keep production-denial tests deterministic on both Render and Vercel.
+    for (const key of [
+      'DEVLEAGUE_HOSTED_PILOT',
+      'VERCEL',
+      'VERCEL_ENV',
+      'RENDER',
+      'DEVLEAGUE_RENDER_PILOT',
+      'RENDER_GIT_BRANCH',
+      'RENDER_SERVICE_TYPE'
+    ]) {
+      vi.stubEnv(key, '');
+    }
+  });
+
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllEnvs();
