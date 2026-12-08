@@ -29,3 +29,17 @@ describe('Education hosting boundary', () => {
     expect(new EducationPilotGuard().canActivate()).toBe(true);
   });
 });
+
+
+it('allows only the explicitly authorized Render pilot in production runtime mode', () => {
+  vi.stubEnv('NODE_ENV', 'production');
+  vi.stubEnv('VERCEL', '');
+  vi.stubEnv('RENDER', 'true');
+  vi.stubEnv('DEVLEAGUE_HOSTED_PILOT', 'true');
+  vi.stubEnv('DEVLEAGUE_RENDER_PILOT', 'true');
+  vi.stubEnv('RENDER_GIT_BRANCH', 'hosting/render-pilot');
+  vi.stubEnv('RENDER_SERVICE_TYPE', 'web');
+  expect(new EducationPilotGuard().canActivate()).toBe(true);
+  vi.stubEnv('RENDER_GIT_BRANCH', 'main');
+  expect(() => new EducationPilotGuard().canActivate()).toThrow();
+});
