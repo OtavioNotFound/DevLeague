@@ -17,7 +17,7 @@
     "backend": {
       "root": "apps/api",
       "framework": "nestjs",
-      "installCommand": "pnpm install --frozen-lockfile",
+      "installCommand": "pnpm install --filter @devleague/api... --frozen-lockfile",
       "buildCommand": "pnpm --filter @devleague/api... build",
       "functions": {
         "src/main.ts": {
