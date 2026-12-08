@@ -90,3 +90,14 @@ A evidência real não depende deles.
 Lint, build, 12 testes unitários e os smokes locais de demonstração/contrato passaram
 após os refinamentos. O aviso de chunks grandes do Monaco/bundle permanece.
 A validação do novo Preview será registrada após a sincronização deste incremento.
+
+## Resposta inesperada durante recarga
+
+A repetição no Preview 2d0b0f0 recebeu uma resposta HTML durante a carga do perfil.
+A interface antiga exibiu SyntaxError de JSON. As consultas seguintes ao mesmo
+Preview e Render retornaram JSON normal. A origem da resposta isolada não foi
+confirmada. O cliente agora transforma JSON inválido em ApiError, com mensagem
+para conferir os dados antes de repetir a ação. Nenhum POST é repetido automaticamente.
+O teste de regressão cobre HTML em status 200, 502 e 503 e confirma uma única chamada.
+Os campos de descrição de marcos e critérios também foram alinhados ao limite
+operacional de 2000 caracteres do contrato.

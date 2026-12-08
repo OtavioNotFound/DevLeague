@@ -38,7 +38,7 @@ function MilestoneFields({ value, onChange, disabled }) {
             Descrição do marco {index + 1}
             <textarea
               value={milestone.description}
-              maxLength={5000}
+              maxLength={2000}
               rows={3}
               disabled={disabled}
               onChange={(e) => update(index, 'description', e.target.value)}
@@ -123,7 +123,7 @@ function RubricFields({ value, onChange, disabled }) {
             Descrição do critério {index + 1}
             <input
               value={row[2] || ''}
-              maxLength={500}
+              maxLength={2000}
               disabled={disabled}
               onChange={(e) => update(index, 2, e.target.value)}
             />

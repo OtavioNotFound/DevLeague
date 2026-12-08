@@ -15,3 +15,29 @@ test('204 enrollment and structured denial preserve resource authorization seman
  assert.equal(await api.enroll(scope,id),null);status=404;await assert.rejects(api.classroom(scope),e=>e.status===404&&e.requestId==='test-only');
  assert.match(errorMessage(new ApiError(401,'UNAUTHORIZED')),/Entre novamente/);assert.match(errorMessage(new TypeError('offline')),/Sem conexão/);
 });
+
+test('HTML gateway responses become recoverable API errors without replaying a submission', async () => {
+  for (const status of [200, 502, 503]) {
+    let calls = 0;
+    const api = createEducationApi({
+      getToken: async () => 'fixture-session',
+      fetcher: async () => {
+        calls++;
+        return new Response('<!DOCTYPE html><title>Gateway unavailable</title>', {
+          status,
+          headers: { 'Content-Type': 'text/html', 'X-Request-Id': 'gateway-test' }
+        });
+      }
+    });
+    await assert.rejects(api.submit(scope, 1, 'draft text'), error => {
+      assert.ok(error instanceof ApiError);
+      assert.equal(error.code, 'INVALID_API_RESPONSE');
+      assert.equal(error.status, status === 200 ? 502 : status);
+      assert.equal(error.requestId, 'gateway-test');
+      assert.match(errorMessage(error), /Atualize os dados/);
+      assert.doesNotMatch(errorMessage(error), /DOCTYPE|SyntaxError/);
+      return true;
+    });
+    assert.equal(calls, 1);
+  }
+});

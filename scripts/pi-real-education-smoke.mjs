@@ -1,4 +1,4 @@
-import { chromium, expect } from '@playwright/test';
+﻿import { chromium, expect } from '@playwright/test';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 process.loadEnvFile('.env');
@@ -91,6 +91,17 @@ async function login(page, role) {
     .toBe(true);
   await expect(button(page, 'Sair')).toBeVisible({ timeout: 30000 });
 }
+async function reloadWorkspace(page) {
+  await page.reload();
+  const navigation=page.getByRole('navigation',{name:'Navegação de Education',exact:true});
+  const problem=page.getByRole('alert').filter({hasText:/resposta inesperada|Unexpected token/});
+  await expect(navigation.or(problem).first()).toBeVisible({timeout:30000});
+  if(await problem.isVisible()) {
+    await page.screenshot({path:root+'/profile-response-recovery.png',fullPage:true});
+    await button(page,'Atualizar perfil').click();
+  }
+  await expect(navigation).toBeVisible({timeout:30000});
+}
 async function api(page, path, method = 'GET', body) {
   return page.evaluate(
     async ({ path, method, body }) => {
@@ -150,8 +161,8 @@ try {
         [org, id, role]
       );
   });
-  await teacher.reload();
-  await student.reload();
+  await reloadWorkspace(teacher);
+  await reloadWorkspace(student);
   await writeFile(
     root + '/state.json',
     JSON.stringify({ origin, org, teacherId, studentId }, null, 2)
@@ -190,7 +201,7 @@ try {
   }
   const cls = classroom.classroomId;
   const base = '/education/organizations/' + org + '/classrooms/' + cls;
-  await teacher.reload();
+  await reloadWorkspace(teacher);
   await teacher
     .getByRole('button', { name: classroom.name, exact: true })
     .click();
@@ -266,7 +277,7 @@ try {
   }
   const exercise = await createAssignment(false),
     project = await createAssignment(true);
-  await student.reload();
+  await reloadWorkspace(student);
   await student.getByRole('link', { name: 'Atividades', exact: true }).click();
   async function studentSelect(a) {
     await student.getByRole('button', { name: new RegExp(a.title) }).click();
@@ -288,7 +299,7 @@ try {
   await expect(student.getByRole('status')).toContainText(
     'Rascunho e progresso salvos.'
   );
-  await student.reload();
+  await reloadWorkspace(student);
   await student
     .getByRole('button', { name: new RegExp(exercise.title) })
     .click();
@@ -318,7 +329,7 @@ try {
   await expect(student.getByRole('status')).toContainText(
     'Rascunho e progresso salvos.'
   );
-  await student.reload();
+  await reloadWorkspace(student);
   await studentSelect(project);
   await expect(student.getByLabel('Protótipo', { exact: true })).toBeChecked();
   await expect(
@@ -329,7 +340,7 @@ try {
     student.getByText('Entrega persistida · versão 1')
   ).toBeVisible();
   step = 'review-and-grading';
-  await teacher.reload();
+  await reloadWorkspace(teacher);
   await teacher
     .getByRole('button', { name: classroom.name, exact: true })
     .click();
@@ -359,7 +370,7 @@ try {
     );
   }
   step = 'student-feedback-persistence';
-  await student.reload();
+  await reloadWorkspace(student);
   await studentSelect(exercise);
   await expect(
     student.getByText('Feedback E2E publicado ' + marker, { exact: true })
@@ -518,3 +529,5 @@ try {
   await browser.close();
   await sql.end({ timeout: 1 });
 }
+
+

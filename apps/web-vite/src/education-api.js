@@ -14,6 +14,8 @@ export class ApiError extends Error {
 }
 export function errorMessage(error) {
   if (error instanceof ApiError) {
+    if (error.code === 'INVALID_API_RESPONSE')
+      return 'O serviço enviou uma resposta inesperada. Atualize os dados para conferir o resultado antes de tentar novamente.';
     if (error.status === 401)
       return 'Sessão inválida ou expirada. Entre novamente.';
     if (error.code === 'USER_NOT_BOOTSTRAPPED')
@@ -50,7 +52,18 @@ export function createEducationApi({
       cache: 'no-store',
       redirect: 'error'
     });
-    const payload = response.status === 204 ? null : await response.json();
+    let payload = null;
+    if (response.status !== 204) {
+      try {
+        payload = await response.json();
+      } catch {
+        throw new ApiError(
+          response.ok ? 502 : response.status,
+          'INVALID_API_RESPONSE',
+          response.headers.get('x-request-id') || undefined
+        );
+      }
+    }
     if (!response.ok)
       throw new ApiError(
         response.status,
