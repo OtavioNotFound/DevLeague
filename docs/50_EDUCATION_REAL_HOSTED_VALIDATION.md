@@ -129,3 +129,31 @@ Esse teste não publica uma atividade. Ele abre um rascunho, inspeciona os campo
 valida responsividade e as escolhas de descarte. TEST_FRONTEND_ORIGIN opcional
 permite usar o Vite local com a API hospedada, explicitamente identificado na saída.
 O padrão usa exclusivamente o Preview configurado no .env.
+
+## Aceite final do teclado e autoria no Preview
+
+Preview do commit 40c4a39
+https://dev-league-mhh058q6r-otavio-moury-s-projects.vercel.app
+
+pi-real-teacher-accessibility.mjs passou usando frontend hospedado e API real.
+Confirmados 1440/768/320 px, campos de marco, limite de descrição, animação none
+com reduced motion, cancelamento de descarte com Escape mantendo o formulário,
+confirmação de descarte e retorno do foco com outline visível.
+A jornada de negócio completa permanece aprovada no Preview a58c8cb. A alteração
+posterior foi restrita ao tratamento de Escape, validado no Preview 40c4a39.
+
+Capturas representativas sincronizadas
+
+- docs/assets/education/real-teacher-review.png
+- docs/assets/education/real-student-grade.png
+- docs/assets/education/real-teacher-author-mobile.png
+- docs/assets/education/real-teacher-mobile.png
+- docs/assets/education/real-student-mobile.png
+- docs/assets/education/real-validation-report.json
+
+13 testes unitários passaram, lint e build aprovados. O smoke de demonstração
+passou incluindo cancelamento e confirmação de descarte por Escape.
+Os avisos de tamanho de bundle/Monaco continuam. Safari, Firefox, leitor de tela,
+revisão entre dois alunos reais distintos e convites continuam fora desta evidência.
+A jornada real usa exatamente as duas contas dedicadas autorizadas.
+A fila de múltiplos alunos segue coberta pelos exemplos e testes de contrato separados.

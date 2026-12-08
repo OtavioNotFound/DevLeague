@@ -61,6 +61,9 @@ try {
   });
   const dialog = page.getByRole('dialog');
   expect(
+    await dialog.evaluate((el) => getComputedStyle(el).animationName)
+  ).toBe('none');
+  expect(
     await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)
   ).toBe(true);
   page.once('dialog', (confirmation) => confirmation.dismiss());
@@ -70,6 +73,11 @@ try {
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(button('Criar atividade')).toBeFocused();
+  expect(
+    await button('Criar atividade').evaluate(
+      (el) => getComputedStyle(el).outlineStyle
+    )
+  ).not.toBe('none');
   expect(errors).toEqual([]);
   console.log(
     'PASS teacher 1440/768/320, milestone fields, reduced motion, Escape and focus',
