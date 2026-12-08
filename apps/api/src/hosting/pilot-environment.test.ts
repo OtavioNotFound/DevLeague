@@ -42,3 +42,28 @@ describe('Vercel hosted pilot runtime boundary', () => {
     );
   });
 });
+
+
+describe('Render hosted pilot runtime boundary', () => {
+  const renderEnvironment = (): NodeJS.ProcessEnv => ({
+    ...validEnvironment(),
+    VERCEL: undefined,
+    VERCEL_ENV: undefined,
+    RENDER: 'true',
+    DEVLEAGUE_RENDER_PILOT: 'true',
+    RENDER_GIT_BRANCH: 'hosting/render-pilot',
+    RENDER_SERVICE_TYPE: 'web'
+  });
+  it('allows the explicitly authorized Render development service', () => {
+    expect(() => assertHostedPilotEnvironment(renderEnvironment())).not.toThrow();
+  });
+  it.each([
+    { DEVLEAGUE_RENDER_PILOT: undefined },
+    { RENDER_GIT_BRANCH: 'main' },
+    { RENDER_SERVICE_TYPE: 'worker' },
+    { MATCH_LIFECYCLE_ENABLED: 'true' },
+    { DATABASE_URL: 'postgresql://pilot:synthetic@db.other.supabase.co:5432/postgres' }
+  ])('fails closed for invalid Render settings', (override) => {
+    expect(() => assertHostedPilotEnvironment({ ...renderEnvironment(), ...override })).toThrow();
+  });
+});
