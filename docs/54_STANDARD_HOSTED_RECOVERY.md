@@ -157,3 +157,7 @@ com dados reais. Salvar rascunho continua sem significar resolver desafio.
 Os scripts e este registro não exigem publicação. O push desta branch não comprova
 novo deploy. Reutilizar o Preview identificado para aceite; documentar/verificar
 qualquer Preview futuro antes de atribuir a ele mudanças de interface.
+
+Atualização posterior de 09/12/2026: contas criadas/confirmadas pelo proprietário;
+[aceite Standard e regressão Education concluídos](55_STANDARD_HOSTED_ACCEPTANCE.md).
+O bloqueio descrito acima é histórico e não representa o estado final.

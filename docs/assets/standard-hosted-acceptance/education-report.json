@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "frontend": "https://dev-league-i6iho5qe7-otavio-moury-s-projects.vercel.app",
+  "api": "https://devleague-api-pilot.onrender.com",
+  "mockedResponses": false,
+  "accounts": "dedicated synthetic adults",
+  "flows": [
+    "hosted-login",
+    "profile-consent",
+    "classroom-enrollment",
+    "exercise-project-publication",
+    "monaco-draft",
+    "milestones-repository-submission",
+    "private-review",
+    "rubric-grade",
+    "published-feedback",
+    "refresh",
+    "signout-signin-persistence",
+    "classroom-isolation",
+    "student-role-denial"
+  ],
+  "viewports": [
+    1440,
+    768,
+    320
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 404 ()",
+      "path": "/api/v1/education/organizations/3f1daf2e-ccad-40ea-aac7-89605742ba09/classrooms/965097da-028f-4ae1-9296-c96067f0aa15/progress"
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 404 ()",
+      "path": "/api/v1/education/organizations/3f1daf2e-ccad-40ea-aac7-89605742ba09/classrooms/55b12b65-a07b-4efd-b992-150fe2d3b8b8/assignments/8158abb9-03d0-45cc-b622-7b856dfaaae7/submissions"
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 404 ()",
+      "path": "/api/v1/education/organizations/3f1daf2e-ccad-40ea-aac7-89605742ba09/classrooms"
+    }
+  ]
+}

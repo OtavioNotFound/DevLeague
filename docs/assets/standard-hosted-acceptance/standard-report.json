@@ -1,0 +1,28 @@
+{
+  "origin": "https://dev-league-i6iho5qe7-otavio-moury-s-projects.vercel.app",
+  "checkedAt": "2026-12-09T16:30:18.964Z",
+  "checks": [
+    "Two real Supabase logins, supported profile bootstrap, adult declaration and current consents",
+    "Authenticated published catalog and detail served by the hosted API",
+    "UI save acknowledged by backend; exact source restored after refresh and logout/login",
+    "Independent Firefox process/context restores the Chromium saved draft using a fresh real login",
+    "Two accounts save independent source at the same version/language; metadata does not expose source",
+    "Real 409 from concurrent browser sessions preserves editor; cancel keeps local source; confirmed reload restores winner",
+    "Network failure retains source, explicit retry persists and refresh restores it",
+    "Cancelled unsaved navigation keeps source; dashboard resumes actual latest draft"
+  ],
+  "errors": [],
+  "catalogSize": 4,
+  "educationAccess": {
+    "TEACHER": {
+      "status": 200,
+      "roles": []
+    },
+    "STUDENT": {
+      "status": 200,
+      "roles": []
+    }
+  },
+  "standardAcceptance": "PASS",
+  "educationRegression": "NOT_EXECUTED"
+}

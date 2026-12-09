@@ -1,0 +1,18 @@
+{
+  "standardAcceptance": "PASS",
+  "educationRegression": "PASS",
+  "accountAuthentication": "PASS",
+  "frontend": "https://dev-league-i6iho5qe7-otavio-moury-s-projects.vercel.app",
+  "mockedResponses": false,
+  "standardBrowsers": [
+    "Chromium",
+    "Firefox"
+  ],
+  "educationBrowser": "Chromium",
+  "provisioning": {
+    "newSyntheticOrganizations": 1,
+    "newMemberships": 2,
+    "authUsersAdministrativelyModified": false
+  },
+  "frontendRefinements": "Separately validated locally; not deployed by this task"
+}
