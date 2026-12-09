@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-09T16:15:37.710Z",
+  "project": "pfyhseakxuhbcskauuii",
+  "authentication": "BLOCKED",
+  "workflowAcceptance": "NOT_EXECUTED",
+  "results": [
+    {
+      "role": "TEACHER",
+      "status": 400,
+      "authenticated": false,
+      "code": "invalid_credentials",
+      "logoutStatus": null
+    },
+    {
+      "role": "STUDENT",
+      "status": 400,
+      "authenticated": false,
+      "code": "invalid_credentials",
+      "logoutStatus": null
+    }
+  ],
+  "note": "Invalid credentials alone do not establish whether a user exists. Account existence requires a separate authorized administrative read."
+}

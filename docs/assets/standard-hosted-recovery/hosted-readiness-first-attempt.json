@@ -1,0 +1,12 @@
+{
+  "publicationChecks": "FAIL",
+  "workflowAcceptance": "BLOCKED",
+  "origin": "https://dev-league-i6iho5qe7-otavio-moury-s-projects.vercel.app",
+  "http": [],
+  "checks": [
+    "Protected deployed Standard renders real Supabase sign-in, without local fixture mode",
+    "Deployed Vite entrypoint points to the approved development Supabase project"
+  ],
+  "errors": [],
+  "error": "apiRequestContext.get: read ETIMEDOUT\nCall log:\n\u001b[2m  - → GET https://dev-league-i6iho5qe7-otavio-moury-s-projects.vercel.app/api/v1/health\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - x-vercel-trusted-oidc-idp-token: [redacted]\u001b[22m\n"
+}

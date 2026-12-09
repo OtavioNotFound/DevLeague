@@ -185,3 +185,7 @@ ficar sem uso. Não execute DROP, reset, rollback destrutivo ou edição do hist
 O hash e o recibo permitem confirmar que não deve ser reaplicada. Qualquer remoção
 futura exige decisão e backup próprios. O próximo incremento recomendado é concluir
 o aceite autenticado hospedado antes de expandir o produto.
+
+Atualização de 09/12/2026: [recuperação e diagnóstico das contas](54_STANDARD_HOSTED_RECOVERY.md).
+O arquivo privado agora está disponível, mas a ausência das duas contas no Auth
+foi confirmada. O bloqueio atual e os checks reexecutados estão no documento 54.

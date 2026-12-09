@@ -1,14 +1,15 @@
-// Real hosted read-only checks. No token issuer, HTTP interception or account reset.
-// Preview access is read from an ignored local file, never printed or committed.
+// Real hosted read-only checks. No token issuer, mocked responses or account reset.
+// Preview access uses local OIDC or an ignored private file; credentials are redacted.
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { chromium, expect } from '@playwright/test';
 const accessPath = process.env.PREVIEW_ACCESS_FILE;
-if (!accessPath)
-  throw Error(
-    'PREVIEW_ACCESS_FILE must identify a protected local access file.'
-  );
-const access = JSON.parse(await readFile(accessPath, 'utf8'));
+const access = accessPath
+  ? JSON.parse(await readFile(accessPath, 'utf8'))
+  : { origin: process.env.PREVIEW_ORIGIN };
+const oidcToken = process.env.VERCEL_OIDC_TOKEN;
+if (!access.shareUrl && !oidcToken)
+  throw Error('Provide local Vercel OIDC authentication or PREVIEW_ACCESS_FILE.');
 const origin = new URL(access.origin).origin;
 if (
   !/^https:\/\/dev-league-[a-z0-9]+-otavio-moury-s-projects\.vercel\.app$/.test(
@@ -16,11 +17,12 @@ if (
   )
 )
   throw Error('Refusing an unexpected hosted Preview target.');
-if (new URL(access.shareUrl).origin !== origin)
+if (access.shareUrl && new URL(access.shareUrl).origin !== origin)
   throw Error('Preview access origin mismatch.');
-const secrets = [...new URL(access.shareUrl).searchParams.values()].filter(
-  (value) => value.length > 10
-);
+const secrets = [
+  oidcToken,
+  ...(access.shareUrl ? new URL(access.shareUrl).searchParams.values() : [])
+].filter((value) => value && value.length > 10);
 const sanitize = (value) =>
   secrets.reduce(
     (text, secret) => text.split(secret).join('[redacted]'),
@@ -37,9 +39,25 @@ try {
     viewport: { width: 1440, height: 1000 },
     reducedMotion: 'reduce'
   });
+  // Scope the Vercel credential to this exact Preview. Supabase requests must
+  // never receive it. Route continuation preserves the real hosted response.
+  if (oidcToken && !access.shareUrl) {
+    await context.route(origin + '/**', (route) =>
+      route.continue({
+        headers: {
+          ...route.request().headers(),
+          'x-vercel-trusted-oidc-idp-token': oidcToken
+        }
+      })
+    );
+  }
+  const requestOptions =
+    oidcToken && !access.shareUrl
+      ? { headers: { 'x-vercel-trusted-oidc-idp-token': oidcToken } }
+      : {};
   const page = await context.newPage();
   page.on('pageerror', (error) => errors.push(sanitize(error.message)));
-  await page.goto(access.shareUrl, { timeout: 60000 });
+  await page.goto(access.shareUrl || origin + '/dashboard', { timeout: 60000 });
   await page.goto(origin + '/dashboard');
   await expect(page.getByLabel('E-mail', { exact: true })).toBeVisible();
   await expect(
@@ -54,7 +72,7 @@ try {
       new URL(url).pathname.startsWith('/assets/')
   );
   assert.ok(entry, 'Expected deployed Vite entrypoint');
-  const bundle = await (await context.request.get(entry)).text();
+  const bundle = await (await context.request.get(entry, requestOptions)).text();
   assert.ok(
     bundle.includes('https://pfyhseakxuhbcskauuii.supabase.co'),
     'Expected approved Supabase URL in deployed artifact'
@@ -79,6 +97,7 @@ try {
     ['/api/v1/matchmaking/entry', 404]
   ]) {
     const response = await context.request.get(origin + path, {
+      ...requestOptions,
       maxRedirects: 0,
       timeout: 60000
     });
@@ -143,7 +162,7 @@ try {
     checks,
     errors,
     blockedReason:
-      'Dedicated synthetic adult account credentials are unavailable on this computer; no passwords reset or secrets requested.',
+      'This read-only publication check does not exercise authenticated workflows. Check accounts separately and complete real authenticated acceptance.',
     notExecuted: [
       'Authenticated catalog',
       'Draft save/refresh/logout-login',

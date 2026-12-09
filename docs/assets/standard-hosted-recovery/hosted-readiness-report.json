@@ -1,0 +1,53 @@
+{
+  "publicationChecks": "PASS",
+  "workflowAcceptance": "BLOCKED",
+  "origin": "https://dev-league-i6iho5qe7-otavio-moury-s-projects.vercel.app",
+  "http": [
+    {
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/health/ready",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/problems",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/me/practice/drafts",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/education/workspace",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/matchmaking/entry",
+      "status": 404
+    }
+  ],
+  "checks": [
+    "Protected deployed Standard renders real Supabase sign-in, without local fixture mode",
+    "Deployed Vite entrypoint points to the approved development Supabase project",
+    "Actual Preview → Render proxy: health/readiness 200, private routes 401, competitive route absent",
+    "Standard/catalog/direct challenge/Education routes and refresh render sign-in",
+    "Public sign-in keyboard navigation and 1440/768/320 without page overflow"
+  ],
+  "errors": [],
+  "blockedReason": "This read-only publication check does not exercise authenticated workflows. Check accounts separately and complete real authenticated acceptance.",
+  "notExecuted": [
+    "Authenticated catalog",
+    "Draft save/refresh/logout-login",
+    "Recovery in separate browser context",
+    "Two-account isolation",
+    "Language/version behavior",
+    "Concurrent-save editor recovery",
+    "Education teacher/student authenticated regression"
+  ]
+}
