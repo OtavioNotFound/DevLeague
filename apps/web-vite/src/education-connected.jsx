@@ -96,13 +96,13 @@ export function SignIn({ auth, introduction = null }) {
         </button>
       </div>
       <h2 id="signin-title" style={{ marginTop: 24 }}>
-        {signup ? 'Crie sua conta DevLeague' : 'Entrar no ambiente'}
+        {signup ? 'Crie sua conta DevLeague' : 'Entrar no DevLeague'}
       </h2>
       <p>
         {introduction ||
           (signup
             ? 'Cadastre seu e-mail e uma senha. O vínculo com turmas e o papel de professor ou aluno dependem de autorização posterior.'
-            : 'Use sua conta de professor ou aluno adulto do piloto. O vínculo é conferido pelo servidor.')}
+            : 'Uma conta para seus rascunhos pessoais e suas turmas. Entre para continuar.')}
       </p>
       {signup && fixture ? (
         <p className="preview-note">

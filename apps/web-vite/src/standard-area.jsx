@@ -339,12 +339,6 @@ function ConnectedStandard({ path, navigate }) {
   const { auth, session, loading, error: sessionError } = useAppSession();
   return (
     <div className="standard">
-      <aside className="standard-notice">
-        <strong>Prática na sua conta</strong>
-        <span>
-          Salve para continuar depois, inclusive em outro navegador. Seu código não é executado nem avaliado aqui.
-        </span>
-      </aside>
       {import.meta.env.VITE_AUTH_FIXTURE_MODE === 'true' && (
         <p className="preview-note">
           Ambiente de teste local: autenticação sintética com assinatura
@@ -385,61 +379,7 @@ function ConnectedStandard({ path, navigate }) {
   );
 }
 export function Standard({ path, navigate }) {
-  const [mode, setMode] = useState(() =>
-    new URLSearchParams(location.search).get('mode') === 'preview'
-      ? 'preview'
-      : 'connected'
-  );
-  useEffect(() => {
-    const restore = () =>
-      queueMicrotask(() =>
-        setMode(
-          new URLSearchParams(location.search).get('mode') === 'preview'
-            ? 'preview'
-            : 'connected'
-        )
-      );
-    window.addEventListener('popstate', restore);
-    window.addEventListener('devleague-location-change', restore);
-    return () => { window.removeEventListener('popstate', restore); window.removeEventListener('devleague-location-change', restore); };
-  }, []);
-  return (
-    <>
-      <div className="workspace-bar" role="group" aria-label="Modo de Standard">
-        {[
-          ['connected', 'Conta sincronizada'],
-          ['preview', 'Demonstração local']
-        ].map(([value, label]) => (
-          <button
-            key={value}
-            className="button secondary"
-            aria-pressed={mode === value}
-            onClick={() => {
-              if (mode === value) return;
-              const destination = new URL(location.href);
-              destination.pathname =
-                path === '/practice' ? '/practice' : '/dashboard';
-              destination.search = value === 'preview' ? '?mode=preview' : '';
-              if (
-                navigate({
-                  button: 0,
-                  preventDefault() {},
-                  currentTarget: destination
-                }) === false
-              )
-                return;
-              setMode(value);
-            }}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      {mode === 'preview' ? (
-        <DemoStandard path={path} navigate={navigate} />
-      ) : (
-        <ConnectedStandard path={path} navigate={navigate} />
-      )}
-    </>
-  );
+  return new URLSearchParams(location.search).get('mode') === 'preview'
+    ? <DemoStandard path={path} navigate={navigate} />
+    : <ConnectedStandard path={path} navigate={navigate} />;
 }

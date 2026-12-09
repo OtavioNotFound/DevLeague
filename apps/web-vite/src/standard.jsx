@@ -144,7 +144,7 @@ export function Dashboard({
               ? 'Rascunho não é conclusão.'
               : 'Não precisa acertar de primeira.'}
           </p>
-          <p>Sem execução ou avaliação automática neste incremento.</p>
+          <p>Seu código não é executado nem avaliado automaticamente.</p>
         </div>
       </section>
       {repository.error && (
@@ -602,12 +602,6 @@ export function Standard({ path, navigate }) {
   const challenge = challenges.find((item) => path === `/practice/${item.id}`);
   return (
     <div className="standard">
-      <aside className="standard-notice">
-        <strong>Demonstração individual</strong>
-        <span>
-          Seus rascunhos ficam neste navegador. Não há sincronização de conta ou execução de código.
-        </span>
-      </aside>
       {path === '/dashboard' ? (
         <Dashboard navigate={navigate} />
       ) : path === '/practice' ? (

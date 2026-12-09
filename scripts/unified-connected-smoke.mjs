@@ -20,7 +20,7 @@ for(const page of [teacher,student]) page.on('pageerror',()=>errors.push('Applic
 const button=(page,name)=>page.getByRole('button',{name,exact:true});
 async function api(page,path,method='GET',body) {
  return page.evaluate(async({path,method,body})=>{
-  const session=Object.keys(sessionStorage).filter(key=>key.startsWith('sb-')&&key.endsWith('-auth-token')).map(key=>JSON.parse(sessionStorage.getItem(key))).find(value=>value?.access_token);
+  const session=Object.keys(localStorage).filter(key=>key.startsWith('sb-')&&key.endsWith('-auth-token')).map(key=>JSON.parse(localStorage.getItem(key))).find(value=>value?.access_token);
   if(!session) throw Error('Authenticated development session missing');
   const response=await fetch('/api/v1'+path,{signal:AbortSignal.timeout(30000),method,headers:{Authorization:'Bearer '+session.access_token,...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body)});
   return {status:response.status,data:response.status===204?null:await response.json()};
@@ -51,7 +51,7 @@ try {
  checks.push('Login real de professor/aluno pela UI; papéis confirmados pela API, home sem fixtures');
  console.log('PASS shared real sessions');
  stage='standard';
- await nav(student,'Desafios');
+ await nav(student,'Prática');
  const catalog=(await api(student,'/problems?limit=100')).data.items;
  assert.ok(catalog.length);
  await student.locator('.standard-list a').first().click();
@@ -73,7 +73,9 @@ try {
  stage='classroom';
  await nav(teacher,'Education');
  await expect(teacher.getByRole('navigation',{name:'Navegação de Education',exact:true})).toBeVisible();
+ await teacher.locator('.institution-picker summary').click();
  await teacher.getByLabel('Organização',{exact:true}).selectOption(member.organizationId);
+ await teacher.locator('.institution-picker summary').click();
  const previous=member.classrooms.find(item=>item.name.startsWith('Apresentação UX · adultos sintéticos ·'));
  const classroomName=previous?.name || 'Apresentação UX · adultos sintéticos · '+Date.now();
  if(previous) {
@@ -166,7 +168,7 @@ try {
  await expect(student.getByRole('navigation',{name:'Navegação de Education',exact:true})).toBeVisible();
  await student.locator('.app-account summary').click();
  await button(student,'Sair da conta').click();
- await expect(student.getByRole('heading',{name:'Entrar no ambiente'})).toBeVisible();
+ await expect(student.getByRole('heading',{name:'Entrar no DevLeague'})).toBeVisible();
  await login(student,'STUDENT');
  checks.push('Uma sessão entre áreas; logout remove área autenticada; novo login restaura home');
  assert.deepEqual(errors,[]);

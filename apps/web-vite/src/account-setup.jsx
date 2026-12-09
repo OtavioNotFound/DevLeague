@@ -139,13 +139,14 @@ export function AccountSetup({ auth, user, children }) {
   }
   if (loading) return <p role="status">Verificando seu perfil DevLeague…</p>;
   if (me?.eligibility?.eligible) return children;
+  if (error && !me && !policy) return <section className="auth-panel"><h2>Não foi possível carregar seu espaço</h2><p role="alert">{error}</p><button className="button secondary" disabled={busy} onClick={() => submit(async () => {})}>Tentar novamente</button><p className="muted">Seu acesso à conta foi mantido. Tente novamente quando o serviço responder.</p></section>;
   return (
     <section className="auth-panel" aria-labelledby="account-title">
       <h2 ref={heading} tabIndex={-1} id="account-title">
-        {me ? 'Concluir acesso ao piloto' : 'Complete seu perfil DevLeague'}
+        {me ? 'Concluir meu acesso' : 'Complete seu perfil DevLeague'}
       </h2>
       <p>
-        Seu login no Supabase foi reconhecido. O perfil abaixo pertence à sua
+        Você entrou na sua conta. O perfil abaixo pertence à sua
         conta; ele não concede papel de professor nem matrícula.
       </p>
       {!policy && !error && (

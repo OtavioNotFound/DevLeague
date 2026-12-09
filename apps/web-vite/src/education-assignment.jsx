@@ -790,7 +790,7 @@ export function StudentWork({
                 Enviar solução
               </button>
             </div>
-            <p className="muted">Salvar rascunho permite continuar depois. Enviar solução entrega este trabalho ao professor para revisão; confira o texto antes de enviar.</p>
+            <p className="muted">Salvar rascunho permite continuar depois. Enviar solução entrega este trabalho ao professor para revisão; confira o texto antes de enviar.{inMemory && ' Nesta demonstração, rascunhos e entregas reiniciam ao recarregar.'}</p>
           </form>
         )}
         {detail.submission && project && (

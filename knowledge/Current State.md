@@ -19,3 +19,7 @@ Fontes: [55 — aceite](../docs/55_STANDARD_HOSTED_ACCEPTANCE.md), [58](../docs/
 41 testes frontend, lint, build e smokes de demonstração PASS. Autoria/envio/feedback de exercício com os dois perfis reais e persistência Render/Supabase PASS; projeto completo reexecutado em demonstração. Cinco larguras: 1440, 1024, 768, 390, 320. Sem erros JavaScript observados. Aviso de chunks Monaco permanece. Detalhes, distinção de simulação e antes/depois no [documento 60](../docs/60_USABILITY_PRODUCT_MATURITY.md).
 
 Implementação publicada em `6eed682`, Preview protegido `dev-league-4c6hj0cbs-otavio-moury-s-projects.vercel.app`: READY, metadados/artifact e smoke com contas reais conferidos; saúde/readiness 200, console limpo. Handoff posterior não altera a aplicação. Publicação e continuidade em [[Session Handoff]]. Veja [[Backlog]].
+
+## Rodada 61 — site e login
+
+Base recuperada: `53e38bd`, worktree limpo e remoto conferido. Landing existia em `/`; dificuldade de descoberta/navegação foi confirmada. Reproduzido login repetido em nova aba, causado por sessionStorage; mesma aba e refresh já funcionavam. Implementada persistência por origem, entrada única e site público independente da API. 45 testes frontend e lint/build PASS; regressões Education e Monaco executadas. Ver [61](../docs/61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md) para o fechamento da validação real e publicação. Local: `http://127.0.0.1:5173/`.

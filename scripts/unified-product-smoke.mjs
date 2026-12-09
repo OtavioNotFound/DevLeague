@@ -26,7 +26,7 @@ let stage = 'shared-home';
 try {
   await page.goto(origin + '/home?mode=preview');
   await expect(page.getByRole('heading', { name: 'Qual é o próximo passo?' })).toBeVisible();
-  await globalLink('Desafios');
+  await globalLink('Prática');
   await expect(page.getByRole('main')).toBeFocused();
   await page.getByRole('link', { name: /A conta da expedição Transforme/ }).click();
   const solution = () => page.getByRole('textbox', { name: 'Código da solução', exact: true });
@@ -47,7 +47,7 @@ try {
   await page.getByLabel('Nome da turma', { exact: true }).fill('Turma da apresentação');
   await page.getByRole('dialog').getByRole('button', { name: 'Criar turma', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Turma da apresentação', exact: true })).toBeVisible();
-  await globalLink('Standard');
+  await globalLink('Prática');
   await globalLink('Education');
   await educationLink('Turmas');
   await expect(page.getByRole('heading', { name: 'Turma da apresentação', exact: true })).toBeVisible();

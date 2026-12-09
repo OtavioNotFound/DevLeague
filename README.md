@@ -4,6 +4,8 @@
 > `/home`, navegação e conta no frontend React/Vite. Veja as
 > [decisões e evidências](docs/58_UNIFIED_PRODUCT_PRESENTATION.md) e o
 > [roteiro de cinco minutos, fallback e handoff](docs/59_PRESENTATION_WALKTHROUGH.md).
+> **Site e acesso:** `/` é a entrada pública; `/pratica` e `/ensino` apresentam os produtos. Veja o [mapa de rotas e sessão](docs/61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md) e a [memória do projeto](knowledge/Home.md).
+>
 > Entrega acadêmica final: 18/12/2026. A demonstração explícita abre em
 > `http://localhost:5173/home?mode=preview`.
 

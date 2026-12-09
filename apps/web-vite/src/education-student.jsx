@@ -89,7 +89,7 @@ export function StudentWorkspace({
               current={view}
               onNavigate={setView}
             />
-            <label className="edu-class-filter">
+<details className="institution-picker"><summary>Instituição <span title={membership.name}>{membership.name}</span></summary>            <label className="edu-class-filter">
               Organização
               <select
                 aria-label="Organização"
@@ -103,7 +103,7 @@ export function StudentWorkspace({
                   </option>
                 ))}
               </select>
-            </label>
+            </label></details>
             <label className="edu-class-filter">
               Turma
               <select

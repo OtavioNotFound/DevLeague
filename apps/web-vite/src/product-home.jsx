@@ -53,7 +53,7 @@ function HomeContent({ preview, practice, education, navigate, refresh }) {
       </section>
     </div>
     <div className="home-secondary-grid">
-      <section aria-labelledby="home-drafts-title"><div className="home-section-title"><h2 id="home-drafts-title">Rascunhos pessoais</h2><a href={productHref('/dashboard',preview)} onClick={navigate}>Ver Standard <span aria-hidden="true">↗</span></a></div>
+      <section aria-labelledby="home-drafts-title"><div className="home-section-title"><h2 id="home-drafts-title">Rascunhos pessoais</h2><a href={productHref('/dashboard',preview)} onClick={navigate}>Minha prática <span aria-hidden="true">↗</span></a></div>
         {practice.loading ? <p className="home-empty">Carregando seus rascunhos…</p> : practice.error ? <p className="home-empty">Rascunhos indisponíveis. Tente atualizar antes de concluir que não há texto salvo.</p> : practice.drafts?.length ? <ul className="home-work-list">{practice.drafts.slice(0,3).map(item => <li key={item.problem.id + item.language}><a href={productHref(`/practice/${item.problem.id}?language=${item.language || 'javascript'}`,preview)} onClick={navigate}><span><strong>{item.problem.title}</strong><small>{item.language || 'JavaScript'} · {preview ? 'Neste navegador' : 'Na sua conta'}</small></span><span aria-hidden="true">→</span></a></li>)}</ul> : <p className="home-empty">Ainda não há rascunhos salvos.<br />Ao salvar uma solução, ela aparece aqui.</p>}
       </section>
       <section aria-labelledby="home-activities-title"><div className="home-section-title"><h2 id="home-activities-title">Na sua turma</h2><a href={educationHref('activities')} onClick={navigate}>Ver atividades <span aria-hidden="true">↗</span></a></div>

@@ -162,7 +162,7 @@ export function TeacherWorkspace({
           onNavigate={(id) => navigate({ button: 0, preventDefault() {} }, id)}
         />
         <div className="teacher-sidebar-section">
-          <label className="teacher-sidebar-label">
+<details className="institution-picker"><summary>Instituição <span title={membership.name}>{membership.name}</span></summary>          <label className="teacher-sidebar-label">
             Organização
             <select
               aria-label="Organização"
@@ -176,7 +176,7 @@ export function TeacherWorkspace({
                 </option>
               ))}
             </select>
-          </label>
+          </label></details>
           <label>Turma
             <select aria-label="Turma" value={selectedClass?.classroomId || ''} disabled={pending || !membership.classrooms.length} onChange={e => onClassroom(e.target.value)}>
               {!membership.classrooms.length && <option value="">Crie sua primeira turma</option>}

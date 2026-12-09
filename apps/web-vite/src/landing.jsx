@@ -1,147 +1,48 @@
 import React from 'react';
-import { Brand, HighlightedCode, ProductLink } from './ui.jsx';
+import { HighlightedCode, ProductLink } from './ui.jsx';
+import { challenges } from './practice-data.js';
+import { loginHref } from './routes.js';
 
-const example = `// Uma ideia ganha forma com a prática.
-function proximoNivel(conhecimento) {
-  return conhecimento + 1;
+function PracticeVisual() {
+  const problem = challenges[0];
+  return <figure className="website-workspace" aria-label="Composição do desafio demonstrativo A conta da expedição">
+    <div className="website-workspace-bar"><span>Prática / {problem.title}</span><span>JavaScript</span></div>
+    <div className="website-workspace-body">
+      <section><span className="website-tag">{problem.difficulty} · {problem.topics[0]}</span><h3>{problem.title}</h3><p>{problem.summary}</p><p className="website-example"><span>Exemplo do enunciado</span><code>{problem.examples[0][0]} → {problem.examples[0][1]}</code></p></section>
+      <div className="website-code"><span>Seu raciocínio, em código</span><pre><HighlightedCode>{problem.starter}</HighlightedCode></pre><div className="website-save"><span>Rascunho pessoal</span><span>Salvar rascunho</span></div></div>
+    </div>
+    <figcaption>Exemplo da demonstração. O editor guarda seu texto; não executa nem avalia a solução.</figcaption>
+  </figure>;
 }
-
-const aprendizado = proximoNivel(0);`;
-
-export function Landing({ navigate }) {
-  return (
-    <article className="landing">
-      <section className="landing-hero" aria-labelledby="landing-title">
-        <div className="hero-intro">
-          <h1 id="landing-title">
-            Seu código.
-            <br />
-            Seu próximo nível.
-          </h1>
-          <div className="hero-copy">
-            <p>
-              Aprenda programando. Compartilhe o que sabe. Transforme prática em
-              evolução, com espaço para ensinar, avaliar e construir.
-            </p>
-            <ProductLink href="/home" navigate={navigate} primary>
-              Entrar no DevLeague
-            </ProductLink>
-            <a className="quiet-link" href="/home?mode=preview" onClick={navigate}>
-              Explorar demonstração
-            </a>
-          </div>
-        </div>
-        <div className="learning-preview">
-          <div className="learning-copy">
-            <p className="kicker">Da primeira linha ao feedback</p>
-            <h2>
-              Código se aprende
-              <br />
-              com contexto.
-            </h2>
-            <p>
-              Uma atividade, uma entrega e uma conversa sobre o que pode
-              melhorar.
-            </p>
-            <span className="preview-caption">
-              Ilustração do fluxo Education · revisão humana
-            </span>
-          </div>
-          <div className="learning-code">
-            <div className="code-toolbar">
-              <span>pratica.js</span>
-              <span>JavaScript</span>
-            </div>
-            <pre>
-              <HighlightedCode>{example}</HighlightedCode>
-            </pre>
-            <div className="code-footnote">
-              <span className="small-dot" aria-hidden="true" />
-              Escreva. Entregue. Receba feedback.
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="product-section" aria-labelledby="products-title">
-        <div className="editorial-heading">
-          <h2 id="products-title">
-            Diferentes caminhos.
-            <br />A mesma vontade de evoluir.
-          </h2>
-          <p>
-            Da sala de aula à avaliação técnica, o código é o ponto de partida.
-            Escolha o espaço que faz sentido para você.
-          </p>
-        </div>
-        <div className="product-paths">
-          <section>
-            <span className="product-name">Education</span>
-            <h3>Ensinar é acompanhar.</h3>
-            <p>
-              Turmas, atividades de programação, entregas e feedback.
-              Professores e alunos com clareza sobre o próximo passo.
-            </p>
-            <ProductLink href="/education" navigate={navigate}>
-              Abrir Education
-            </ProductLink>
-          </section>
-          <section>
-            <span className="product-name">Talent</span>
-            <h3>Avaliar é entender.</h3>
-            <p>
-              Avaliações técnicas com critérios visíveis, participação
-              consentida e revisão humana. Sem atalhos para definir competência.
-            </p>
-            <ProductLink href="/talent" navigate={navigate}>
-              Abrir Talent
-            </ProductLink>
-          </section>
-          <section>
-            <span className="product-name">Platform API</span>
-            <h3>Construir é conectar.</h3>
-            <p>
-              Documentação, exemplos em JavaScript e um playground simulado para
-              explorar os contratos da plataforma.
-            </p>
-            <ProductLink href="/developers" navigate={navigate}>
-              Para desenvolvedores
-            </ProductLink>
-          </section>
-        </div>
-      </section>
-      <section className="arena-line">
-        <div>
-          <h2>Um espaço para praticar.</h2>
-          <p>
-            A Arena continua no frontend original. Prática e demonstração
-            casual; ranqueado e judge real permanecem bloqueados.
-          </p>
-        </div>
-        <ProductLink href="/arena" navigate={navigate}>
-          Conhecer a Arena
-        </ProductLink>
-      </section>
-      <section className="landing-cta">
-        <h2>
-          O próximo passo
-          <br />
-          começa com uma linha.
-        </h2>
-        <p>Conheça o piloto acadêmico do DevLeague.</p>
-        <ProductLink href="/education" navigate={navigate} primary>
-          Começar por Education
-        </ProductLink>
-      </section>
-      <footer className="site-footer">
-        <Brand navigate={navigate} />
-        <p>
-          Piloto acadêmico · ambientes demonstrativos identificados em cada
-          área.
-        </p>
-        <a href="/developers" onClick={navigate}>
-          Documentação
-        </a>
-      </footer>
-    </article>
-  );
+function EducationVisual() {
+  return <figure className="website-classroom" aria-label="Composição ilustrativa de atividade e feedback">
+    <div className="website-workspace-bar"><span>Exemplo de turma</span><span>Education</span></div>
+    <section><p>Atividade de programação</p><h3>Transformando listas em resultados</h3><p>Leia as orientações, escreva sua solução e envie para revisão.</p><div className="website-feedback"><span>Feedback publicado pelo professor</span><p>Explique seu raciocínio e os casos que sua solução considera.</p></div></section>
+    <figcaption>Composição ilustrativa do fluxo de atividade e revisão humana. Não representa uma turma real.</figcaption>
+  </figure>;
+}
+const content = {
+  practice: { title:'Uma ideia de cada vez.', description:'Encontre um desafio, entenda o problema e escreva sua solução. Salve um rascunho para continuar de onde parou.', href:'/practice', demo:'/practice?mode=preview', cta:'Abrir meus desafios', steps:[['Escolha um desafio','Busque por tema e dificuldade. Leia o enunciado, as restrições e os exemplos.'],['Escreva no seu ritmo','Use o Monaco ou o editor de texto acessível. Seu rascunho é separado de trabalhos da turma.'],['Salve e retome','Guarde o texto na sua conta e continue depois. Salvar não significa resolver o desafio.']] },
+  education: {title:'Aprender também é trocar.', description:'Professores organizam a prática. Alunos encontram orientações, entregam seu trabalho e recebem feedback com contexto.', href:'/education', demo:'/education?mode=preview', cta:'Acessar minhas turmas', steps:[['Prepare a atividade','O professor cria um exercício ou projeto, define critérios e publica quando estiver pronto.'],['Construa e entregue','O aluno consulta as orientações, acompanha o prazo e envia sua solução ou referência de projeto.'],['Converse sobre o resultado','O professor revisa, salva o feedback privado e publica a avaliação para o aluno consultar.']] }
+};
+export function PublicProduct({ type, navigate }) {
+  const product=content[type];
+  return <article className="website-product">
+    <header><p className="website-label">{type === 'practice' ? 'Prática individual · Standard' : 'Aprendizado em turma · Education'}</p><h1>{product.title}</h1><p>{product.description}</p><div className="website-actions"><ProductLink primary href={loginHref(product.href)} navigate={navigate}>{product.cta}</ProductLink><a href={product.demo} onClick={navigate}>Explorar demonstração</a></div></header>
+    {type === 'practice' ? <PracticeVisual/> : <EducationVisual/>}
+    <section className="website-journey" aria-label="Como funciona">{product.steps.map(([title,text],index)=><section key={title}><span>{index+1}</span><h2>{title}</h2><p>{text}</p></section>)}</section>
+    {type === 'education' && <p className="website-access-note">Uma conta não cria vínculos automaticamente. O acesso às turmas depende da autorização da instituição e da matrícula do aluno.</p>}
+  </article>;
+}
+export function Landing({navigate}) {
+  return <article className="website-landing">
+    <section className="website-hero" aria-labelledby="landing-title">
+      <div><h1 id="landing-title">Seu código.<br/>Seu próximo nível.</h1><p>Do primeiro raciocínio ao feedback: um espaço para praticar programação e aprender em turma.</p><div className="website-actions"><ProductLink primary href={loginHref('/practice')} navigate={navigate}>Começar a praticar</ProductLink><a href="/home?mode=preview" onClick={navigate}>Explorar demonstração</a></div><p className="website-hero-note">Prática individual. Atividades em turma. Revisão por pessoas.</p></div>
+      <PracticeVisual/>
+    </section>
+    <section className="website-purpose"><h2>Aprender exige espaço para tentar.</h2><p>Uma solução leva tempo. Uma entrega precisa de contexto. DevLeague reúne o lugar de escrever suas ideias e o acompanhamento de quem ensina, sem misturar rascunhos pessoais com trabalhos da turma.</p></section>
+    <section className="website-path website-path--practice"><div><p className="website-label">Prática individual</p><h2>O próximo desafio.<br/>No seu ritmo.</h2><p>Explore temas e dificuldades, leia exemplos e salve seu raciocínio. Na volta, seu rascunho está pronto para continuar.</p><ProductLink href="/pratica" navigate={navigate}>Conhecer a prática</ProductLink></div><ol>{content.practice.steps.map(([title,text])=><li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol></section>
+    <section className="website-path website-path--education"><div><p className="website-label">Education</p><h2>Da atividade à conversa que faz avançar.</h2><p>Turmas, exercícios e projetos com orientações claras, entregas e feedback publicado pelo professor.</p><ProductLink href="/ensino" navigate={navigate}>Conhecer Education</ProductLink></div><EducationVisual/></section>
+    <section className="website-close"><h2>Abra espaço para<br/>a sua próxima ideia.</h2><div><p>Conheça os dois caminhos com exemplos fictícios, sem precisar entrar.</p><ProductLink href="/home?mode=preview" navigate={navigate} primary>Experimentar DevLeague</ProductLink></div></section>
+  </article>;
 }

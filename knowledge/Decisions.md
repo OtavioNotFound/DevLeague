@@ -13,6 +13,14 @@
 - Revisão explica privado → salvar → publicar; Standard nunca chama rascunho de conclusão.
 - Subconjunto Markdown seguro renderiza texto com React, sem interpretar HTML e sem nova dependência.
 
+## Site público e acesso — rodada 61
+
+- Preservar a landing original e sua marca; focar em Prática e Education, com páginas públicas e exemplos ilustrativos identificados.
+- Navegação pessoal Início / Prática / Education; dashboard antigo preservado como resumo compatível.
+- Sessão compartilhada durável por origem; migrar o Auth anterior sem copiar rascunhos nem reviver login após sair. Em computador compartilhado, encerrar sessão.
+- Demonstração entra pelo site/menu secundário; manter apenas indicador compacto e limitações nas ações de salvar/enviar.
+- Instituição sob demanda, turma visível; jamais renomear dados para melhorar apresentação.
+
 ## Propostas
 
 Testar com primeiros usuários e tecnologia assistiva antes de ampliar o escopo. Veja [[Backlog]].

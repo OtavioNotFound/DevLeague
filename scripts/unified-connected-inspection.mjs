@@ -11,7 +11,7 @@ const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_BROWSER_CHAN
 const checks=[],errors=[];
 async function api(page,path) {
  return page.evaluate(async path=>{
-  const session=Object.keys(sessionStorage).filter(key=>key.startsWith('sb-')&&key.endsWith('-auth-token')).map(key=>JSON.parse(sessionStorage.getItem(key))).find(value=>value?.access_token);
+  const session=Object.keys(localStorage).filter(key=>key.startsWith('sb-')&&key.endsWith('-auth-token')).map(key=>JSON.parse(localStorage.getItem(key))).find(value=>value?.access_token);
   const response=await fetch('/api/v1'+path,{signal:AbortSignal.timeout(30000),headers:{Authorization:'Bearer '+session.access_token}});
   if(!response.ok) throw Error('Read-only inspection API status '+response.status);
   return response.json();
@@ -52,7 +52,7 @@ try {
   checks.push(role+': rota direta e 1440/1024/768/390/320 sem overflow');
   await page.setViewportSize({width:1440,height:1000});
   const nav=name=>page.getByRole('navigation',{name:'Navegação principal',exact:true}).getByRole('link',{name,exact:true}).click();
-  await nav('Standard'); await nav('Education');
+  await nav('Prática'); await nav('Education');
   await expect(page).toHaveURL(new RegExp('activity='+assignment.assignmentId));
   await expect(page.getByRole('heading',{name:role==='TEACHER'?'Entregas e feedback':assignment.title,exact:true})).toBeVisible();
   if(role==='TEACHER') await expect(page.locator('.review-selected').getByText('Feedback publicado',{exact:true})).toBeVisible();
@@ -69,7 +69,7 @@ try {
    await expect(page.locator('.home-education .home-recovery')).toHaveCount(0);
    checks.push('Falha real de transporte institucional conserva home Standard; retry explícito recupera vínculos reais');
    stage='offline-draft';
-   await nav('Desafios');await page.locator('.standard-list a').first().click();
+   await nav('Prática');await page.locator('.standard-list a').first().click();
    const solution=()=>page.getByRole('textbox',{name:'Código da solução',exact:true});
    await expect(solution()).toBeVisible();
    const previous=await solution().inputValue(),pending=previous+'\n// texto temporário offline';

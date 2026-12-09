@@ -9,3 +9,9 @@ Standard tem rascunhos por conta/versão/linguagem com revisão otimista. Educat
 Fontes: [52 — drafts](../docs/52_STANDARD_SYNCHRONIZED_DRAFTS.md), [33 — Education HTTP](../docs/33_PI_EDUCATION_HTTP.md), [58 — shell](../docs/58_UNIFIED_PRODUCT_PRESENTATION.md).
 
 Veja [[Rules]] e [[Current State]].
+
+## Site e sessão — rodada 61
+
+Site público (`/`, `/pratica`, `/ensino`) usa PublicSite, separado do ApplicationShell pessoal. Entrada única em `/login` e nas rotas pessoais sem sessão; destino restrito a rotas internas conhecidas, com query preservada. Não redirecionar enquanto Auth carrega. Supabase continua singleton/provider na raiz; Auth agora persiste em localStorage da mesma origem, migrando somente a chave antiga por aba. Logout sincroniza abas. Falha de perfil oferece retry, sem apagar sessão.
+
+Mapa e evidências: [61 — site e login](../docs/61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md). Proteção Vercel e login DevLeague são barreiras distintas; domínios de Preview diferentes não compartilham armazenamento Auth.

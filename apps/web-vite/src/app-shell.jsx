@@ -29,8 +29,8 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
   const lastEducation = useRef('/education');
   const preview = new URLSearchParams(location.search).get('mode') === 'preview';
   const education = path === '/education';
-  const current = path === '/home' ? 'Início' : education ? 'Education' : path === '/dashboard' ? 'Standard' : path === '/practice' ? 'Desafios' : 'Workspace';
-  const items = [['/home', 'Início', 'home'], ['/dashboard', 'Standard', 'standard'], ['/practice', 'Desafios', 'catalog'], ['/education', 'Education', 'education']];
+  const current = path === '/home' ? 'Início' : education ? 'Education' : path === '/dashboard' ? 'Minha prática' : path === '/practice' ? 'Desafios' : 'Editor';
+  const items = [['/home', 'Início', 'home'], ['/practice', 'Prática', 'standard'], ['/education', 'Education', 'education']];
   function link(event) {
     if (path === '/education') lastEducation.current = location.pathname + location.search;
     if (navigate(event) !== false) setOpen(false);
@@ -41,7 +41,7 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
     try {
       const { error } = await auth.auth.signOut({ scope: 'local' });
       if (error) throw error;
-      account.current.open = false;
+      if (account.current) account.current.open = false;
     } catch { setError('Não foi possível sair. Confira a conexão e tente novamente.'); }
     finally { setSigningOut(false); }
   }
@@ -51,7 +51,7 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
         <Brand navigate={link} homeHref={productHref('/home', preview)} />
         <p className="app-nav-caption">Seu espaço</p>
         <nav aria-label="Navegação principal">
-          {items.map(([href, label, icon]) => <a key={href} href={productHref(href === '/education' ? (education ? location.pathname + location.search : lastEducation.current) : href, preview)} onClick={link} aria-current={(path === href || (href === '/practice' && path.startsWith('/practice/'))) ? 'page' : undefined}><NavIcon name={icon} /><span>{label}</span></a>)}
+          {items.map(([href, label, icon]) => <a key={href} href={productHref(href === '/education' ? (education ? location.pathname + location.search : lastEducation.current) : href, preview)} onClick={link} aria-current={(path === href || (href === '/practice' && (path.startsWith('/practice/') || path === '/dashboard'))) ? 'page' : undefined}><NavIcon name={icon} /><span>{label}</span></a>)}
         </nav>
         <div className="app-context-nav" hidden={!education}>
           <p className="app-nav-caption">Na sua instituição</p>
@@ -62,7 +62,7 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
           <p>Fora desta apresentação. Explore os registros do piloto.</p>
           {[['/talent','Talent'],['/developers','Platform API'],['/arena','Arena']].map(([href,label]) => <a key={href} href={href} onClick={link}>{label}<span>Experimental</span></a>)}
         </details>
-        <div className="app-sidebar-footer"><span className="app-status-dot" /> Piloto acadêmico · 18+<p>Aprender construindo.</p></div>
+        <div className="app-sidebar-footer"><a href="/" onClick={link}>Conhecer o site</a><p>Aprender construindo.</p></div>
       </aside>
       <div className="app-body">
         <header className="app-header">
@@ -75,12 +75,13 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
               <p>{loading ? 'Restaurando sessão…' : session ? session.user.email : 'Entre para acessar seus dados em qualquer navegador.'}</p>
               <p className="muted">{preview ? 'Exemplos fictícios. Dados da demonstração separados da sua conta.' : 'Uma conta para prática individual e turmas autorizadas.'}</p>
               <a className="button secondary" href={productHref('/home',!preview)} onClick={link}>{preview ? 'Acessar minha conta' : 'Explorar demonstração'}</a>
+              <a href="/" onClick={link}>Voltar ao site</a>
               {session && <button className="button quiet" disabled={signingOut} onClick={signOut}>{signingOut ? 'Saindo…' : 'Sair da conta'}</button>}
               {error && <p role="alert">{error}</p>}
             </div>
           </details>
         </header>
-        <div className={'app-environment ' + (preview ? 'app-environment--preview' : '')}><span className="app-status-dot" /><strong>{preview ? 'Demonstração' : 'Ambiente conectado'}</strong><span>{preview ? 'Dados fictícios · prática salva neste navegador; Education em memória.' : 'Dados confirmados pelo servidor. Revisão de atividades feita por pessoas.'}</span></div>
+        {preview && <div className="app-demo-indicator" role="note"><span className="app-status-dot"/><strong>Demonstração</strong><span>Dados fictícios</span><a href="/" onClick={link}>Voltar ao site</a></div>}
         <main id="conteudo" className="app-content" ref={mainRef} tabIndex={-1}>{children}</main>
       </div>
     </div>

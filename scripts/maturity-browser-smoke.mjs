@@ -18,7 +18,7 @@ try{
  await page.getByLabel('Feedback manual',{exact:true}).fill('Texto privado mantido até salvar e publicar.');
  await expect(button('Salvar feedback')).toBeEnabled();
  page.once('dialog',dialog=>dialog.dismiss());
- await page.getByRole('navigation',{name:'Navegação principal',exact:true}).getByRole('link',{name:'Standard',exact:true}).click();
+ await page.getByRole('navigation',{name:'Navegação principal',exact:true}).getByRole('link',{name:'Prática',exact:true}).click();
  await expect(page.getByLabel('Feedback manual',{exact:true})).toHaveValue('Texto privado mantido até salvar e publicar.');
  checks.push('Private feedback explains visibility; unpublished review cannot be published before save; cancelled navigation retains text');
  page.once('dialog',dialog=>dialog.accept());

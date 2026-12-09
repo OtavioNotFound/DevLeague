@@ -169,8 +169,7 @@ export function EducationDemo() {
     <section className="edu-product">
       <div className="edu-demo-bar">
         <p>
-          <strong>Demonstração</strong> · Perfis adultos fictícios. Dados desta
-          sessão são apagados ao recarregar.
+          Experimente como:
         </p>
         <div
           className="actions"

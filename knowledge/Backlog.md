@@ -4,6 +4,10 @@
 
 Memória persistente; auditoria com gravidade/esforço; home por tarefa, catálogo/enunciado, filtros/prazos do aluno, autoria guiada e visibilidade de feedback; cinco larguras e fluxos reais professor/aluno. Evidências no [documento 60](../docs/60_USABILITY_PRODUCT_MATURITY.md).
 
+## Rodada 61
+
+Implementados site público, entrada única, continuidade entre abas, retorno validado e remoção de controles de piloto da rotina. Aguardar registro da URL verificada no [[Session Handoff]]; detalhes no [documento 61](../docs/61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md).
+
 ## Próximos passos / propostas
 
 1. Ensaiar em 11/12 com roteiro 59, aquecer Render e confirmar áudio/projeção/resolução.
