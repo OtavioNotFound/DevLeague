@@ -1,0 +1,54 @@
+// Explicit demonstration UI checks; no real server writes or fake hosted acceptance.
+import assert from 'node:assert/strict';
+import { chromium, expect as baseExpect } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
+const expect=baseExpect.configure({timeout:15000});
+const origin=process.env.TEST_FRONTEND_ORIGIN||'http://127.0.0.1:5173';
+const root='output/playwright/maturity/details';await mkdir(root,{recursive:true});
+const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_BROWSER_CHANNEL||'chromium'});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[],checks=[];
+page.on('pageerror',error=>errors.push(error.message));
+const button=name=>page.getByRole('button',{name,exact:true});
+try{
+ await page.goto(origin+'/education?mode=preview&educationView=reviews&activity=exercise-1');
+ await expect(page.getByRole('heading',{name:'Transformando listas em resultados',exact:true})).toBeVisible();
+ await expect(page.locator('.review-privacy')).toContainText('O aluno só verá');
+ await expect(button('Publicar feedback')).toBeDisabled();
+ await page.screenshot({path:root+'/private-feedback.png',fullPage:true});
+ await page.getByLabel('Feedback manual',{exact:true}).fill('Texto privado mantido até salvar e publicar.');
+ await expect(button('Salvar feedback')).toBeEnabled();
+ page.once('dialog',dialog=>dialog.dismiss());
+ await page.getByRole('navigation',{name:'Navegação principal',exact:true}).getByRole('link',{name:'Standard',exact:true}).click();
+ await expect(page.getByLabel('Feedback manual',{exact:true})).toHaveValue('Texto privado mantido até salvar e publicar.');
+ checks.push('Private feedback explains visibility; unpublished review cannot be published before save; cancelled navigation retains text');
+ page.once('dialog',dialog=>dialog.accept());
+ await page.goto(origin+'/education?mode=preview&educationView=activities');
+ await button('Criar atividade').click();
+ await button('Continuar').click();
+ await expect(page.getByLabel('Título da atividade',{exact:true})).toBeFocused();
+ await page.getByLabel('Título da atividade',{exact:true}).fill('Atividade da auditoria');
+ await button('Continuar').click();
+ await page.getByLabel('Orientações',{exact:true}).fill('Leia os exemplos e explique sua solução.');
+ await button('Continuar').click();
+ await expect(page.locator('.author-optional')).not.toHaveAttribute('open');
+ await expect(page.getByLabel('Reutilizar rubrica de uma atividade')).toBeHidden();
+ await page.locator('.author-optional summary').click();
+ await expect(page.getByLabel('Reutilizar rubrica de uma atividade')).toBeVisible();
+ await page.locator('.author-optional summary').click();
+ await button('Adicionar critério').click();
+ await page.getByLabel('Nome do critério 1',{exact:true}).fill('Explicação');
+ await page.getByLabel('Pontos máximos 1',{exact:true}).fill('10');
+ await page.getByLabel('Descrição do critério 1',{exact:true}).fill('Raciocínio legível');
+ await page.setViewportSize({width:320,height:900});
+ await page.getByLabel('Nome do critério 1',{exact:true}).focus();
+ await page.getByLabel('Descrição do critério 1',{exact:true}).focus();
+ const geometry=await page.getByLabel('Descrição do critério 1',{exact:true}).evaluate(el=>({fieldBottom:el.getBoundingClientRect().bottom,actionsTop:document.querySelector('.teacher-author-actions').getBoundingClientRect().top}));
+ await page.screenshot({path:root+'/author-320.png',fullPage:true});
+ assert.ok(geometry.fieldBottom<=geometry.actionsTop,JSON.stringify(geometry));
+ await page.screenshot({path:root+'/author-320.png',fullPage:true});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ assert.ok(await page.locator('dialog[open]').evaluate(el=>getComputedStyle(el).transitionDuration.split(',').every(x=>parseFloat(x)===0)));
+ checks.push('Required-field validation focuses the missing title; optional reuse stays collapsed; persistent actions do not obscure focused input at 320; reduced motion remains respected');
+ assert.deepEqual(errors,[]);const report={result:'PASS',mode:'explicit demonstration',checks,errors};await writeFile(root+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+}catch(error){const report={result:'FAIL',checks,error:error.message,errors};await writeFile(root+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));process.exitCode=1;}
+finally{await browser.close();}

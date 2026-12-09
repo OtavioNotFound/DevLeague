@@ -8,7 +8,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AssignmentForm } from './education-assignment.jsx';
 
 const views = [
-  ['home', 'Início', 'M4 12l8-8 8 8v8H4z'],
+  ['home', 'Visão da turma', 'M4 12l8-8 8 8v8H4z'],
   ['classes', 'Turmas', 'M4 5h16v14H4z'],
   ['activities', 'Atividades', 'M4 5h16v14H4zM8 9h8M8 13h5'],
   ['library', 'Biblioteca de exercícios', 'M4 4h6v16H4zM14 4h6v16h-6z'],
@@ -185,11 +185,7 @@ export function TeacherWorkspace({
           </label>
           <details className="teacher-new-class"><summary>Criar turma</summary>{classroomForm}</details>
         </div>
-        <p className="teacher-sidebar-label teacher-sidebar-note">
-          Piloto 18+
-          <br />
-          Revisão humana. Sem avaliação automática.
-        </p>
+
       </aside>
       <section className="teacher-main">
         <header className="teacher-page-heading">
@@ -198,7 +194,7 @@ export function TeacherWorkspace({
               {title}
             </h1>
             <p className="muted">
-              {view === 'activities'
+              {view === 'home' ? 'Prepare atividades e acompanhe o trabalho desta turma.' : view === 'classes' ? 'Consulte as matrículas e convide o aluno a informar seu código de matrícula.' : view === 'activities'
                 ? 'Planeje a prática. Acompanhe cada entrega.'
                 : view === 'library'
                   ? 'Exercícios da turma selecionada, com seus enunciados e versões.'
@@ -222,13 +218,13 @@ export function TeacherWorkspace({
           </div>
         </header>
         <p className="status teacher-status" role="status">
-          {pending ? 'Consultando a API…' : notice}
+          {pending ? 'Atualizando dados…' : notice}
         </p>
         <p role="alert" className="connected-error">
           {error}
         </p>
         {selectedClass && !classData ? (
-          <section className="teacher-empty" role="status">
+          <section className="teacher-empty">
             <p>{pending ? 'Carregando atividades da turma…' : 'Os dados desta turma ainda não estão disponíveis. Use Atualizar dados para tentar novamente.'}</p>
           </section>
         ) : !selectedClass ? (
@@ -250,7 +246,7 @@ export function TeacherWorkspace({
               <details>
                 <summary>Matricular aluno</summary>
                 <p className="muted">
-                  O aluno precisa de cadastro e vínculo STUDENT nesta
+                  O aluno precisa de cadastro e vínculo de aluno nesta
                   organização.
                 </p>
                 {enrollmentForm}

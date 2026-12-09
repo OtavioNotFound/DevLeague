@@ -19,7 +19,7 @@ export function errorMessage(error) {
     if (error.status === 401)
       return 'Sessão inválida ou expirada. Entre novamente.';
     if (error.code === 'USER_NOT_BOOTSTRAPPED')
-      return 'Conclua seu cadastro no frontend original antes de acessar o piloto.';
+      return 'Conclua seu perfil para acessar as atividades.';
     if (error.status === 403)
       return 'Sua conta precisa dos aceites vigentes e da declaração de 18 anos.';
     if (error.status === 404)
@@ -30,7 +30,7 @@ export function errorMessage(error) {
     return 'O serviço não respondeu como esperado. Tente atualizar os dados.';
   }
   return error instanceof TypeError
-    ? 'Sem conexão com a API. Seu texto continua nesta tela; tente novamente quando a conexão voltar.'
+    ? 'Sem conexão com o serviço. Seu texto continua nesta tela; tente novamente quando a conexão voltar.'
     : error.message || 'Não foi possível concluir a ação.';
 }
 export function createEducationApi({

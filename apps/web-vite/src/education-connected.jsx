@@ -223,8 +223,8 @@ export function SignIn({ auth, introduction = null }) {
               </label>
               <p className="muted">
                 A criação da conta não concede papel de professor, matrícula ou
-                acesso a dados de outras pessoas. A senha é enviada diretamente
-                ao Supabase Auth.
+                acesso a dados de outras pessoas. Suas turmas são
+                vinculadas pela instituição.
               </p>
             </>
           )}
@@ -596,14 +596,14 @@ function RemoteWorkspace({ auth }) {
             await refreshWorkspace();
             await loadClass();
             await loadAssignment();
-          }, 'Dados atualizados da API.')
+          }, 'Dados atualizados.')
         }
         onCreateAssignment={(v) =>
           run(async () => {
             const a = await api.createAssignment(scope, v);
             await loadClass();
             setAssignment(a.assignmentId);
-          }, 'Rascunho salvo na API.')
+          }, 'Rascunho salvo.')
         }
         classroomForm={
           <ActionForm
@@ -661,7 +661,7 @@ function RemoteWorkspace({ auth }) {
           await refreshWorkspace();
           await loadClass();
           await loadAssignment();
-        }, 'Dados atualizados da API.')
+        }, 'Dados atualizados.')
       }
     >
       {assignmentDetail()}

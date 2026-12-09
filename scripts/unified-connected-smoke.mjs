@@ -4,14 +4,15 @@ import { chromium, expect as baseExpect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 const expect=baseExpect.configure({timeout:30000});
 if (process.env.RUN_CONNECTED_PRODUCT_SMOKE !== 'true') throw Error('Set RUN_CONNECTED_PRODUCT_SMOKE=true for authorized synthetic development account writes.');
-process.loadEnvFile('.env');
+process.loadEnvFile(process.env.HOSTED_ACCOUNTS_FILE || '.env');
+const sanitize=value=>Object.entries(process.env).filter(([key])=>key.startsWith('TEST_')).reduce((text,[,value])=>value?text.split(value).join('[redacted]'):text,String(value));
 const origin=process.env.TEST_FRONTEND_ORIGIN || 'http://localhost:5173';
 if (!['http://localhost:5173','http://127.0.0.1:5173'].includes(origin)) throw Error('This smoke only targets the reviewed local frontend and configured development proxy.');
 for(const role of ['TEACHER','STUDENT']) for(const field of ['EMAIL','PASSWORD']) if(!process.env[`TEST_${role}_${field}`]) throw Error('Dedicated development account configuration is missing.');
 const root='output/playwright/unified/connected';
 await mkdir(root,{recursive:true});
 console.log('Starting real development browser check');
-const browser=await chromium.launch({channel:'chrome',timeout:30000});
+const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_BROWSER_CHANNEL || 'chrome',timeout:30000});
 console.log('Browser started');
 const teacher=await browser.newPage({viewport:{width:1440,height:1000}}),student=await browser.newPage({viewport:{width:1440,height:1000}});
 const checks=[],errors=[];
@@ -83,7 +84,7 @@ try {
    await teacher.getByLabel('Nome da turma',{exact:true}).fill(classroomName);
    await button(teacher,'Criar turma').click();
    await expect(teacher.getByLabel('Turma',{exact:true})).toContainText(classroomName);
-   await expect(teacher.getByRole('status')).toContainText('Turma criada');
+   await expect(teacher.locator('.teacher-status')).toContainText('Turma criada');
  }
  const current=(await api(teacher,'/education/workspace')).data.memberships.find(m=>m.organizationId===member.organizationId).classrooms.find(c=>c.name===classroomName);
  assert.ok(current);
@@ -91,7 +92,7 @@ try {
  await teacher.locator('summary').filter({hasText:'Matricular aluno'}).click();
  await teacher.getByLabel('ID do aluno',{exact:true}).fill(studentId);
  await button(teacher,'Matricular aluno').click();
- await expect(teacher.getByRole('status')).toContainText('Matrícula registrada');
+ await expect(teacher.locator('.teacher-status')).toContainText('Matrícula registrada');
  checks.push('Professor acessa turma sintética criada neste smoke e matricula somente a conta autorizada pela UI');
  stage='authoring';
  await eduNav(teacher,'Atividades');
@@ -109,7 +110,7 @@ try {
  await button(teacher,'Salvar rascunho').click();
  await expect(teacher.getByRole('dialog')).not.toBeVisible();
  await button(teacher,'Publicar atividade').click();
- await expect(teacher.getByRole('status')).toContainText('Atividade publicada');
+ await expect(teacher.locator('.teacher-status')).toContainText('Atividade publicada');
  const assignments=(await api(teacher,classroomPath)).data.assignments;
  const assignment=assignments.find(a=>a.title===title);
  assert.ok(assignment?.publishedAt);
@@ -140,10 +141,10 @@ try {
  const feedback='Boa solução sintética. Explique também os casos de borda.';
  await teacher.getByLabel('Feedback manual',{exact:true}).fill(feedback);
  await button(teacher,'Salvar feedback').click();
- await expect(teacher.getByRole('status')).toContainText('Rascunho de feedback salvo');
+ await expect(teacher.locator('.teacher-status')).toContainText('Rascunho de feedback salvo');
  assert.equal((await api(student,assignmentPath)).data.feedback,null);
  await button(teacher,'Publicar feedback').click();
- await expect(teacher.getByRole('status')).toContainText('Feedback publicado');
+ await expect(teacher.locator('.teacher-status')).toContainText('Feedback publicado');
  await student.reload(); await expect(student.getByText(feedback,{exact:true})).toBeVisible();
  await expect(student.getByRole('heading',{name:'Resultado: 8.5 / 10 pontos'})).toBeVisible();
  await student.screenshot({path:root+'/student-feedback.png',fullPage:true});
@@ -172,6 +173,6 @@ try {
  const report={result:'PASS',frontend:origin,backend:'Render/Supabase de desenvolvimento reais; dados adultos sintéticos; sem acesso direto ao banco',checks,errors};
  await writeFile(root+'/report.json',JSON.stringify(report,null,2)); console.log(JSON.stringify(report,null,2));
 } catch(error) {
- const report={result:'FAIL',stage,checks,errors,error:error.message.replaceAll(process.env.TEST_TEACHER_EMAIL,'[test-account]').replaceAll(process.env.TEST_STUDENT_EMAIL,'[test-account]')};
+ const report={result:'FAIL',stage,checks,errors,error:sanitize(error.message)};
  await writeFile(root+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));process.exitCode=1;
 } finally {await browser.close();}

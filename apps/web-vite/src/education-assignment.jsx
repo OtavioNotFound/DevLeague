@@ -309,6 +309,7 @@ export function AssignmentForm({
     >
       {guided && (
         <>
+          <p className="author-help">Ao final, a atividade será salva como rascunho. Você confere e publica quando estiver pronta.</p>
           <ol className="teacher-steps" aria-label="Etapas de criação">
             {steps.map((label, i) => (
               <li key={label} aria-current={step === i ? 'step' : undefined}>
@@ -350,14 +351,17 @@ export function AssignmentForm({
           </select>
         </label>
         <label>
-          Título da atividade
+          Título da atividade <span className="field-requirement">(obrigatório)</span>
           <input
             name="title"
+            aria-label="Título da atividade"
+            autoComplete="off"
             defaultValue={initial.title || ''}
             required
             maxLength={160}
           />
         </label>
+        <p className="author-help">{project ? 'Projeto: o aluno entrega uma referência de repositório e acompanha as etapas definidas por você.' : 'Exercício: o aluno escreve uma solução para sua revisão. Não há correção automática.'}</p>
         {field('description', 'Descrição', true)}
       </fieldset>
       <fieldset
@@ -367,9 +371,10 @@ export function AssignmentForm({
       >
         <legend className="sr-only">Conteúdo da atividade</legend>
         <label>
-          Orientações
+          Orientações <span className="field-requirement">(obrigatório)</span>
           <textarea
             name="instructions"
+            aria-label="Orientações"
             defaultValue={initial.instructions || ''}
             required
             rows={4}
@@ -385,6 +390,7 @@ export function AssignmentForm({
               value={milestones}
               onChange={(next) => {
                 setMilestones(next);
+                setUnsaved(true);
                 onDirty?.();
               }}
               disabled={pending}
@@ -436,7 +442,7 @@ export function AssignmentForm({
             }
           />
         </label>
-        <label>
+        <details className="author-optional"><summary>Usar critérios de outra atividade (opcional)</summary><label>
           Reutilizar rubrica de uma atividade
           <select
             defaultValue=""
@@ -464,10 +470,12 @@ export function AssignmentForm({
               ))}
           </select>
         </label>
+        </details>
         <RubricFields
           value={rubric}
           onChange={(next) => {
             setRubric(next);
+            setUnsaved(true);
             onDirty?.();
           }}
           disabled={pending}
@@ -782,10 +790,7 @@ export function StudentWork({
                 Enviar solução
               </button>
             </div>
-            <p className="muted">
-              O texto permanece nesta tela em caso de falha. Salve antes de sair
-              ou recarregar.
-            </p>
+            <p className="muted">Salvar rascunho permite continuar depois. Enviar solução entrega este trabalho ao professor para revisão; confira o texto antes de enviar.</p>
           </form>
         )}
         {detail.submission && project && (

@@ -1,5 +1,11 @@
 # Instruções para agentes do DevLeague
 
+## Memória do projeto
+
+- Leia primeiro [knowledge/Home.md](knowledge/Home.md) e carregue somente as notas relevantes antes das fontes técnicas abaixo.
+- Atualize a memória após mudanças significativas e no handoff, vinculando evidências e documentos autoritativos em vez de duplicá-los.
+- Separe fatos verificados, limitações, hipóteses e propostas. Nunca registre credenciais, tokens, sessões ou informações sensíveis.
+
 - Comece pelo [README](README.md) e pelas [instruções de implementação](docs/17_CODEX_INSTRUCTIONS.md). Use o [escopo acadêmico do PI](docs/30_PI_MVP_SCOPE.md) e o [ADR-011](docs/16_DECISOES_ARQUITETURAIS.md#adr-011--escopo-acadêmico-do-pi-e-frontend-paralelo) para o recorte aprovado de 18/12/2026.
 - O operador local autoriza React e a migração incremental do frontend para JavaScript ES modules, React e Vite em `apps/web-vite`. Preserve `apps/web` (Next.js) como fallback e observe suas [instruções locais](apps/web/AGENTS.md) ao trabalhar nele.
 - Preserve o backend NestJS/TypeScript, o monólito modular, as regras de negócio, os contratos, os dados e os gates de segurança. Limite cada mudança ao incremento solicitado. Autorização de frontend não autoriza reescrita de backend ou cutover.

@@ -342,9 +342,7 @@ function ConnectedStandard({ path, navigate }) {
       <aside className="standard-notice">
         <strong>Prática na sua conta</strong>
         <span>
-          Catálogo publicado e rascunhos privados sincronizados após confirmação
-          do servidor. Sem execução ou avaliação automática. Rascunhos da
-          demonstração não são enviados à sua conta.
+          Salve para continuar depois, inclusive em outro navegador. Seu código não é executado nem avaliado aqui.
         </span>
       </aside>
       {import.meta.env.VITE_AUTH_FIXTURE_MODE === 'true' && (

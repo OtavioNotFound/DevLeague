@@ -42,7 +42,7 @@ export function practiceError(error) {
     return 'Confira a linguagem e o limite de 64 KiB em UTF-8. Seu texto permanece nesta tela.';
   if (error.status === 403)
     return 'Conclua os aceites da sua conta para acessar a prática.';
-  return 'Não foi possível acessar a API. Seu texto permanece nesta tela. Confira a conexão e tente novamente.';
+  return 'Não foi possível conectar ao serviço. Seu texto permanece nesta tela. Confira a conexão e tente novamente.';
 }
 const topicLabels = {
   fundamentals: 'Fundamentos',

@@ -1,4 +1,5 @@
-﻿import React, { useState, useEffect } from 'react';
+import { activityState, orderActivities, activityDeadline } from './activity-presentation.js';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   EducationLayout,
   EducationNavigation,
@@ -40,19 +41,16 @@ export function StudentWorkspace({
     return () => window.removeEventListener('popstate', pop);
   }, []);
   const [query, setQuery] = useState('');
+  const [activityFilter, setActivityFilter] = useState('all');
+  const heading = useRef(null);
+  useEffect(() => { heading.current?.focus(); }, [view, selectedId]);
   const showingWork = view === 'activities' && Boolean(selectedId);
   const selected = assignments.find(item => item.assignmentId === selectedId);
-  const list = assignments
-    .filter((a) =>
-      a.title
-        .toLocaleLowerCase('pt-BR')
-        .includes(query.toLocaleLowerCase('pt-BR'))
-    )
-    .toSorted((a, b) =>
-      (a.configuration?.deadline || '9999').localeCompare(
-        b.configuration?.deadline || '9999'
-      )
-    );
+  const progressFor = assignment => progress.find(item => item.assignmentId === assignment.assignmentId);
+  const list = orderActivities(assignments.filter(assignment =>
+    assignment.title.toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')) &&
+    (activityFilter === 'all' || activityState(progressFor(assignment)) === activityFilter)
+  ), assignment => activityState(progressFor(assignment)));
   return (
     <section className="edu-product" aria-busy={pending}>
       <header className="workspace-bar">
@@ -67,7 +65,7 @@ export function StudentWorkspace({
         </div>
       </header>
       <p role="status" className="edu-notice">
-        {pending ? 'Consultando a API…' : notice}
+        {pending ? 'Atualizando dados…' : notice}
       </p>
       <p role="alert" className="connected-error">
         {error}
@@ -75,7 +73,7 @@ export function StudentWorkspace({
       {!membership ? (
         <p className="edu-empty">
           {workspace
-            ? 'Sua conta precisa de vínculo com uma organização. Solicite ao responsável pelo piloto.'
+            ? 'Sua conta ainda não está vinculada a uma instituição. Peça ao professor ou responsável para confirmar seu acesso.'
             : 'Carregando seus vínculos…'}
         </p>
       ) : (
@@ -84,7 +82,7 @@ export function StudentWorkspace({
             <p className="kicker">Meu aprendizado</p>
             <EducationNavigation
               items={[
-                ['home', 'Início'],
+                ['home', 'Visão da turma'],
                 ['classes', 'Turmas'],
                 ['activities', 'Atividades']
               ]}
@@ -129,7 +127,7 @@ export function StudentWorkspace({
             <header className="edu-heading">
               <div>
                 <p className="kicker">{selectedClass?.name || 'Suas turmas'}</p>
-                <h1>
+                <h1 ref={heading} tabIndex={-1}>
                   {showingWork ? selected?.title : view === 'home'
                     ? 'Continue construindo.'
                     : view === 'classes'
@@ -141,7 +139,7 @@ export function StudentWorkspace({
             {view === 'home' && (
               <EducationOverview
                 teacher={false}
-                pendingCount={progress.filter((a) => !a.submittedAt).length}
+                pendingCount={pending ? null : progress.filter((a) => !a.submittedAt).length}
                 scopeLabel={selectedClass?.name}
                 onOpen={() => setView('activities')}
               />
@@ -180,6 +178,16 @@ export function StudentWorkspace({
                     onChange={(e) => setQuery(e.target.value)}
                   />
                 </label>
+                <label className="edu-class-filter">
+                  Situação da atividade
+                  <select aria-label="Situação da atividade" value={activityFilter} onChange={event => setActivityFilter(event.target.value)}>
+                    <option value="all">Todas as atividades</option>
+                    <option value="pending">Para entregar</option>
+                    <option value="submitted">Enviadas para revisão</option>
+                    <option value="feedback">Com feedback</option>
+                  </select>
+                </label>
+                <p className="student-list-summary" role="status">{list.length} {list.length === 1 ? 'atividade' : 'atividades'} nesta seleção. As que faltam entregar aparecem primeiro.</p>
                 <ul className="edu-list">
                   {list.map((a) => {
                     const item = progress.find(
@@ -206,14 +214,10 @@ export function StudentWorkspace({
                                 : item?.submittedAt
                                   ? 'Entregue · aguardando revisão'
                                   : 'Aguardando entrega'}
-                              {a.configuration?.deadline
-                                ? ' · Prazo ' +
-                                  new Date(
-                                    a.configuration.deadline
-                                  ).toLocaleDateString('pt-BR')
-                                : ''}
+                              {a.configuration?.deadline ? ' · ' + activityDeadline(a.configuration.deadline, Boolean(item?.submittedAt)) : ''}
                             </small>
                           </span>
+                          <span className="student-item-action">{item?.feedbackReleasedAt ? 'Ver feedback' : item?.submittedAt ? 'Ver entrega' : 'Abrir atividade'} <span aria-hidden="true">↗</span></span>
                         </button>
                       </li>
                     );
@@ -221,8 +225,7 @@ export function StudentWorkspace({
                 </ul>
                 {!list.length && (
                   <p className="edu-empty">
-                    Nenhuma atividade nesta seleção. Confira a turma ou aguarde
-                    uma publicação.
+                    {assignments.length ? 'Nenhuma atividade nesta seleção. Ajuste a busca ou escolha outra situação.' : 'Ainda não há atividades publicadas nesta turma. Enquanto aguarda, você pode praticar em Desafios.'}
                   </p>
                 )}
               </>

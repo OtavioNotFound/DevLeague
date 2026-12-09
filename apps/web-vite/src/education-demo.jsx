@@ -1,3 +1,4 @@
+import { orderActivities, activityDeadline } from './activity-presentation.js';
 import { useEducationDemo } from './education-demo-state.jsx';
 import { ClassroomRoster } from './education-classroom.jsx';
 import {
@@ -16,7 +17,7 @@ import {
 import './education-product.css';
 
 const destinations = [
-  ['home', 'Início'],
+  ['home', 'Visão da turma'],
   ['classes', 'Turmas'],
   ['activities', 'Atividades'],
   ['reviews', 'Correções']
@@ -96,9 +97,9 @@ export function EducationDemo() {
   function status(assignment) {
     const work = data.work[assignment.assignmentId];
     if (!assignment.publishedAt) return 'Rascunho';
-    if (work?.feedback?.published) return 'Concluída';
+    if (work?.feedback?.published) return 'Feedback disponível';
     if (work?.submission) return 'Aguardando correção';
-    return 'Publicada';
+    return teacher ? 'Publicada' : 'Para entregar';
   }
   const available = data.assignments.filter(
     (a) =>
@@ -114,7 +115,7 @@ export function EducationDemo() {
     );
   }, 0);
   const selected = available.find((a) => a.assignmentId === route.id);
-  const visible = available.filter(
+  const filtered = available.filter(
     (a) =>
       a.title
         .toLocaleLowerCase('pt-BR')
@@ -122,15 +123,12 @@ export function EducationDemo() {
       (filter === 'all' || status(a) === filter) &&
       (route.screen !== 'reviews' || data.work[a.assignmentId]?.submission)
   );
+  const priority = a => teacher ? a.publishedAt ? 'published' : 'draft' : data.work[a.assignmentId]?.feedback?.published ? 'feedback' : data.work[a.assignmentId]?.submission ? 'submitted' : 'pending';
+  const visible = orderActivities(filtered, priority);
   const work = data.work[selected?.assignmentId] || {};
   const title =
     destinations.find(([id]) => id === route.screen)?.[1] || 'Início';
-  const upcoming = available
-    .filter((a) => a.publishedAt && a.configuration.deadline)
-    .sort(
-      (a, b) =>
-        new Date(a.configuration.deadline) - new Date(b.configuration.deadline)
-    );
+  const upcoming = orderActivities(available.filter(a => a.publishedAt), priority);
   function activityRows(items) {
     return items.length ? (
       <ul className="edu-list">
@@ -154,7 +152,7 @@ export function EducationDemo() {
                 <strong>{a.title}</strong>
               </span>
               <span className="edu-state">
-                {status(a)} <span aria-hidden="true">↗</span>
+                {status(a)}{a.configuration.deadline && <small className="activity-deadline">{activityDeadline(a.configuration.deadline, Boolean(data.work[a.assignmentId]?.submission))}</small>} <span aria-hidden="true">↗</span>
               </span>
             </button>
           </li>
@@ -598,9 +596,9 @@ export function EducationDemo() {
                     <option value="all">Todas</option>
                     {[
                       'Rascunho',
-                      'Publicada',
+                      teacher ? 'Publicada' : 'Para entregar',
                       'Aguardando correção',
-                      'Concluída'
+                      'Feedback disponível'
                     ].map((s) => (
                       <option key={s}>{s}</option>
                     ))}

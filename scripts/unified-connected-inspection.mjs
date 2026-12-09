@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { chromium, expect as baseExpect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 const expect=baseExpect.configure({timeout:30000});
-process.loadEnvFile('.env');
+process.loadEnvFile(process.env.HOSTED_ACCOUNTS_FILE || '.env');
+const sanitize=value=>Object.entries(process.env).filter(([key])=>key.startsWith('TEST_')).reduce((text,[,value])=>value?text.split(value).join('[redacted]'):text,String(value));
 const origin='http://localhost:5173',root='output/playwright/unified/connected-inspection';
 await mkdir(root,{recursive:true});
-const browser=await chromium.launch({channel:'chrome'});
+const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_BROWSER_CHANNEL || 'chrome'});
 const checks=[],errors=[];
 async function api(page,path) {
  return page.evaluate(async path=>{
@@ -74,7 +75,7 @@ try {
    const previous=await solution().inputValue(),pending=previous+'\n// texto temporário offline';
    await solution().fill(pending);await context.setOffline(true);
    await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();
-   await expect(page.getByRole('alert')).toContainText('API');
+   await expect(page.getByRole('alert')).toContainText(/conexão|conectar/);
    await expect(solution()).toHaveValue(pending);
    await context.setOffline(false);
    page.once('dialog',dialog=>dialog.accept());
@@ -87,5 +88,5 @@ try {
  assert.deepEqual(errors,[]);
  const report={result:'PASS',mode:'Contas reais de desenvolvimento; somente leituras e falhas de transporte deliberadas, sem respostas fabricadas',checks,errors};
  await writeFile(root+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
-} catch(error) {const report={result:'FAIL',stage,checks,error:error.message,errors};await writeFile(root+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));process.exitCode=1;}
+} catch(error) {const report={result:'FAIL',stage,checks,error:sanitize(error.message),errors};await writeFile(root+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));process.exitCode=1;}
 finally{await browser.close();}

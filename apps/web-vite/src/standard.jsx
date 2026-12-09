@@ -1,3 +1,4 @@
+import { ProblemStatement } from './problem-statement.jsx';
 import React, { useEffect, useState } from 'react';
 import { CodeEditor } from './code-editor.jsx';
 import { challenges, filterChallenges } from './practice-data.js';
@@ -48,7 +49,7 @@ export function ChallengeList({
                 </span>
               </div>
               <div className="standard-row-meta">
-                <span>{challenge.difficulty}</span>
+                <span className="standard-difficulty" data-level={challenge.difficulty}>{challenge.difficulty}</span>
                 {(draft.savedAt || draft.dirty || repository.connected) && (
                   <span
                     className={
@@ -71,7 +72,7 @@ export function ChallengeList({
                 {repository.connected && draft.language && (
                   <span>{draft.language}</span>
                 )}
-                <span aria-hidden="true">↗</span>
+                <span className="standard-open">{draft.savedAt || draft.dirty ? 'Retomar' : 'Abrir desafio'} <span aria-hidden="true">↗</span></span>
               </div>
             </a>
           </li>
@@ -445,13 +446,11 @@ export function Workspace({ challenge, navigate, remote = null }) {
           <h2 ref={statementHeading} tabIndex={-1}>
             O problema
           </h2>
-          <div className="standard-problem-text">{challenge.statement}</div>
+          <ProblemStatement source={challenge.statement} />
           {challenge.constraints && (
             <>
               <h2>Restrições</h2>
-              <div className="standard-problem-text">
-                {challenge.constraints}
-              </div>
+              <ProblemStatement source={challenge.constraints} />
             </>
           )}
           <h2>Exemplos públicos</h2>
@@ -606,9 +605,7 @@ export function Standard({ path, navigate }) {
       <aside className="standard-notice">
         <strong>Demonstração individual</strong>
         <span>
-          Exemplos sintéticos. Rascunhos apenas neste navegador, sem
-          sincronização com sua conta. Não insira dados pessoais ou segredos.
-          Este modo não usa persistência Standard no servidor.
+          Seus rascunhos ficam neste navegador. Não há sincronização de conta ou execução de código.
         </span>
       </aside>
       {path === '/dashboard' ? (

@@ -14,9 +14,10 @@ import { EducationDemoProvider } from './education-demo-state.jsx';
 import { ProductHome } from './product-home.jsx';
 import './styles.css';
 import './education-teacher.css';
+import './product-polish.css';
 
 const navigation = [
-  { path: '/home', title: 'In?cio' },
+  { path: '/home', title: 'Início' },
   { path: '/dashboard', title: 'Standard' },
   { path: '/education', title: 'Education' },
   { path: '/talent', title: 'Talent' },

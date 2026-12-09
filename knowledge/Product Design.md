@@ -1,0 +1,9 @@
+# Design do produto
+
+**Decisão existente:** canvas #0a0a0a, superfícies carvão, vermelho #b11226, Switzer local e marca original. Listas/separadores e hierarquia editorial; sem templates de dashboard, gráficos decorativos ou métricas inventadas.
+
+**Direção desta rodada:** priorizar retomada e trabalho que exige atenção; reduzir avisos técnicos repetidos e navegação sem ação clara. Hierarquia por tarefa e papel; revelar opções avançadas somente quando úteis. Em erro, informar o que falhou e como recuperar, sem mostrar falsos zeros.
+
+Requisitos: teclado, foco visível e não encoberto, alvos de toque, contraste, estados loading/vazio/erro, textos naturais pt-BR e reduced motion. A cor não é o único indicador de estado. Preservar código pendente e fallback do Monaco.
+
+Fontes: [12 — design system](../docs/12_DESIGN_SYSTEM.md), [58](../docs/58_UNIFIED_PRODUCT_PRESENTATION.md). Auditoria e resultados serão vinculados em [[Backlog]] e [[Session Handoff]].

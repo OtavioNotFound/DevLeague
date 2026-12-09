@@ -1,4 +1,5 @@
-﻿import React, { useState, useRef } from 'react';
+import { shortIdentifier } from './activity-presentation.js';
+import React, { useState, useRef } from 'react';
 import { Delivery, Grade } from './education-assignment.jsx';
 import { useUnsavedWork } from './use-unsaved-work.js';
 export function ReviewQueue({ reviews, pending, onSave, onPublish }) {
@@ -80,6 +81,7 @@ export function ReviewQueue({ reviews, pending, onSave, onPublish }) {
                 <li key={r.submission.studentId}>
                   <button
                     aria-current={selected === r ? 'true' : undefined}
+                    aria-label={r.studentName || `Aluno ${r.submission.studentId}`}
                     disabled={pending}
                     onClick={() => choose(r.submission.studentId)}
                   >
@@ -88,7 +90,7 @@ export function ReviewQueue({ reviews, pending, onSave, onPublish }) {
                         Entrega {index + 1} · versão{' '}
                         {r.submission.assignmentVersion}
                       </small>
-                      <strong>{r.studentName || r.submission.studentId}</strong>
+                      <strong>{r.studentName || `Aluno · ${shortIdentifier(r.submission.studentId)}`}</strong>
                       <small>
                         {r.feedback?.releasedAt
                           ? 'Feedback publicado'
@@ -180,7 +182,7 @@ export function SubmissionReview({
       <h4>
         {review.studentName || (
           <>
-            Aluno <code>{review.submission.studentId}</code>
+            Aluno <code title={review.submission.studentId}>{shortIdentifier(review.submission.studentId)}</code>
           </>
         )}
       </h4>
@@ -190,12 +192,16 @@ export function SubmissionReview({
       />
       {review.feedback?.releasedAt ? (
         <>
-          <p className="status">Feedback publicado</p>
+          <p className="status">Feedback publicado</p><p className="muted">O aluno já pode consultar esta avaliação. A revisão publicada permanece disponível na atividade.</p>
           <p className="instruction-text">{review.feedback.body}</p>
           <Grade assessment={review.feedback.assessment} />
         </>
       ) : (
         <>
+          <aside className="review-privacy" aria-label="Visibilidade do feedback">
+            <strong>Revisão privada</strong>
+            <p>O aluno só verá suas observações e a nota depois de você publicar. Primeiro salve o feedback; depois confira e publique.</p>
+          </aside>
           <form
             onInput={onDirty}
             onSubmit={(e) => {
@@ -248,6 +254,7 @@ export function SubmissionReview({
             <label>
               Feedback manual
               <textarea
+                aria-label="Feedback manual"
                 value={body}
                 maxLength={10000}
                 rows={4}

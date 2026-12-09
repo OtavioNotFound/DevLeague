@@ -1,5 +1,5 @@
 ﻿import { chromium, expect } from '@playwright/test';
-const browser = await chromium.launch({ channel: 'chrome' });
+const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_BROWSER_CHANNEL || 'chrome' });
 const org = '10000000-0000-4000-8000-000000000001',
   cls = '10000000-0000-4000-8000-000000000002',
   aid = '10000000-0000-4000-8000-000000000003';
@@ -130,15 +130,18 @@ try {
         .getByRole('button', { name: 'Próxima entrega', exact: true })
         .click();
       await expect(
-        page
-          .locator('.review-selected code')
-          .filter({ hasText: '10000000-0000-4000-8000-000000000005' })
+        page.locator('.review-selected code[title="10000000-0000-4000-8000-000000000005"]')
       ).toBeVisible();
       await page.getByRole('link', { name: 'Turmas', exact: true }).click();
       await expect(
         page.getByRole('heading', { name: 'Alunos matriculados' })
       ).toBeVisible();
     } else {
+      await page.getByLabel('Situação da atividade', { exact: true }).selectOption('submitted');
+      await expect(page.locator('.edu-list button')).toHaveCount(0);
+      await expect(page.getByText('Nenhuma atividade nesta seleção.', { exact: false })).toBeVisible();
+      await page.getByLabel('Situação da atividade', { exact: true }).selectOption('pending');
+      await expect(page.locator('.edu-list button')).toHaveCount(1);
       await expect(
         page.getByRole('heading', { name: 'Atividades', exact: true })
       ).toBeVisible();
@@ -146,7 +149,7 @@ try {
       await expect(
         page.getByLabel('Código da solução', { exact: true })
       ).toBeVisible();
-      await page.getByRole('navigation', { name: 'Navegação de Education', exact: true }).getByRole('link', { name: 'Início', exact: true }).click();
+      await page.getByRole('navigation', { name: 'Navegação de Education', exact: true }).getByRole('link', { name: 'Visão da turma', exact: true }).click();
       await expect(
         page.getByRole('heading', { name: 'Continue construindo.' })
       ).toBeVisible();

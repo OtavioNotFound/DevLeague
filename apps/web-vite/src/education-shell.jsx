@@ -1,8 +1,8 @@
-﻿import React from 'react';
+import React from 'react';
 import './education-product.css';
 import { ContextNavigation } from './app-shell.jsx';
 export const educationDestinations = [
-  ['home', 'Início'],
+  ['home', 'Visão da turma'],
   ['classes', 'Turmas'],
   ['activities', 'Atividades'],
   ['reviews', 'Correções']
@@ -67,8 +67,8 @@ export function EducationOverview({
         </p>
         <h2>
           {pendingCount === null
-            ? 'Organize a próxima aula.'
-            : teacher
+            ? teacher ? 'Organize a próxima aula.' : 'Consultando suas atividades…'
+            : pendingCount === 0 ? teacher ? 'Nenhuma entrega para revisar.' : 'Nenhuma entrega pendente.' : teacher
               ? pendingCount +
                 (pendingCount === 1
                   ? ' entrega para revisar'

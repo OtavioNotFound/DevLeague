@@ -1,0 +1,93 @@
+{
+  "standard-demo": {
+    "status": "PASS",
+    "origin": "http://localhost:5173",
+    "checks": [
+      "search, combined filters, empty state and reset",
+      "dashboard → catalog → edit → save → leave → resume → refresh; real Monaco preserves edits",
+      "direct route and browser back/forward",
+      "dashboard, catalog, workspace: 320/768/1440, no horizontal overflow, mobile panel changes preserve code",
+      "keyboard exit, visible focus, reduced motion, reset cancel/confirm and refresh",
+      "unsaved edits preserved during internal navigation",
+      "explicit reset of all demonstration drafts",
+      "unknown challenge recovery; zero Standard API calls or judging",
+      "browser corrupted storage recovery and unavailable storage session retention",
+      "Monaco loading failure restores accessible textarea without losing text",
+      "Education entry and explicit demonstration navigation preserved"
+    ],
+    "errors": [],
+    "standardApiRequests": 0
+  },
+  "monaco": {
+    "result": "PASS",
+    "iterations": 10,
+    "widths": [
+      1440,
+      390
+    ],
+    "checks": [
+      "Monaco real via teclado",
+      "Digitação rápida sem atrasos artificiais",
+      "Texto exato no fallback",
+      "Save e restauração exatos após refresh"
+    ],
+    "errors": []
+  },
+  "education-demo": {
+    "result": "PASS",
+    "viewports": [
+      1440,
+      768,
+      320
+    ],
+    "errors": [],
+    "failures": [],
+    "flows": [
+      "review-private-published",
+      "classroom",
+      "exercise-author-submit-monaco",
+      "project-author-submit",
+      "refresh",
+      "keyboard-dialog",
+      "reduced-motion"
+    ]
+  },
+  "details-demo": {
+    "result": "PASS",
+    "mode": "explicit demonstration",
+    "checks": [
+      "Private feedback explains visibility; unpublished review cannot be published before save; cancelled navigation retains text",
+      "Required-field validation focuses the missing title; optional reuse stays collapsed; persistent actions do not obscure focused input at 320; reduced motion remains respected"
+    ],
+    "errors": []
+  },
+  "connected-real": {
+    "result": "PASS",
+    "frontend": "http://127.0.0.1:5173",
+    "backend": "Render/Supabase de desenvolvimento reais; dados adultos sintéticos; sem acesso direto ao banco",
+    "checks": [
+      "Login real de professor/aluno pela UI; papéis confirmados pela API, home sem fixtures",
+      "Standard real: catálogo, salvar, refresh, guard de saída e retomada pela home",
+      "Professor acessa turma sintética criada neste smoke e matricula somente a conta autorizada pela UI",
+      "Autoria guiada, rubrica e publicação persistem na API de desenvolvimento",
+      "Aluno legítimo: Monaco real, draft restaurado após refresh, submissão real",
+      "Feedback privado não aparece ao aluno; nota manual e publicação recuperadas após refresh",
+      "404 reais: aluno sem matrícula, autoria e fila de revisão; sem sessão retorna 401",
+      "Uma sessão entre áreas; logout remove área autenticada; novo login restaura home"
+    ],
+    "errors": []
+  },
+  "connected-inspection": {
+    "result": "PASS",
+    "mode": "Contas reais de desenvolvimento; somente leituras e falhas de transporte deliberadas, sem respostas fabricadas",
+    "checks": [
+      "TEACHER: rota direta e 1440/1024/768/390/320 sem overflow",
+      "TEACHER: troca entre áreas conserva turma, atividade e seção",
+      "STUDENT: rota direta e 1440/1024/768/390/320 sem overflow",
+      "STUDENT: troca entre áreas conserva turma, atividade e seção",
+      "Falha real de transporte institucional conserva home Standard; retry explícito recupera vínculos reais",
+      "Save com rede offline falha conservando texto; recarga confirmada restaura o rascunho real sem escrita"
+    ],
+    "errors": []
+  }
+}
