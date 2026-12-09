@@ -1,5 +1,7 @@
 # 59 — Roteiro de apresentação, fallback e retomada
 
+> Atualização da rodada 61: comece pelo site público em `/`, mostre Prática/Education e entre na demonstração ou no espaço pessoal. A navegação pessoal agora é Início / Prática / Education. A entrada da conta é única e permanece entre abas da mesma origem. [Mapa, novo Preview e testes reais](61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md). O roteiro funcional abaixo continua válido, adaptando os rótulos antigos Standard/Desafios para Prática.
+
 Primeira apresentação: **11/12/2026**, cerca de cinco minutos.
 Entrega acadêmica final: **18/12/2026**.
 

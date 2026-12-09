@@ -143,6 +143,34 @@ de mostrar inclusive o site público; não é login DevLeague e não foi desabil
 
 ## Publicação
 
-Implementação local validada; Preview protegido será registrado após push e
-verificação do deployment exato. Não confundir commit enviado com commit implantado.
+- Implementação **`088d570571e170df81754f9127cbb1646bebec1c`**, branch remota `feat/standard-practice`.
+- **https://dev-league-k4crlh1ja-otavio-moury-s-projects.vercel.app/**.
+- Deployment `dpl_HVpiaL1eURuJo4V7RN7AQSxEUHkx`, **READY**, Git/SHA/branch conferidos; build remoto 22,2 s.
+- Artefato `/assets/index-BoSGQr-w.js` igual ao build local; marcadores do novo site/login e Supabase dev aprovado presentes; fixture de autenticação ausente.
+- Proteção preservada: requisição sem acesso Vercel retorna **302**. Testes de visitante usam acesso Vercel autorizado, mas **sem login DevLeague**.
+- `site-session-browser-smoke.mjs` no novo Preview: **PASS real** em visitante, professor e aluno, incluindo todas as jornadas da tabela; health/readiness **200**; zero erros inesperados de console/JavaScript.
+- Header OIDC temporário restrito à origem exata do Preview; nenhum envio desse header ao Supabase e nenhum estado de browser ou token publicado.
+- Capturas selecionadas acima agora são do Preview efetivamente testado; baseline permanece local antes da alteração.
 
+Reprodução autorizada no computador configurado:
+
+```bash
+TEST_FRONTEND_ORIGIN=https://dev-league-k4crlh1ja-otavio-moury-s-projects.vercel.app \
+  SITE_REPORT_DIRECTORY=output/playwright/site/preview \
+  RUN_SITE_DRAFT_WRITE=true \
+  HOSTED_ACCOUNTS_FILE="$HOME/.config/devleague/hosted-pilot-accounts.env" \
+  PLAYWRIGHT_BROWSER_CHANNEL=chromium \
+  npx --yes vercel@68.7.0 env run --project dev-league-web \
+  --scope otavio-moury-s-projects -- node scripts/site-session-browser-smoke.mjs
+```
+
+O teste com escrita é restrito às contas sintéticas, salva/restaura Standard e faz
+Education somente leitura. A autoria/envio/feedback reais foram executados pelo
+smoke conectado local contra os mesmos serviços, registrados separadamente. O
+script `site-artifact-smoke.mjs` verifica somente o artefato e a proteção deste Preview.
+
+O commit posterior de handoff acrescenta evidências/documentação/scripts; não altera
+arquivos da aplicação de `088d570`. A URL acima é imutável e foi realmente testada;
+um build automático de documentação não substitui essa evidência. Corrigida também
+uma linha em branco final apontada pelo check de whitespace; `git diff --check`
+passou no fechamento. Render/Supabase não foram reconfigurados ou reimplantados.

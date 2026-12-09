@@ -107,5 +107,41 @@
       "keyboard-dialog",
       "reduced-motion"
     ]
+  },
+  "site-preview-real": {
+    "result": "PASS",
+    "origin": "https://dev-league-k4crlh1ja-otavio-moury-s-projects.vercel.app",
+    "mode": "Serviços reais de desenvolvimento; contas sintéticas autorizadas; nenhum emissor ou resposta HTTP fabricada",
+    "checks": [
+      "/api/v1/health: 200 real",
+      "/api/v1/health/ready: 200 real",
+      "Visitante: três páginas públicas sem chamadas à API mesmo bloqueada; demonstração deliberada → Prática/Education → site; cinco larguras, menu/Escape/foco sem overflow",
+      "TEACHER: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+      "TEACHER: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+      "TEACHER: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login",
+      "STUDENT: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+      "STUDENT: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+      "Standard real: Monaco/pendência, saída cancelada, salvar/refresh, painéis mobile 320; texto anterior restaurado",
+      "STUDENT: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login"
+    ],
+    "errors": [],
+    "consoleErrors": []
+  },
+  "artifact": {
+    "result": "PASS",
+    "origin": "https://dev-league-k4crlh1ja-otavio-moury-s-projects.vercel.app",
+    "entry": "/assets/index-BoSGQr-w.js",
+    "approvedDevelopmentSupabase": true,
+    "newPublicAndLoginMarkers": true,
+    "unauthenticatedStatus": 302
+  },
+  "deployment": {
+    "id": "dpl_HVpiaL1eURuJo4V7RN7AQSxEUHkx",
+    "state": "READY",
+    "target": "preview",
+    "source": "git",
+    "branch": "feat/standard-practice",
+    "sha": "088d570571e170df81754f9127cbb1646bebec1c",
+    "buildSeconds": 22.184
   }
 }

@@ -6,7 +6,7 @@ Memória persistente; auditoria com gravidade/esforço; home por tarefa, catálo
 
 ## Rodada 61
 
-Implementados site público, entrada única, continuidade entre abas, retorno validado e remoção de controles de piloto da rotina. Aguardar registro da URL verificada no [[Session Handoff]]; detalhes no [documento 61](../docs/61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md).
+Implementados site público, entrada única, continuidade entre abas, retorno validado e remoção de controles de piloto da rotina. Preview protegido validado com os dois perfis reais, URL no [[Session Handoff]]; detalhes no [documento 61](../docs/61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md).
 
 ## Próximos passos / propostas
 
