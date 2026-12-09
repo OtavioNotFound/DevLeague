@@ -89,5 +89,47 @@
       "Save com rede offline falha conservando texto; recarga confirmada restaura o rascunho real sem escrita"
     ],
     "errors": []
+  },
+  "preview-real": {
+    "result": "PASS",
+    "mode": "Contas reais de desenvolvimento; Preview protegido, contas reais; save Standard sintético e restaurado, Education somente leitura; falhas de transporte deliberadas sem respostas fabricadas",
+    "checks": [
+      "/api/v1/health: 200 via protected Preview proxy",
+      "/api/v1/health/ready: 200 via protected Preview proxy",
+      "TEACHER: rota direta e 1440/1024/768/390/320 sem overflow",
+      "TEACHER: troca entre áreas conserva turma, atividade e seção",
+      "STUDENT: rota direta e 1440/1024/768/390/320 sem overflow",
+      "STUDENT: troca entre áreas conserva turma, atividade e seção",
+      "Falha real de transporte institucional conserva home Standard; retry explícito recupera vínculos reais",
+      "Catálogo autenticado corresponde à API real; filtros com/sem rascunho e ações Abrir/Retomar do novo commit",
+      "Monaco real, dirty/saved, save/refresh/retomada da home, navegação mobile preserva pendência; texto sintético anterior restaurado",
+      "Save com rede offline falha conservando texto; recarga confirmada restaura o rascunho real sem escrita"
+    ],
+    "errors": []
+  },
+  "preview-console": {
+    "result": "PASS",
+    "roles": [
+      "TEACHER",
+      "STUDENT"
+    ],
+    "checks": [
+      "Protected Preview actual home/catalog/Monaco/Education navigation"
+    ],
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "deployment": {
+    "id": "dpl_DGkAG8DCqDw82hgsXGnB5UWHqYKL",
+    "origin": "https://dev-league-4c6hj0cbs-otavio-moury-s-projects.vercel.app",
+    "commit": "6eed682be2c8556723db81b98f0238b683e0c7ac",
+    "branch": "feat/standard-practice",
+    "state": "READY",
+    "target": "preview",
+    "source": "git",
+    "entry": "/assets/index-DXs8r_f2.js",
+    "unauthenticatedStatus": 302,
+    "approvedDevelopmentSupabase": true,
+    "newUiMarkers": true
   }
 }

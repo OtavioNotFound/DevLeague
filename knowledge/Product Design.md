@@ -6,4 +6,4 @@
 
 Requisitos: teclado, foco visível e não encoberto, alvos de toque, contraste, estados loading/vazio/erro, textos naturais pt-BR e reduced motion. A cor não é o único indicador de estado. Preservar código pendente e fallback do Monaco.
 
-Fontes: [12 — design system](../docs/12_DESIGN_SYSTEM.md), [58](../docs/58_UNIFIED_PRODUCT_PRESENTATION.md). Auditoria e resultados serão vinculados em [[Backlog]] e [[Session Handoff]].
+Fontes: [12 — design system](../docs/12_DESIGN_SYSTEM.md), [58](../docs/58_UNIFIED_PRODUCT_PRESENTATION.md). Auditoria, decisões e comparações antes/depois no [documento 60](../docs/60_USABILITY_PRODUCT_MATURITY.md), [[Backlog]] e [[Session Handoff]].

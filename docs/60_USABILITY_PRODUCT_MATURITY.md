@@ -120,4 +120,47 @@ agregado institucional. Sem testes Safari/Firefox, leitor de tela ou acessibilid
 certificada. Contraste/teclado/foco/responsividade foram inspecionados, sem declarar
 conformidade completa WCAG.
 
-Preview e commit publicados serão registrados após a verificação da implantação.
+## Publicação protegida verificada
+
+- Branch remota: `origin/feat/standard-practice`.
+- Implementação: **`6eed682be2c8556723db81b98f0238b683e0c7ac`**.
+- Preview: **https://dev-league-4c6hj0cbs-otavio-moury-s-projects.vercel.app/home**.
+- Deployment `dpl_DGkAG8DCqDw82hgsXGnB5UWHqYKL`, `READY`, origem Git,
+  branch/SHA conferidos nos metadados. Build remoto: aproximadamente 18,6 s.
+- Proteção preservada: requisição sem autenticação retorna 302; testes usam OIDC
+  temporário do projeto somente para a origem exata, sem enviar esse header ao Supabase.
+- Artefato `/assets/index-DXs8r_f2.js` corresponde ao build local e contém os novos
+  marcadores de UI e Supabase development aprovado, sem fixture de autenticação.
+- Smoke real **PASS** no novo Preview: login dos dois papéis, rotas diretas,
+  revisão/feedback publicado e troca de áreas; cinco larguras; catálogo e filtros
+  com/sem rascunho; Monaco digitado com teclado, estado pendente/salvo,
+  save/refresh/retomada, mobile preservando texto e falha offline recuperável.
+  O texto anterior do rascunho sintético foi restaurado ao final do check de save.
+- `/api/v1/health` e `/api/v1/health/ready`: **200** direto no Render e pelo Preview.
+- Console **PASS** nos dois papéis em home, catálogo, Monaco e Education: zero
+  mensagens `console.error` e zero `pageerror`, sem induzir falhas nessa checagem.
+- O teste inicial de Preview presumiu seis desafios e falhou: o catálogo real tem
+  quatro publicados; seis pertencem à demonstração. Corrigida a expectativa para
+  comparar a UI com a API real, sem alterar dados ou inventar desafios. Segunda
+  execução PASS. Não foi falha de catálogo do produto.
+
+Scripts de publicação verificados: `maturity-preview-smoke.mjs`,
+`maturity-console-smoke.mjs` e `maturity-artifact-check.mjs`, fixados neste Preview.
+Exemplo local (sem valores de credencial na linha de comando):
+
+```bash
+HOSTED_ACCOUNTS_FILE="$HOME/.config/devleague/hosted-pilot-accounts.env" \
+  PLAYWRIGHT_BROWSER_CHANNEL=chromium \
+  npx --yes vercel@68.7.0 env run --project dev-league-web \
+  --scope otavio-moury-s-projects -- node scripts/maturity-preview-smoke.mjs
+```
+
+O smoke Preview efetua save Standard apenas com as contas sintéticas e restaura o
+texto anterior; Education é somente leitura. O teste de artefato não usa contas.
+Não publicar estado de browser, arquivo de acesso ou token como artefato.
+
+O commit de handoff posterior adiciona somente documentação/evidências/scripts de
+teste; não muda os arquivos da aplicação de `6eed682`. A URL acima é a implantação
+imutável realmente testada, mesmo se o Git gerar outro Preview de documentação.
+Não houve redeploy Render, alteração Supabase, merge em main ou mudança dos marcos
+`v0.1.0-education-mvp` e `v0.2.0-standard-mvp`.

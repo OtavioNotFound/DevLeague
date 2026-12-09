@@ -18,4 +18,4 @@ Fontes: [55 — aceite](../docs/55_STANDARD_HOSTED_ACCEPTANCE.md), [58](../docs/
 
 41 testes frontend, lint, build e smokes de demonstração PASS. Autoria/envio/feedback de exercício com os dois perfis reais e persistência Render/Supabase PASS; projeto completo reexecutado em demonstração. Cinco larguras: 1440, 1024, 768, 390, 320. Sem erros JavaScript observados. Aviso de chunks Monaco permanece. Detalhes, distinção de simulação e antes/depois no [documento 60](../docs/60_USABILITY_PRODUCT_MATURITY.md).
 
-Publicação e continuidade em [[Session Handoff]]. Veja [[Backlog]].
+Implementação publicada em `6eed682`, Preview protegido `dev-league-4c6hj0cbs-otavio-moury-s-projects.vercel.app`: READY, metadados/artifact e smoke com contas reais conferidos; saúde/readiness 200, console limpo. Handoff posterior não altera a aplicação. Publicação e continuidade em [[Session Handoff]]. Veja [[Backlog]].

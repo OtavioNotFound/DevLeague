@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+const origin='https://dev-league-4c6hj0cbs-otavio-moury-s-projects.vercel.app';
+const headers={'x-vercel-trusted-oidc-idp-token':process.env.VERCEL_OIDC_TOKEN};
+assert.ok(process.env.VERCEL_OIDC_TOKEN);
+const index=await fetch(origin+'/home',{headers,signal:AbortSignal.timeout(30000)});
+assert.equal(index.status,200);
+const html=await index.text();
+const script=html.match(/src="([^" ]+\.js)"/)[1];
+const asset=new URL(script,origin);assert.equal(asset.origin,origin);
+const bundle=await (await fetch(asset,{headers})).text();
+for(const marker of ['review-privacy','Visão da turma','Usar critérios de outra atividade','https://pfyhseakxuhbcskauuii.supabase.co']) assert.ok(bundle.includes(marker),'Missing approved artifact marker');
+assert.ok(!bundle.includes('sb_publishable_fixture_only'));
+const unauth=await fetch(origin+'/home',{redirect:'manual'});
+assert.ok([302,401,403].includes(unauth.status),'Expected deployment protection');
+console.log(JSON.stringify({result:'PASS',origin,entry:asset.pathname,approvedDevelopmentSupabase:true,newUiMarkers:true,unauthenticatedStatus:unauth.status}));
