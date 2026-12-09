@@ -3,7 +3,7 @@
 ## Aceitas / verificadas
 
 - ADR-011 autoriza frontend paralelo incremental em React/JavaScript/Vite; backend preservado.
-- Standard e Education compartilham shell e sessão; autorização continua no servidor.
+- Standard e Education compartilham sessão e marca; a exigência de shell/home iguais foi substituída pela decisão da rodada 62. Autorização continua no servidor.
 - Dados demonstrativos ficam separados dos dados da conta.
 - Salvar rascunho não indica conclusão; nota de Education é avaliação humana.
 - Nenhum schema, contrato ou infraestrutura é alterado pela rodada de usabilidade.
@@ -20,6 +20,10 @@
 - Sessão compartilhada durável por origem; migrar o Auth anterior sem copiar rascunhos nem reviver login após sair. Em computador compartilhado, encerrar sessão.
 - Demonstração entra pelo site/menu secundário; manter apenas indicador compacto e limitações nas ações de salvar/enviar.
 - Instituição sob demanda, turma visível; jamais renomear dados para melhorar apresentação.
+
+## Correção de direção — rodada 62 (decisão explícita do usuário)
+
+Standard e Education terão composições e navegações próprias. Não misturar administração de turmas e prática individual como metades equivalentes da home. Manter conta/sessão, tokens, marca e primitivas; permitir fronteiras de apresentação por produto. `/home` e `/dashboard` passam a hub Standard; retorno explícito a Education continua respeitado. O switcher é discreto, sem tela obrigatória de seleção. Esta decisão substitui o dashboard unificado de 58–61. [Plano/evidências](../docs/62_DISTINCT_PRODUCT_WORKSPACES.md).
 
 ## Propostas
 

@@ -151,14 +151,14 @@ try {
       ).toBeVisible();
       await page.getByRole('navigation', { name: 'Navegação de Education', exact: true }).getByRole('link', { name: 'Visão da turma', exact: true }).click();
       await expect(
-        page.getByRole('heading', { name: 'Continue construindo.' })
+        page.getByRole('heading', { name: 'Meu trabalho na turma' })
       ).toBeVisible();
     }
     await page.reload();
     await expect(
       page.getByRole('heading', {
         name:
-          role === 'TEACHER' ? 'Alunos matriculados' : 'Continue construindo.',
+          role === 'TEACHER' ? 'Alunos matriculados' : 'Meu trabalho na turma',
         exact: true
       })
     ).toBeVisible();

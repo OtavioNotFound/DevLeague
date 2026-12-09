@@ -36,9 +36,13 @@ async function login(page,role) {
  await page.getByLabel('Senha',{exact:true}).fill(process.env[`TEST_${role}_PASSWORD`]);
  await button(page,'Entrar').click();
  console.log('Login submitted for '+role);
- await expect(page.getByRole('heading',{name:'Qual é o próximo passo?'})).toBeVisible({timeout:60000});
+ await expect(page.getByRole('heading',{name:'Sua prática'})).toBeVisible({timeout:60000});
 }
-async function nav(page,name) { await page.getByRole('navigation',{name:'Navegação principal',exact:true}).getByRole('link',{name,exact:true}).click(); }
+async function nav(page,name) {
+ if(name==='Education'||name==='Standard') return page.getByRole('navigation',{name:'Trocar produto',exact:true}).getByRole('link',{name,exact:true}).click();
+ if(await page.locator('.product-education').count()) await nav(page,'Standard');
+ await page.getByRole('navigation',{name:'Navegação principal',exact:true}).getByRole('link',{name:name==='Prática'?'Desafios':name,exact:true}).click();
+}
 async function eduNav(page,name) { await page.getByRole('navigation',{name:'Navegação de Education',exact:true}).getByRole('link',{name,exact:true}).click(); }
 let stage='login';
 try {
@@ -91,6 +95,7 @@ try {
  const current=(await api(teacher,'/education/workspace')).data.memberships.find(m=>m.organizationId===member.organizationId).classrooms.find(c=>c.name===classroomName);
  assert.ok(current);
  const classroomPath=`/education/organizations/${member.organizationId}/classrooms/${current.classroomId}`;
+ await button(teacher,'Ver alunos').click();
  await teacher.locator('summary').filter({hasText:'Matricular aluno'}).click();
  await teacher.getByLabel('ID do aluno',{exact:true}).fill(studentId);
  await button(teacher,'Matricular aluno').click();
@@ -163,7 +168,7 @@ try {
  assert.equal(unauth.status(),401);
  checks.push('404 reais: aluno sem matrícula, autoria e fila de revisão; sem sessão retorna 401');
  stage='session-navigation';
- await nav(student,'Início'); await expect(student.getByRole('heading',{name:'Qual é o próximo passo?'})).toBeVisible();
+ await nav(student,'Início'); await expect(student.getByRole('heading',{name:'Sua prática'})).toBeVisible();
  await nav(student,'Education');
  await expect(student.getByRole('navigation',{name:'Navegação de Education',exact:true})).toBeVisible();
  await student.locator('.app-account summary').click();

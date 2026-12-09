@@ -1,8 +1,8 @@
+import { TeacherClassroomHome } from './classroom-home.jsx';
 import { ClassroomRoster } from './education-classroom.jsx';
 import {
   EducationLayout,
-  EducationNavigation,
-  EducationOverview
+  EducationNavigation
 } from './education-shell.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { AssignmentForm } from './education-assignment.jsx';
@@ -45,6 +45,9 @@ export function TeacherWorkspace({
   classData,
   assignments,
   selectedId,
+  reviews = [],
+  reviewLoading = true,
+  reviewError = '',
   pending,
   notice,
   error,
@@ -190,6 +193,7 @@ export function TeacherWorkspace({
       <section className="teacher-main">
         <header className="teacher-page-heading">
           <div>
+            <p className="classroom-current">{selectedClass?.name || 'Selecione uma turma'}</p>
             <h1 ref={heading} tabIndex={-1}>
               {title}
             </h1>
@@ -236,7 +240,7 @@ export function TeacherWorkspace({
           </div>
         ) : (
           <>
-            {(view === 'home' || view === 'classes') && <div className="teacher-class-context">
+            {view === 'classes' && <div className="teacher-class-context">
               <h3>{selectedClass.name}</h3>
               <span>
                 {classData
@@ -253,44 +257,7 @@ export function TeacherWorkspace({
               </details>
             </div>}
             {view === 'home' ? (
-              <>
-                <EducationOverview
-                  pendingCount={null}
-                  scopeLabel={selectedClass.name}
-                  onOpen={() =>
-                    navigate({ button: 0, preventDefault() {} }, 'reviews')
-                  }
-                />
-                <p className="muted">
-                  Esta visão usa somente os dados da turma selecionada. Abra uma
-                  atividade para carregar suas entregas.
-                </p>
-                <h3>Atividades da turma</h3>
-                <ul className="edu-list">
-                  {assignments.map((a) => (
-                    <li key={a.assignmentId}>
-                      <button
-                        disabled={pending}
-                        onClick={() => {
-                          onSelectAssignment(a.assignmentId);
-                          navigate(
-                            { button: 0, preventDefault() {} },
-                            'activities'
-                          );
-                        }}
-                      >
-                        <span>
-                          <strong>{a.title}</strong>
-                          <small>
-                            {a.publishedAt ? 'Publicada' : 'Rascunho'} · versão{' '}
-                            {a.version}
-                          </small>
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </>
+              <TeacherClassroomHome pending={pending} assignments={assignments} reviews={reviews} reviewLoading={reviewLoading} reviewError={reviewError} selectedId={selectedId} enrollments={classData?.enrollments?.length ?? 0} onSelect={onSelectAssignment} onOpen={id => { onSelectAssignment(id); navigate({button:0,preventDefault(){}}, 'activities'); }} onReview={() => navigate({button:0,preventDefault(){}}, 'reviews')} onCreate={openCreate} onStudents={() => navigate({button:0,preventDefault(){}}, 'classes')}/>
             ) : view === 'classes' ? (
               <ClassroomRoster
                 students={(classData?.enrollments || []).map((e) => ({

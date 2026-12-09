@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Brand } from './ui.jsx';
 import { useAppSession } from './app-session.jsx';
@@ -27,12 +27,15 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
   const [signingOut, setSigningOut] = useState(false);
   const menu = useRef(null), account = useRef(null);
   const lastEducation = useRef('/education');
+  const lastStandard = useRef('/home');
+  useEffect(() => { const close = () => setOpen(false); window.addEventListener('devleague-context-navigation',close); return () => window.removeEventListener('devleague-context-navigation',close); }, []);
   const preview = new URLSearchParams(location.search).get('mode') === 'preview';
   const education = path === '/education';
   const current = path === '/home' ? 'Início' : education ? 'Education' : path === '/dashboard' ? 'Minha prática' : path === '/practice' ? 'Desafios' : 'Editor';
-  const items = [['/home', 'Início', 'home'], ['/practice', 'Prática', 'standard'], ['/education', 'Education', 'education']];
+  const items = [['/home', 'Início', 'home'], ['/practice', 'Desafios', 'catalog']];
   function link(event) {
     if (path === '/education') lastEducation.current = location.pathname + location.search;
+    else lastStandard.current = location.pathname + location.search;
     if (navigate(event) !== false) setOpen(false);
   }
   async function signOut() {
@@ -46,18 +49,18 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
     finally { setSigningOut(false); }
   }
   return <NavigationSlot.Provider value={slot}>
-    <div className={'application-shell' + (open ? ' application-shell--open' : '')}>
-      <aside className="app-sidebar" id="app-navigation" aria-label="Navegação da plataforma" onKeyDown={e => { if(e.key === 'Escape') { setOpen(false); menu.current?.focus(); } }} onClick={e => { if(e.target.closest('a')) setOpen(false); }}>
-        <Brand navigate={link} homeHref={productHref('/home', preview)} />
-        <p className="app-nav-caption">Seu espaço</p>
-        <nav aria-label="Navegação principal">
-          {items.map(([href, label, icon]) => <a key={href} href={productHref(href === '/education' ? (education ? location.pathname + location.search : lastEducation.current) : href, preview)} onClick={link} aria-current={(path === href || (href === '/practice' && (path.startsWith('/practice/') || path === '/dashboard'))) ? 'page' : undefined}><NavIcon name={icon} /><span>{label}</span></a>)}
+    <div className={'application-shell ' + (education ? 'product-education' : 'product-standard') + (open ? ' application-shell--open' : '')} onKeyDown={event => { if(event.key === 'Escape' && open && event.target.closest('#app-navigation')) { event.stopPropagation(); setOpen(false); menu.current?.focus(); } }}>
+      <aside className="app-sidebar" id="app-navigation" aria-label="Navegação da plataforma" onClick={e => { if(e.target.closest('a')) setOpen(false); }}>
+        <Brand navigate={link} homeHref="/" />
+        <p className="app-product-name">{education ? 'Education' : 'Standard'}<span>{education ? 'Espaço da turma' : 'Prática individual'}</span></p>
+        <nav aria-label="Navegação principal" hidden={education}>
+          {items.map(([href, label, icon]) => <a key={href} href={productHref(href === '/education' ? (education ? location.pathname + location.search : lastEducation.current) : href, preview)} onClick={link} aria-current={(path === href || (href === '/practice' && path.startsWith('/practice/')) || (href === '/home' && path === '/dashboard')) ? 'page' : undefined}><NavIcon name={icon} /><span>{label}</span></a>)}
         </nav>
         <div className="app-context-nav" hidden={!education}>
-          <p className="app-nav-caption">Na sua instituição</p>
+
           <div ref={setSlot} />
         </div>
-        <details className="app-future">
+        <details className="app-future" hidden>
           <summary>Outras áreas <span>Em desenvolvimento</span></summary>
           <p>Fora desta apresentação. Explore os registros do piloto.</p>
           {[['/talent','Talent'],['/developers','Platform API'],['/arena','Arena']].map(([href,label]) => <a key={href} href={href} onClick={link}>{label}<span>Experimental</span></a>)}
@@ -67,7 +70,8 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
       <div className="app-body">
         <header className="app-header">
           <button ref={menu} className="button quiet app-menu-toggle" aria-expanded={open} aria-controls="app-navigation" onClick={() => setOpen(!open)}>{open ? 'Fechar menu' : 'Menu'} <span aria-hidden="true">☰</span></button>
-          <nav className="app-breadcrumb" aria-label="Localização"><a href={productHref('/home',preview)} onClick={link}>DevLeague</a><span aria-hidden="true">/</span><span aria-current="page">{current}</span></nav>
+          <nav className="app-breadcrumb" aria-label="Localização"><a href="/" onClick={link}>DevLeague</a><span aria-hidden="true">/</span><span aria-current="page">{current}</span></nav>
+          <nav className="app-product-switcher" aria-label="Trocar produto"><a href={productHref(education ? lastStandard.current : location.pathname + location.search, preview)} onClick={link} aria-current={!education ? 'page' : undefined}>Standard</a><a href={productHref(education ? location.pathname + location.search : lastEducation.current, preview)} onClick={link} aria-current={education ? 'page' : undefined}>Education</a></nav>
           <details className="app-account" ref={account} onKeyDown={e => { if(e.key === 'Escape') { account.current.open = false; account.current.querySelector('summary').focus(); } }}>
             <summary aria-label="Minha conta"><span className="app-avatar" aria-hidden="true">{session ? (session.user.email || 'D').slice(0,1).toUpperCase() : 'D'}</span><span>Minha conta</span><span aria-hidden="true">⌄</span></summary>
             <div className="app-account-panel">

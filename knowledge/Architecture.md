@@ -15,3 +15,7 @@ Veja [[Rules]] e [[Current State]].
 Site público (`/`, `/pratica`, `/ensino`) usa PublicSite, separado do ApplicationShell pessoal. Entrada única em `/login` e nas rotas pessoais sem sessão; destino restrito a rotas internas conhecidas, com query preservada. Não redirecionar enquanto Auth carrega. Supabase continua singleton/provider na raiz; Auth agora persiste em localStorage da mesma origem, migrando somente a chave antiga por aba. Logout sincroniza abas. Falha de perfil oferece retry, sem apagar sessão.
 
 Mapa e evidências: [61 — site e login](../docs/61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md). Proteção Vercel e login DevLeague são barreiras distintas; domínios de Preview diferentes não compartilham armazenamento Auth.
+
+## Apresentação por produto — rodada 62
+
+`/home` e `/dashboard` são o hub Standard. Main mantém a mesma instância Standard entre hub/catálogo/editor, reutilizando ConnectedBody/createPracticeWorkspace para conservar texto pendente. O antigo hub misto foi retirado; não há consulta Education na home Standard. ApplicationShell compartilha conta/marca/switcher, mas menus e superfícies são específicos por produto. TeacherClassroomHome e StudentClassroomHome reutilizam dados/ações existentes. Inbox é da atividade selecionada, sem endpoint agregado novo; loading/erro/ready vinculados ao ID da atividade. [62](../docs/62_DISTINCT_PRODUCT_WORKSPACES.md) substitui a composição das rodadas anteriores.

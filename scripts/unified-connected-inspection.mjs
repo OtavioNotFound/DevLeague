@@ -26,7 +26,7 @@ try {
   await page.getByLabel('E-mail',{exact:true}).fill(process.env[`TEST_${role}_EMAIL`]);
   await page.getByLabel('Senha',{exact:true}).fill(process.env[`TEST_${role}_PASSWORD`]);
   await page.getByRole('button',{name:'Entrar',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Qual é o próximo passo?'})).toBeVisible({timeout:60000});
+  await expect(page.getByRole('heading',{name:'Sua prática'})).toBeVisible({timeout:60000});
   const workspace=await api(page,'/education/workspace');
   const membership=workspace.memberships.find(item=>item.role===role&&item.classrooms.some(c=>c.name.startsWith('Apresentação UX')));
   assert.ok(membership);
@@ -51,7 +51,11 @@ try {
   }
   checks.push(role+': rota direta e 1440/1024/768/390/320 sem overflow');
   await page.setViewportSize({width:1440,height:1000});
-  const nav=name=>page.getByRole('navigation',{name:'Navegação principal',exact:true}).getByRole('link',{name,exact:true}).click();
+  const nav=async name=>{
+   if(name==='Education'||name==='Standard') return page.getByRole('navigation',{name:'Trocar produto',exact:true}).getByRole('link',{name,exact:true}).click();
+   if(await page.locator('.product-education').count()) await nav('Standard');
+   return page.getByRole('navigation',{name:'Navegação principal',exact:true}).getByRole('link',{name:name==='Prática'?'Desafios':name,exact:true}).click();
+  };
   await nav('Prática'); await nav('Education');
   await expect(page).toHaveURL(new RegExp('activity='+assignment.assignmentId));
   await expect(page.getByRole('heading',{name:role==='TEACHER'?'Entregas e feedback':assignment.title,exact:true})).toBeVisible();
@@ -60,14 +64,14 @@ try {
   checks.push(role+': troca entre áreas conserva turma, atividade e seção');
   if(role==='STUDENT') {
    stage='partial-home-error';
-   await page.route('**/api/v1/education/workspace',route=>route.abort('failed'));
+   await page.route('**/api/v1/me/practice/drafts?*',route=>route.abort('failed'));
    await nav('Início');
-   await expect(page.locator('.home-education').getByRole('alert')).toBeVisible();
-   await expect(page.getByRole('link',{name:/Continuar rascunho/})).toBeVisible();
-   await page.unroute('**/api/v1/education/workspace');
-   await page.getByRole('button',{name:'Atualizar vínculos',exact:true}).click();
-   await expect(page.locator('.home-education .home-recovery')).toHaveCount(0);
-   checks.push('Falha real de transporte institucional conserva home Standard; retry explícito recupera vínculos reais');
+   await expect(page.locator('.standard-recovery').getByRole('alert')).toBeVisible();
+   await expect(page.locator('.standard-next .button')).toBeVisible();
+   await page.unroute('**/api/v1/me/practice/drafts?*');
+   await page.getByRole('button',{name:'Atualizar rascunhos',exact:true}).click();
+   await expect(page.locator('.standard-recovery')).toHaveCount(0);
+   checks.push('Falha real de transporte de rascunhos conserva catálogo/hub; retry recupera metadados reais sem misturar Education');
    stage='offline-draft';
    await nav('Prática');await page.locator('.standard-list a').first().click();
    const solution=()=>page.getByRole('textbox',{name:'Código da solução',exact:true});

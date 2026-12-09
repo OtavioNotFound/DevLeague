@@ -1,10 +1,10 @@
+import { TeacherClassroomHome, StudentClassroomHome } from './classroom-home.jsx';
 import { orderActivities, activityDeadline } from './activity-presentation.js';
 import { useEducationDemo } from './education-demo-state.jsx';
 import { ClassroomRoster } from './education-classroom.jsx';
 import {
   EducationLayout,
-  EducationNavigation,
-  EducationOverview
+  EducationNavigation
 } from './education-shell.jsx';
 import { ReviewQueue } from './education-review.jsx';
 import React, { useEffect, useRef, useState } from 'react';
@@ -36,6 +36,7 @@ export function EducationDemo() {
   const [classId, setClassId] = useState('all');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
+  const [reviewActivityId, setReviewActivityId] = useState('exercise-1');
   const [notice, setNotice] = useState('');
   const [dialogType, setDialogType] = useState(null);
   const dialog = useRef(null),
@@ -128,7 +129,6 @@ export function EducationDemo() {
   const work = data.work[selected?.assignmentId] || {};
   const title =
     destinations.find(([id]) => id === route.screen)?.[1] || 'Início';
-  const upcoming = orderActivities(available.filter(a => a.publishedAt), priority);
   function activityRows(items) {
     return items.length ? (
       <ul className="edu-list">
@@ -245,8 +245,8 @@ export function EducationDemo() {
                   ? selected.title
                   : route.screen === 'home'
                     ? teacher
-                      ? 'Seu próximo passo.'
-                      : 'Continue construindo.'
+                      ? 'Visão da turma'
+                      : 'Meu trabalho na turma'
                     : title}
               </h1>
               <p className="muted">
@@ -505,48 +505,10 @@ export function EducationDemo() {
               )}
             </>
           ) : route.screen === 'home' ? (
-            <>
-              <EducationOverview
-                teacher={teacher}
-                pendingCount={
-                  teacher
-                    ? reviewCount
-                    : available.filter(
-                        (a) => !data.work[a.assignmentId]?.submission
-                      ).length
-                }
-                onOpen={() => navigate(teacher ? 'reviews' : 'activities')}
-              />
-              <section className="edu-section">
-                <h2>Próximas entregas</h2>
-                {activityRows(upcoming)}
-              </section>
-              <section className="edu-section">
-                <h2>Suas turmas</h2>
-                <div className="edu-class-list">
-                  {data.classrooms.map((c) => (
-                    <button
-                      key={c.id}
-                      onClick={() => {
-                        setClassId(c.id);
-                        navigate('activities');
-                      }}
-                    >
-                      <span className="kicker">Turma</span>
-                      <strong>{c.name}</strong>
-                      <span className="muted">
-                        {c.students.length} participante ·{' '}
-                        {
-                          data.assignments.filter((a) => a.classroomId === c.id)
-                            .length
-                        }{' '}
-                        atividades
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </section>
-            </>
+            teacher ? <TeacherClassroomHome assignments={available} reviews={[
+              ...(data.work[reviewActivityId]?.submission ? [{studentName:'Aluno de demonstração',submission:{...data.work[reviewActivityId].submission,studentId:'demo-student'},feedback:data.work[reviewActivityId].feedback?.published ? {releasedAt:'demo-published'} : null}] : []),
+              ...(data.work[reviewActivityId]?.extraReviews || [])
+            ]} reviewLoading={false} selectedId={reviewActivityId} enrollments={data.classrooms.filter(c => classId === 'all' || c.id === classId).reduce((count,c)=>count+c.students.length,0)} onSelect={setReviewActivityId} onOpen={id=>navigate('activities',id)} onReview={()=>navigate('reviews',reviewActivityId)} onCreate={event=>open('assignment',event)} onStudents={()=>navigate('classes')}/> : <StudentClassroomHome assignments={available} progress={available.map(a=>({assignmentId:a.assignmentId,title:a.title,submittedAt:data.work[a.assignmentId]?.submission ? 'demo-submitted' : null,feedbackReleasedAt:data.work[a.assignmentId]?.feedback?.published ? 'demo-published' : null}))} pending={false} onOpen={id=>navigate('activities',id)}/>
           ) : route.screen === 'classes' ? (
             <div className="edu-class-list">
               {data.classrooms.map((c) => (

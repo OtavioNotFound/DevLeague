@@ -1,0 +1,134 @@
+{
+  "layout-connected": {
+    "result": "PASS",
+    "origin": "http://127.0.0.1:5173",
+    "mode": "Contas reais, somente leitura, sem respostas fabricadas",
+    "widths": [
+      1440,
+      1024,
+      768,
+      390,
+      320
+    ],
+    "checks": [
+      "STUDENT: contexto original da turma preservado, cinco larguras; hub, catálogo, editor/fallback e Monaco reais",
+      "TEACHER: contexto original da turma preservado, cinco larguras; painel e inbox da atividade selecionada reais"
+    ],
+    "errors": [],
+    "consoleErrors": []
+  },
+  "acceptance-connected": {
+    "result": "PASS",
+    "origin": "http://127.0.0.1:5173",
+    "mode": "Serviços reais de desenvolvimento; contas sintéticas autorizadas; nenhum emissor ou resposta HTTP fabricada",
+    "checks": [
+      "/api/v1/health: 200 real",
+      "/api/v1/health/ready: 200 real",
+      "Visitante: três páginas públicas sem chamadas à API mesmo bloqueada; demonstração deliberada → Prática/Education → site; cinco larguras, menu/Escape/foco sem overflow",
+      "TEACHER: Standard sem requests Education, catálogo em tiles, filtros com/sem rascunho e busca vazia recuperável",
+      "TEACHER: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+      "TEACHER: home Education própria, cinco larguras, contexto real; portal com Escape/foco; inbox selecionado com erro/retry sem falso zero (professor)",
+      "TEACHER: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+      "TEACHER: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login",
+      "STUDENT: Standard sem requests Education, catálogo em tiles, filtros com/sem rascunho e busca vazia recuperável",
+      "STUDENT: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+      "STUDENT: home Education própria, cinco larguras, contexto real; portal com Escape/foco; inbox selecionado com erro/retry sem falso zero (professor)",
+      "STUDENT: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+      "Hub Standard retoma texto ainda não salvo no desafio e linguagem corretos, sem descartar a sessão de edição",
+      "Standard real: Monaco/pendência, saída cancelada, salvar/refresh, painéis mobile 320; texto anterior restaurado",
+      "STUDENT: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login"
+    ],
+    "errors": [],
+    "consoleErrors": []
+  },
+  "classroom-states-connected": {
+    "result": "PASS",
+    "origin": "http://127.0.0.1:5173",
+    "checks": [
+      "Turma real sem atividades: próximo passo explícito; inbox sem falso carregamento permanente",
+      "Falha real de transporte no progresso: sem falso zero, sessão mantida e retry recupera dados reais"
+    ],
+    "errors": []
+  },
+  "education-write-connected": {
+    "result": "PASS",
+    "frontend": "http://localhost:5173",
+    "backend": "Render/Supabase de desenvolvimento reais; dados adultos sintéticos; sem acesso direto ao banco",
+    "checks": [
+      "Login real de professor/aluno pela UI; papéis confirmados pela API, home sem fixtures",
+      "Standard real: catálogo, salvar, refresh, guard de saída e retomada pela home",
+      "Professor acessa turma sintética criada neste smoke e matricula somente a conta autorizada pela UI",
+      "Autoria guiada, rubrica e publicação persistem na API de desenvolvimento",
+      "Aluno legítimo: Monaco real, draft restaurado após refresh, submissão real",
+      "Feedback privado não aparece ao aluno; nota manual e publicação recuperadas após refresh",
+      "404 reais: aluno sem matrícula, autoria e fila de revisão; sem sessão retorna 401",
+      "Uma sessão entre áreas; logout remove área autenticada; novo login restaura home"
+    ],
+    "errors": []
+  },
+  "inspection-connected": {
+    "result": "PASS",
+    "mode": "Contas reais de desenvolvimento; somente leituras e falhas de transporte deliberadas, sem respostas fabricadas",
+    "checks": [
+      "TEACHER: rota direta e 1440/1024/768/390/320 sem overflow",
+      "TEACHER: troca entre áreas conserva turma, atividade e seção",
+      "STUDENT: rota direta e 1440/1024/768/390/320 sem overflow",
+      "STUDENT: troca entre áreas conserva turma, atividade e seção",
+      "Falha real de transporte de rascunhos conserva catálogo/hub; retry recupera metadados reais sem misturar Education",
+      "Save com rede offline falha conservando texto; recarga confirmada restaura o rascunho real sem escrita"
+    ],
+    "errors": []
+  },
+  "product-demo": {
+    "result": "PASS",
+    "mode": "Demonstração explícita; sem comprovação de persistência hospedada",
+    "checks": [
+      "Hub Standard → catálogo → salvar → início → retomar → refresh",
+      "Dados Education em memória sobrevivem à troca de área; navegação de aluno não oferece correções",
+      "1440/1024/768/390/320: home, catálogo, workspace, professor e aluno sem overflow; menu e Escape",
+      "Menu de conta compartilhado, Escape, reduced motion e foco de rota"
+    ],
+    "viewports": [
+      1440,
+      1024,
+      768,
+      390,
+      320
+    ],
+    "errors": []
+  },
+  "education-demo": {
+    "result": "PASS",
+    "viewports": [
+      1440,
+      768,
+      320
+    ],
+    "errors": [],
+    "failures": [],
+    "flows": [
+      "review-private-published",
+      "classroom",
+      "exercise-author-submit-monaco",
+      "project-author-submit",
+      "refresh",
+      "keyboard-dialog",
+      "reduced-motion"
+    ]
+  },
+  "monaco-demo": {
+    "result": "PASS",
+    "iterations": 10,
+    "widths": [
+      1440,
+      390
+    ],
+    "checks": [
+      "Monaco real via teclado",
+      "Digitação rápida sem atrasos artificiais",
+      "Texto exato no fallback",
+      "Save e restauração exatos após refresh"
+    ],
+    "errors": []
+  }
+}

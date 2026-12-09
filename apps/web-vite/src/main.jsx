@@ -12,11 +12,11 @@ import { Standard } from './standard-area.jsx';
 import { ApplicationShell } from './app-shell.jsx';
 import { SessionProvider, useAppSession } from './app-session.jsx';
 import { EducationDemoProvider } from './education-demo-state.jsx';
-import { ProductHome } from './product-home.jsx';
 import './styles.css';
 import './education-teacher.css';
 import './product-polish.css';
 import './website.css';
+import './product-experiences.css';
 
 const navigation = [
   { path: '/home', title: 'Início' },
@@ -257,7 +257,7 @@ function App() {
   const product = isWorkspace(path);
   const preview = new URLSearchParams(location.search).get('mode') === 'preview';
   const access = product && !preview && (loading || !session);
-  const content = path === '/home' ? <ProductHome navigate={navigate} /> : path === '/dashboard' || path === '/practice' || path.startsWith('/practice/') ? <Standard path={path} navigate={navigate} /> : path === '/education' ? <EducationArea /> : <Destination path={path} navigate={navigate} />;
+  const content = path === '/home' || path === '/dashboard' || path === '/practice' || path.startsWith('/practice/') ? <Standard path={path} navigate={navigate} /> : path === '/education' ? <EducationArea /> : <Destination path={path} navigate={navigate} />;
   const publicContent = access ? <LoginPage navigate={navigate} inline /> : path === '/' ? <Landing navigate={navigate} /> : path === '/pratica' || path === '/ensino' ? <PublicProduct type={path === '/pratica' ? 'practice' : 'education'} navigate={navigate} /> : path === '/login' ? <LoginPage navigate={navigate} /> : content;
   return <>
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>

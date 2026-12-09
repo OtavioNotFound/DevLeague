@@ -18,3 +18,7 @@ Implementados site público, entrada única, continuidade entre abas, retorno va
 Limites conhecidos: primeira turma na home, cold start Free, ausência de fila offline durável. Sem schema/infraestrutura, judge, ranked, streaks, conclusão automática ou expansão de produtos nesta rodada.
 
 Veja [[Session Handoff]] e [[Product Design]].
+
+## Rodada 62 — direção corrigida
+
+Implementados hub/catálogo/editor Standard próprios e painéis Education por papel. Não retomar o dashboard misto ou promoção de prática acima do trabalho da turma. Inbox por atividade, sem inventar agregados. 45 testes/lint/build e jornadas reais de exercício/feedback/sessão/rascunho passaram; projeto completo em demonstração. Publicação em fechamento no [[Session Handoff]]. Próximo passo continua ensaio com usuário novo, sem expansão de recursos.

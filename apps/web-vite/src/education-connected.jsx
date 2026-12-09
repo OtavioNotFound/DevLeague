@@ -310,6 +310,9 @@ function RemoteWorkspace({ auth }) {
     [assignmentId, setAssignment] = useState(() => new URLSearchParams(location.search).get('activity') || '');
   const [assignmentData, setAssignmentData] = useState(null),
     [reviews, setReviews] = useState([]);
+  const [reviewLoading, setReviewLoading] = useState(true);
+  const [reviewError, setReviewError] = useState('');
+  const [reviewsFor, setReviewsFor] = useState(null);
   const [pending, setPending] = useState(false),
     [notice, setNotice] = useState(''),
     [error, setError] = useState('');
@@ -426,13 +429,18 @@ function RemoteWorkspace({ auth }) {
   );
   const loadAssignment = useCallback(async () => {
     if (!assignmentScope) return;
-    if (teacher) setReviews(await api.submissions(assignmentScope));
-    else setAssignmentData(await api.assignment(assignmentScope));
+    if (teacher) {
+      setReviewLoading(true); setReviewError('');
+      try { setReviews(await api.submissions(assignmentScope)); setReviewsFor(assignmentScope.assignmentId); }
+      catch(error) { setReviewError(errorMessage(error)); setReviewsFor(assignmentScope.assignmentId); throw error; }
+      finally { setReviewLoading(false); }
+    } else setAssignmentData(await api.assignment(assignmentScope));
   }, [api, assignmentScope, teacher]);
   useEffect(() => {
     let active = true;
     setAssignmentData(null);
     setReviews([]);
+    setReviewLoading(true); setReviewError('');
     if (!assignmentScope) return;
     (teacher
       ? api.submissions(assignmentScope)
@@ -440,16 +448,17 @@ function RemoteWorkspace({ auth }) {
     )
       .then((data) => {
         if (active && alive.current) {
-          if (teacher) setReviews(data);
+          if (teacher) { setReviews(data); setReviewsFor(assignmentScope.assignmentId); setReviewLoading(false); }
           else setAssignmentData(data);
         }
       })
       .catch((e) => {
-        if (active && alive.current) setError(errorMessage(e));
+        if (active && alive.current) {
+          setError(errorMessage(e));
+          if(teacher) { setReviewError(errorMessage(e)); setReviewsFor(assignmentScope.assignmentId); setReviewLoading(false); }
+        }
       });
-    return () => {
-      active = false;
-    };
+    return () => { active = false; };
   }, [api, assignmentScope, teacher]);
   const mutate = (action, message) =>
     run(async () => {
@@ -575,6 +584,9 @@ function RemoteWorkspace({ auth }) {
         classData={classData}
         assignments={assignments}
         selectedId={aid}
+        reviews={reviewsFor === aid ? reviews : []}
+        reviewError={reviewsFor === aid ? reviewError : ''}
+        reviewLoading={reviewLoading || reviewsFor !== aid}
         pending={pending}
         notice={notice}
         error={error}
@@ -646,6 +658,7 @@ function RemoteWorkspace({ auth }) {
       selectedClass={selectedClass}
       assignments={assignments}
       progress={Array.isArray(classData) ? classData : []}
+      classReady={classData !== null}
       selectedId={aid}
       pending={pending}
       notice={notice}

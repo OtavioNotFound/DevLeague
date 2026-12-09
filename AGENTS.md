@@ -13,6 +13,8 @@
 
 ## Como implementar
 
+- Direção vigente de Standard/Education: [documento 62](docs/62_DISTINCT_PRODUCT_WORKSPACES.md). Compartilhe marca, conta e sessão; mantenha navegação/composição próprias e não restaure o dashboard misto como padrão.
+
 - Siga o [design system](docs/12_DESIGN_SYSTEM.md) para identidade, estados, responsividade e acessibilidade. Consulte as skills instaladas que forem pertinentes ao incremento e aplique suas orientações no contexto do produto.
 - Confira o estado do worktree antes de editar. Preserve alterações existentes do usuário e de outras tarefas e mantenha o diff restrito ao escopo autorizado.
 - Construa interfaces com hierarquia e composição próprias do fluxo. Evite grades genéricas, métricas inventadas e ornamentação que prejudique a leitura ou as ações.

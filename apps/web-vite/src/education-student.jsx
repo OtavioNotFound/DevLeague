@@ -1,9 +1,9 @@
+import { StudentClassroomHome } from './classroom-home.jsx';
 import { activityState, orderActivities, activityDeadline } from './activity-presentation.js';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   EducationLayout,
-  EducationNavigation,
-  EducationOverview
+  EducationNavigation
 } from './education-shell.jsx';
 export function StudentWorkspace({
   me,
@@ -12,6 +12,7 @@ export function StudentWorkspace({
   selectedClass,
   assignments,
   progress,
+  classReady = true,
   selectedId,
   pending,
   notice,
@@ -129,22 +130,14 @@ export function StudentWorkspace({
                 <p className="kicker">{selectedClass?.name || 'Suas turmas'}</p>
                 <h1 ref={heading} tabIndex={-1}>
                   {showingWork ? selected?.title : view === 'home'
-                    ? 'Continue construindo.'
+                    ? 'Meu trabalho na turma'
                     : view === 'classes'
                       ? 'Minhas turmas'
                       : 'Atividades'}
                 </h1>
               </div>
             </header>
-            {view === 'home' && (
-              <EducationOverview
-                teacher={false}
-                pendingCount={pending ? null : progress.filter((a) => !a.submittedAt).length}
-                scopeLabel={selectedClass?.name}
-                onOpen={() => setView('activities')}
-              />
-            )}
-            {showingWork ? <>
+            {!classReady && error ? <section className="classroom-empty classroom-recovery"><h2>Não foi possível consultar as atividades</h2><p>Seus dados ainda não foram carregados. Use Atualizar dados para tentar novamente.</p></section> : showingWork ? <>
               <button className="button quiet" onClick={() => {
                 if (!window.dispatchEvent(new Event('devleague-before-navigation', { cancelable: true }))) return;
                 onAssignment('');
@@ -168,7 +161,7 @@ export function StudentWorkspace({
                   </section>
                 ))}
               </div>
-            ) : (
+            ) : view === 'home' ? <StudentClassroomHome assignments={assignments} progress={progress} pending={pending || !classReady} onOpen={id => { if(!window.dispatchEvent(new Event('devleague-before-navigation',{cancelable:true}))) return; onAssignment(id); setView('activities'); }}/> : (
               <>
                 <label className="edu-class-filter">
                   Buscar atividade

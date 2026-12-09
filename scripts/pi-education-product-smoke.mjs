@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 
 const directory = 'output/playwright/education-product';
 await mkdir(directory, { recursive: true });
-const browser = await chromium.launch({ channel: 'chrome' });
+const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_BROWSER_CHANNEL || 'chrome' });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const errors = [],
   failures = [];
@@ -16,7 +16,7 @@ const button = (name) => page.getByRole('button', { name, exact: true });
 try {
   await page.goto('http://localhost:5173/education?mode=preview');
   await expect(
-    page.getByRole('heading', { name: 'Seu próximo passo.' })
+    page.getByRole('heading', { name: 'Visão da turma' })
   ).toBeVisible();
   await page.screenshot({
     path: directory + '/after-home.png',

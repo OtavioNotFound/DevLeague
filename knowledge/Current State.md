@@ -1,18 +1,16 @@
 # Estado atual
 
-## Verificado em 09/12/2026 — rodada 61
+## Rodada 62 — experiências próprias, 09/12/2026
 
-- Branch `feat/standard-practice`; implementação **`088d570571e170df81754f9127cbb1646bebec1c`**, enviada e implantada. Handoff posterior contém documentação/evidências, com app idêntica.
-- Preview protegido **READY** e testado: https://dev-league-k4crlh1ja-otavio-moury-s-projects.vercel.app/ . SHA/metadados/artefato conferidos, health/readiness 200.
-- Vite continua em `http://127.0.0.1:5173/`, worktree `~/.codes/NERDFUDIDO/devleague-standard`.
-- Site público `/`, `/pratica`, `/ensino`; entrada única `/login` ou em rota pessoal sem sessão. Demonstração explícita pelo site/menu secundário.
-- Reproduzido login repetido em nova aba por sessionStorage; corrigido com persistência por origem e migração da chave Auth. Mesma aba/refresh já funcionavam antes.
-- **45 testes frontend, lint/build e navegador PASS.** Dois perfis reais, query/destino válido, dashboard legado, home/Prática/Education, refresh/nova aba sem flash, logout entre abas, falha de perfil/retry, rascunho/Monaco, cinco larguras. No Preview, zero erros inesperados de console/JavaScript.
-- Exercício/rubrica/publicação/envio/feedback privado/publicado e permissões reexecutados contra Render/Supabase reais: PASS. Projeto completo reexecutado em demonstração.
-- Sem alteração backend/schema/infraestrutura/dependência/main/tags. Checkout original em main mantém alterações históricas preservadas; configuração e credenciais continuam privadas.
+- Branch `feat/standard-practice`, base remota conferida `8f1e246`. Implementação da rodada e Preview em fechamento no [[Session Handoff]].
+- Decisão explícita: Standard e Education têm composição/navegação próprias, com marca/conta/sessão compartilhadas. Não restaurar dashboard misto. [Documento 62](../docs/62_DISTINCT_PRODUCT_WORKSPACES.md).
+- `/home` e `/dashboard`: hub Standard com retomada real, trabalho recente e tiles por tema. `/practice` e editor usam o mesmo workspace da conta, conservando texto pendente durante a navegação interna. Zero requests Education no hub verificado.
+- `/education`: contexto institucional compacto, painel do professor com atividades/inbox **por atividade selecionada**; painel do aluno com trabalho e feedback. Loading/erro/vazio não são contagens inventadas. Dados, nomes e ações existentes preservados.
+- 45 unitários, lint/build PASS. Contas reais: sessão/switcher/refresh/nova aba/logout, filtros, Monaco/save/retomada sem salvar, exercício/rubrica/envio/feedback/permissões e erro/retry PASS. Cinco larguras reais 1440/1024/768/390/320 sem overflow e sem erros inesperados de console. Projeto completo reexecutado em demonstração.
+- Vite continua em `http://127.0.0.1:5173/`, worktree `~/.codes/NERDFUDIDO/devleague-standard`. Sem alteração de backend/schema/infraestrutura/dependência/main/tags; checkout original em main mantém alterações históricas.
 
-## Limitações verificadas
+## Limites
 
-Proteção Vercel é separada do login da aplicação. Storage Auth não cruza origens (localhost/127.0.0.1/deployments distintos). Render Free pode ter cold start. Sem judge/conclusão automática, fila offline durável ou merge automático. Education demo reinicia no refresh; home institucional mostra primeira turma autorizada. Não reexecutados Safari/Firefox, leitor de tela, expiração natural e projeto completo hospedado nesta rodada. Backend global não foi alterado nem retestado integralmente.
+Inbox por atividade, sem agregado institucional. Render Free pode ter cold start. Proteção Vercel é separada do login DevLeague e Auth não cruza origens. Sem judge/XP/streaks/ranking/conclusão automática, fila offline durável ou merge automático. Education demo reinicia no refresh. Safari/Firefox, leitor de tela, expiração natural, novo projeto hospedado completo e aceite integral de concorrência não reexecutados nesta rodada.
 
-Fontes atuais: [61 — site/login/aceite](../docs/61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md), [[Session Handoff]]. Históricos: [60 — maturidade](../docs/60_USABILITY_PRODUCT_MATURITY.md), [55 — aceite Standard](../docs/55_STANDARD_HOSTED_ACCEPTANCE.md), [58](../docs/58_UNIFIED_PRODUCT_PRESENTATION.md), [59 — roteiro](../docs/59_PRESENTATION_WALKTHROUGH.md). Próxima prioridade em [[Backlog]].
+Fontes atuais: [62](../docs/62_DISTINCT_PRODUCT_WORKSPACES.md), [[Decisions]], [[Product Design]], [[Session Handoff]]. Histórico de site/login [61](../docs/61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md); aceite [55](../docs/55_STANDARD_HOSTED_ACCEPTANCE.md). Próxima prioridade em [[Backlog]].

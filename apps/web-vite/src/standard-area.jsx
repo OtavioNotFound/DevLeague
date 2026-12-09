@@ -34,7 +34,8 @@ function useDraftGuard(dirty) {
       if (destination) {
         const url = new URL(destination, location.origin);
         if (
-          (url.pathname === '/dashboard' ||
+          (url.pathname === '/home' ||
+            url.pathname === '/dashboard' ||
             url.pathname === '/practice' ||
             url.pathname.startsWith('/practice/')) &&
           url.searchParams.get('mode') !== 'preview'
@@ -310,7 +311,7 @@ function ConnectedBody({ path, navigate, auth, owner }) {
         </button>
       </section>
     );
-  if (path === '/dashboard')
+  if (path === '/dashboard' || path === '/home')
     return (
       <Dashboard
         collection={collection}

@@ -1,3 +1,4 @@
+import { ChallengePreview, languageName } from './practice-visual.jsx';
 import { ProblemStatement } from './problem-statement.jsx';
 import React, { useEffect, useState } from 'react';
 import { CodeEditor } from './code-editor.jsx';
@@ -40,12 +41,13 @@ export function ChallengeList({
               )}
               onClick={navigate}
             >
-              <div>
+              <ChallengePreview challenge={challenge}/>
+              <div className="challenge-tile-body">
                 <h3>{challenge.title}</h3>
                 <p>{challenge.summary}</p>
                 <span className="standard-topics">
                   {challenge.topics.join(' / ')} ·{' '}
-                  {challenge.languages?.join(', ') || 'JavaScript'}
+                  {challenge.languages?.map(languageName).join(', ') || 'JavaScript'}
                 </span>
               </div>
               <div className="standard-row-meta">
@@ -70,7 +72,7 @@ export function ChallengeList({
                   </span>
                 )}
                 {repository.connected && draft.language && (
-                  <span>{draft.language}</span>
+                  <span>{languageName(draft.language)}</span>
                 )}
                 <span className="standard-open">{draft.savedAt || draft.dirty ? 'Retomar' : 'Abrir desafio'} <span aria-hidden="true">↗</span></span>
               </div>
@@ -81,159 +83,34 @@ export function ChallengeList({
     </ul>
   );
 }
-export function Dashboard({
-  navigate,
-  repository = practiceDrafts,
-  collection = challenges
-}) {
+export function Dashboard({ navigate, repository = practiceDrafts, collection = challenges }) {
   const [, refresh] = useState(0);
   const drafts = repository.list();
   const last = drafts[0];
-  const fresh = collection.filter((challenge) => {
-    const draft = repository.read(challenge);
-    return !draft.savedAt && !draft.dirty;
-  });
-  return (
-    <>
-      <header className="standard-intro">
-        <h1>
-          Um problema.
-          <br />
-          Uma nova perspectiva.
-        </h1>
-        <p>
-          Seu espaço de prática individual. Explore uma ideia, escreva sua
-          solução e continue no seu ritmo.
-        </p>
-      </header>
+  const challenge = last?.challenge || collection[0];
+  const fresh = collection.filter(item => { const draft = repository.read(item); return !draft.savedAt && !draft.dirty; });
+  const href = challenge ? `/practice/${challenge.id}${last?.language ? '?language=' + last.language : ''}` : '/practice';
+  return <div className="practice-hub">
+    <header className="practice-hub-heading"><div><p>Standard · prática individual</p><h1>Sua prática</h1></div><PracticeLink href="/practice" navigate={navigate}>Catálogo completo</PracticeLink></header>
+    <div className="practice-hub-grid">
       <section className="standard-next" aria-labelledby="next-title">
-        <div>
-          <p className="standard-caption">
-            {last ? 'Continue de onde parou' : 'Seu primeiro desafio'}
-          </p>
-          <h2 id="next-title">
-            {last
-              ? last.challenge.title
-              : collection[0]?.title || 'Explore o catálogo'}
-          </h2>
-          <p>
-            {last
-              ? last.dirty
-                ? 'Há alterações mantidas nesta sessão. Salve para recuperar após fechar o navegador.'
-                : repository.connected
-                  ? 'Seu rascunho está salvo na sua conta. Continue em qualquer navegador.'
-                  : 'Seu rascunho está salvo neste navegador. A próxima ideia pode começar daqui.'
-              : repository.available === false
-                ? 'O catálogo está disponível. Atualize seus rascunhos para conferir de onde continuar.'
-                : repository.connected
-                  ? 'Abra um desafio publicado, leia os exemplos e escreva sua solução. Salve para continuar em qualquer navegador.'
-                  : 'Uma função, dois números e um ponto de partida. Abra o enunciado e experimente escrever sua solução.'}
-          </p>
-          <PracticeLink
-            primary
-            href={`/practice/${last?.challenge.id ?? collection[0]?.id ?? ''}${last?.language ? `?language=${last.language}` : ''}`}
-            navigate={navigate}
-          >
-            {last ? 'Retomar rascunho' : 'Começar a praticar'}
-          </PracticeLink>
+        <div className="practice-next-content"><span className="practice-next-label">{last ? 'Continue de onde parou' : 'Pronto para começar?'}</span><h2 id="next-title">{challenge?.title || 'Explore o catálogo'}</h2>
+          <p>{last ? last.dirty ? 'Há texto pendente nesta sessão. Continue e salve para guardar na conta.' : 'Seu rascunho está pronto para continuar.' : 'Leia o problema, explore os exemplos e escreva sua solução.'}</p>
+          {challenge && <div className="practice-next-meta"><span className="standard-difficulty" data-level={challenge.difficulty}>{challenge.difficulty}</span><span>{languageName(last?.language) || challenge.languages?.map(languageName).join(' / ') || 'JavaScript'}</span></div>}
+          <PracticeLink primary href={href} navigate={navigate}>{last ? 'Continuar rascunho' : 'Começar desafio'} <span aria-hidden="true">↗</span></PracticeLink>
         </div>
-        <div className="standard-next-aside">
-          <span aria-hidden="true">{'{ }'}</span>
-          <p>
-            {last
-              ? 'Rascunho não é conclusão.'
-              : 'Não precisa acertar de primeira.'}
-          </p>
-          <p>Seu código não é executado nem avaliado automaticamente.</p>
-        </div>
+        {challenge && <ChallengePreview challenge={challenge} hero/>}
       </section>
-      {repository.error && (
-        <section
-          className="standard-recovery"
-          aria-label="Recuperação dos rascunhos"
-        >
-          <p role="alert">
-            Não foi possível consultar seus rascunhos. {repository.error}
-          </p>
-          <button className="button secondary" onClick={repository.retry}>
-            Atualizar rascunhos
-          </button>
-        </section>
-      )}
-      <div className="standard-section-heading">
-        <h2>
-          {fresh.length && repository.available !== false
-            ? 'Explore novos problemas'
-            : 'Explore o catálogo'}
-        </h2>
-        <a href={standardHref('/practice')} onClick={navigate}>
-          Ver os {collection.length} desafios
-        </a>
-      </div>
-      <ChallengeList
-        items={(fresh.length && repository.available !== false
-          ? fresh
-          : collection
-        ).slice(0, 3)}
-        navigate={navigate}
-        repository={repository}
-      />
-      <section className="standard-saved">
-        <h2>Seus rascunhos</h2>
-        {repository.connected && drafts.length > 0 && (
-          <p>
-            {drafts.length} {drafts.length === 1 ? 'rascunho' : 'rascunhos'} em{' '}
-            {new Set(drafts.map((draft) => draft.challenge.id)).size}{' '}
-            {new Set(drafts.map((draft) => draft.challenge.id)).size === 1
-              ? 'desafio'
-              : 'desafios'}
-            . Salvar guarda seu texto; não indica conclusão.
-          </p>
-        )}
-        {drafts.length ? (
-          <>
-            <ChallengeList
-              items={drafts.map((draft) => draft.challenge)}
-              navigate={navigate}
-              repository={repository}
-            />
-            {!repository.connected && (
-              <button
-                className="button quiet"
-                onClick={() => {
-                  if (
-                    window.confirm(
-                      'Apagar todos os rascunhos demonstrativos deste navegador e desta sessão?'
-                    )
-                  ) {
-                    challenges.forEach((challenge) =>
-                      practiceDrafts.reset(challenge)
-                    );
-                    refresh((v) => v + 1);
-                  }
-                }}
-              >
-                Apagar todos os rascunhos
-              </button>
-            )}
-          </>
-        ) : (
-          <p>
-            {repository.available === false
-              ? 'Seus rascunhos não puderam ser consultados. Atualize os dados antes de concluir que não há texto salvo.'
-              : 'Ainda não há rascunhos. Ao salvar uma solução, você poderá retomá-la aqui. Salvar não marca o desafio como resolvido.'}
-          </p>
-        )}
-      </section>
-      {collection.some((challenge) => repository.read(challenge).error) && (
-        <p role="status" className="standard-error">
-          {repository.connected
-            ? 'Há rascunhos com falha de sincronização nesta sessão. Abra o desafio para conferir seu texto e tentar novamente.'
-            : 'Alguns rascunhos não puderam ser lidos ou apagados. Abra o desafio para recuperar o texto ou tentar novamente.'}
-        </p>
-      )}
-    </>
-  );
+      <aside className="practice-recent" aria-labelledby="recent-title"><div className="practice-panel-title"><h2 id="recent-title">Trabalho recente</h2><span>Rascunhos</span></div>
+        {repository.available === false ? <p className="practice-empty">Não foi possível consultar seus rascunhos. Atualize os dados para conferir.</p> : drafts.length ? <ul>{drafts.slice(0,4).map(draft => <li key={draft.challenge.id + (draft.language || '')}><a href={standardHref(`/practice/${draft.challenge.id}${draft.language ? '?language='+draft.language : ''}`)} onClick={navigate}><span><strong>{draft.challenge.title}</strong><small>{languageName(draft.language) || 'JavaScript'} · {draft.dirty ? 'Não salvo' : repository.connected ? 'Na conta' : 'Neste navegador'}</small></span><span aria-hidden="true">↗</span></a></li>)}</ul> : <div className="practice-empty"><span aria-hidden="true">{'{ }'}</span><p>Ainda não há rascunhos.</p><p>Abra um desafio e salve sua ideia para continuar depois.</p></div>}
+        <p className="practice-storage-note">{repository.connected ? 'Seus rascunhos ficam na conta.' : 'Demonstração: rascunhos neste navegador.'} Salvar não indica conclusão.</p>
+      </aside>
+    </div>
+    {repository.error && <section className="standard-recovery" aria-label="Recuperação dos rascunhos"><p role="alert">Não foi possível consultar seus rascunhos. {repository.error}</p><button className="button secondary" onClick={repository.retry}>Atualizar rascunhos</button></section>}
+    <div className="standard-section-heading"><h2>Para explorar</h2><a href={standardHref('/practice')} onClick={navigate}>Ver os {collection.length} desafios <span aria-hidden="true">↗</span></a></div>
+    <ChallengeList items={(fresh.length && repository.available !== false ? fresh : collection).slice(0,3)} navigate={navigate} repository={repository}/>
+    <footer className="practice-hub-footer"><p>Seu código não é executado nem avaliado automaticamente.</p>{!repository.connected && drafts.length > 0 && <button className="button quiet" onClick={() => { if(window.confirm('Apagar todos os rascunhos demonstrativos deste navegador e desta sessão?')) { challenges.forEach(item => practiceDrafts.reset(item)); refresh(v => v+1); } }}>Apagar todos os rascunhos</button>}</footer>
+  </div>;
 }
 export function Catalog({
   navigate,
@@ -273,7 +150,7 @@ export function Catalog({
   return (
     <>
       <header className="standard-intro">
-        <h1>Escolha sua próxima ideia.</h1>
+        <h1>Desafios</h1>
         <p>
           {repository.connected
             ? 'Explore os desafios publicados. Leia, escreva e guarde seu raciocínio na sua conta.'
@@ -407,7 +284,7 @@ export function Workspace({ challenge, navigate, remote = null }) {
           </p>
           <h1>{challenge.title}</h1>
         </div>
-        <span>{challenge.language}</span>
+        <span>{languageName(challenge.language)}</span>
       </header>
       <div
         className="standard-panels"
@@ -493,7 +370,7 @@ export function Workspace({ challenge, navigate, remote = null }) {
                 onChange={(e) => remote.changeLanguage(e.target.value)}
               >
                 {remote.languages.map((language) => (
-                  <option key={language}>{language}</option>
+                  <option key={language} value={language}>{languageName(language)}</option>
                 ))}
               </select>
             </label>
@@ -602,7 +479,7 @@ export function Standard({ path, navigate }) {
   const challenge = challenges.find((item) => path === `/practice/${item.id}`);
   return (
     <div className="standard">
-      {path === '/dashboard' ? (
+      {path === '/dashboard' || path === '/home' ? (
         <Dashboard navigate={navigate} />
       ) : path === '/practice' ? (
         <Catalog navigate={navigate} />

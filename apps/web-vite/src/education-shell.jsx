@@ -27,7 +27,7 @@ export function EducationNavigation({
       {items.map(([id, label]) => (
         <a
           key={id}
-          href={'?educationView=' + id + (preview ? '&mode=preview' : '')}
+          href={(() => { const url = new URL(location.href); url.searchParams.set('educationView',id); if(preview) { url.searchParams.set('mode','preview'); url.searchParams.delete('activity'); } return url.pathname + url.search; })()}
           aria-current={current === id ? 'page' : undefined}
           title={collapsed ? label : undefined}
           onClick={(event) => {
@@ -42,6 +42,7 @@ export function EducationNavigation({
             event.preventDefault();
             if (!window.dispatchEvent(new Event('devleague-before-navigation', { cancelable: true }))) return;
             onNavigate(id);
+            window.dispatchEvent(new Event('devleague-context-navigation'));
           }}
         >
           <span className={collapsed ? 'sr-only' : undefined}>{label}</span>
