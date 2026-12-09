@@ -1,6 +1,6 @@
 # 59 — Roteiro de apresentação, fallback e retomada
 
-> Atualização da rodada 61: comece pelo site público em `/`, mostre Prática/Education e entre na demonstração ou no espaço pessoal. A navegação pessoal agora é Início / Prática / Education. A entrada da conta é única e permanece entre abas da mesma origem. [Mapa, novo Preview e testes reais](61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md). O roteiro funcional abaixo continua válido, adaptando os rótulos antigos Standard/Desafios para Prática.
+> Atualização vigente — rodada 62: comece pelo site público em `/`. O hub Standard em `/home` é exclusivo de prática; Education tem seu próprio painel de turma. Use o switcher Standard / Education, mantendo a mesma conta. Não apresente a antiga home mista. [Novo Preview, capturas e testes reais](62_DISTINCT_PRODUCT_WORKSPACES.md).
 
 Primeira apresentação: **11/12/2026**, cerca de cinco minutos.
 Entrega acadêmica final: **18/12/2026**.
@@ -22,10 +22,10 @@ explícitas do professor. O menu de perfil fictício só existe na demonstraçã
 
 | Tempo | Ação e fala sugerida |
 | --- | --- |
-| 0:00–0:35 | Entre no DevLeague e abra **Início** (`/home`). “Este é o ponto de partida: prática individual e trabalho da turma, com os dados disponíveis para minha conta.” Mostre qual ambiente está ativo. |
+| 0:00–0:35 | Entre no DevLeague e abra **Início** (`/home`). “Este é meu espaço de prática: posso começar um desafio ou retomar um rascunho.” Mostre a ação principal, as prévias por tema e o trabalho recente. |
 | 0:35–1:15 | Abra **Desafios**. Use busca ou dificuldade e escolha um problema. Mostre enunciado, exemplos e restrições. “Aqui eu pratico por conta própria, sem misturar os trabalhos da turma.” |
 | 1:15–2:00 | Ative **Usar Monaco**, edite uma linha, salve e confira a confirmação. Volte a **Início**, retome o rascunho e recarregue. “Salvar guarda o código; este MVP não o executa nem atribui aprovação.” |
-| 2:00–2:40 | Abra **Education** como professor. Mostre turma, matrícula e **Criar atividade**: Atividade → Conteúdo → Avaliação. Explique que requisitos, rubrica e publicação orientam o aluno. Use a atividade preparada para seguir sem demora. |
+| 2:00–2:40 | Use o switcher para **Education** como professor. Mostre o contexto da turma, **Ver alunos**, o inbox por atividade e **Criar atividade**: Atividade → Conteúdo → Avaliação. Explique que requisitos, rubrica e publicação orientam o aluno. Use a atividade preparada para seguir sem demora. |
 | 2:40–3:35 | No navegador do aluno, abra a turma/atividade, leia requisitos e prazo. Edite a solução, salve e envie. Mostre “Solução entregue”. Para projeto, a entrega é referência e progresso declarado; não existe clone ou execução do repositório. |
 | 3:35–4:35 | No professor, abra **Entregas e feedback**, selecione a entrega, atribua pontos na rubrica e salve o feedback privado. Mostre que ainda não aparece ao aluno; publique explicitamente. |
 | 4:35–5:00 | No aluno, atualize para recuperar nota e feedback. “A avaliação pertence à atividade e foi feita por uma pessoa. O mesmo acesso conecta prática e turma, com permissões diferentes.” |

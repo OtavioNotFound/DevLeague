@@ -166,5 +166,36 @@ autorização, configuração privada, main e marcos permanecem preservados.
 
 ## Publicação
 
-Em fechamento após commit da implementação. Registrar SHA/URL protegida e resultados
-reais do deployment antes de concluir; não presumir que push equivale a deploy.
+- Branch remota **`feat/standard-practice`**.
+- Implementação **`202bc56e35a95a1562f7b8ef9e97e015bb1be50f`**.
+- Preview conectado: **https://dev-league-33lcntaf1-otavio-moury-s-projects.vercel.app/home**.
+- Demonstração explícita: https://dev-league-33lcntaf1-otavio-moury-s-projects.vercel.app/home?mode=preview ; Education usa `/education?mode=preview`.
+- Deployment `dpl_214hqAwJxcSywZSvjiEGfpkfxdEX`, **READY**, origem Git, SHA/branch conferidos. Build remoto 22,8 s.
+- Artefato `/assets/index-CkWF5HDi.js` coincide com build local; novos marcadores de ambos os produtos e Supabase dev aprovado presentes, sem fixture Auth.
+- `site-session-browser-smoke.mjs`, `product-layout-smoke.mjs` e `classroom-states-smoke.mjs` **PASS no novo Preview**, usando as contas reais de desenvolvimento.
+- Sessão/switcher/refresh/nova aba/logout, rascunhos/filtros/Monaco, retomada ainda não salva, inbox e falhas/vazios, contexto/query e cinco larguras: **PASS reais**. Zero erros inesperados de console/JavaScript.
+- Health/readiness **200** pelo Preview. Sem autenticação Vercel, `/home` retorna **302**, mantendo a proteção separada do login DevLeague. Headers OIDC temporários foram restritos à origem exata; nada foi enviado ao Supabase ou publicado como estado de browser.
+- As capturas Depois selecionadas acima agora são do **Preview efetivamente testado**. Baseline Antes foi capturado localmente antes das alterações, com os mesmos perfis/contexto original de turma.
+
+Reprodução autorizada, sem senhas/tokens na linha de comando:
+
+```bash
+TEST_FRONTEND_ORIGIN=https://dev-league-33lcntaf1-otavio-moury-s-projects.vercel.app \
+  SITE_REPORT_DIRECTORY=output/playwright/products/preview \
+  RUN_SITE_DRAFT_WRITE=true \
+  HOSTED_ACCOUNTS_FILE="$HOME/.config/devleague/hosted-pilot-accounts.env" \
+  PLAYWRIGHT_BROWSER_CHANNEL=chromium \
+  npx --yes vercel@68.7.0 env run --project dev-league-web \
+  --scope otavio-moury-s-projects -- node scripts/site-session-browser-smoke.mjs
+```
+
+O smoke acima faz save/restauração somente de texto Standard sintético; Education
+é leitura/falha deliberada de transporte. A autoria/envio/feedback foram validados
+no frontend local contra os mesmos serviços reais, em relatório separado. Os
+scripts de layouts/estados também aceitam a origem verificada e são somente leitura.
+`product-artifact-smoke.mjs` está fixado neste Preview e valida artefato/proteção.
+
+O commit posterior de handoff contém documentação, evidências e o script de artefato,
+sem alterar a aplicação de `202bc56`. A URL acima é imutável e foi realmente testada,
+mesmo se a integração Git criar um Preview adicional de documentação. Não houve
+redeploy Render, modificação Supabase, merge em main ou alteração de marcos.

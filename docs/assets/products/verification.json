@@ -130,5 +130,74 @@
       "Save e restauração exatos após refresh"
     ],
     "errors": []
+  },
+  "preview-acceptance": {
+    "result": "PASS",
+    "origin": "https://dev-league-33lcntaf1-otavio-moury-s-projects.vercel.app",
+    "mode": "Serviços reais de desenvolvimento; contas sintéticas autorizadas; nenhum emissor ou resposta HTTP fabricada",
+    "checks": [
+      "/api/v1/health: 200 real",
+      "/api/v1/health/ready: 200 real",
+      "Visitante: três páginas públicas sem chamadas à API mesmo bloqueada; demonstração deliberada → Prática/Education → site; cinco larguras, menu/Escape/foco sem overflow",
+      "TEACHER: Standard sem requests Education, catálogo em tiles, filtros com/sem rascunho e busca vazia recuperável",
+      "TEACHER: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+      "TEACHER: home Education própria, cinco larguras, contexto real; portal com Escape/foco; inbox selecionado com erro/retry sem falso zero (professor)",
+      "TEACHER: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+      "TEACHER: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login",
+      "STUDENT: Standard sem requests Education, catálogo em tiles, filtros com/sem rascunho e busca vazia recuperável",
+      "STUDENT: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+      "STUDENT: home Education própria, cinco larguras, contexto real; portal com Escape/foco; inbox selecionado com erro/retry sem falso zero (professor)",
+      "STUDENT: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+      "Hub Standard retoma texto ainda não salvo no desafio e linguagem corretos, sem descartar a sessão de edição",
+      "Standard real: Monaco/pendência, saída cancelada, salvar/refresh, painéis mobile 320; texto anterior restaurado",
+      "STUDENT: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login"
+    ],
+    "errors": [],
+    "consoleErrors": []
+  },
+  "preview-layout": {
+    "result": "PASS",
+    "origin": "https://dev-league-33lcntaf1-otavio-moury-s-projects.vercel.app",
+    "mode": "Contas reais, somente leitura, sem respostas fabricadas",
+    "widths": [
+      1440,
+      1024,
+      768,
+      390,
+      320
+    ],
+    "checks": [
+      "STUDENT: contexto original da turma preservado, cinco larguras; hub, catálogo, editor/fallback e Monaco reais",
+      "TEACHER: contexto original da turma preservado, cinco larguras; painel e inbox da atividade selecionada reais"
+    ],
+    "errors": [],
+    "consoleErrors": []
+  },
+  "preview-states": {
+    "result": "PASS",
+    "origin": "https://dev-league-33lcntaf1-otavio-moury-s-projects.vercel.app",
+    "checks": [
+      "Turma real sem atividades: próximo passo explícito; inbox sem falso carregamento permanente",
+      "Falha real de transporte no progresso: sem falso zero, sessão mantida e retry recupera dados reais"
+    ],
+    "errors": []
+  },
+  "preview-artifact": {
+    "result": "PASS",
+    "origin": "https://dev-league-33lcntaf1-otavio-moury-s-projects.vercel.app",
+    "entry": "/assets/index-CkWF5HDi.js",
+    "approvedDevelopmentSupabase": true,
+    "newProductMarkers": true,
+    "unauthenticatedStatus": 302
+  },
+  "deployment": {
+    "id": "dpl_214hqAwJxcSywZSvjiEGfpkfxdEX",
+    "origin": "https://dev-league-33lcntaf1-otavio-moury-s-projects.vercel.app",
+    "state": "READY",
+    "target": "preview",
+    "source": "git",
+    "branch": "feat/standard-practice",
+    "sha": "202bc56e35a95a1562f7b8ef9e97e015bb1be50f",
+    "buildSeconds": 22.763
   }
 }

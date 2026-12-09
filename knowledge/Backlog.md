@@ -21,4 +21,4 @@ Veja [[Session Handoff]] e [[Product Design]].
 
 ## Rodada 62 — direção corrigida
 
-Implementados hub/catálogo/editor Standard próprios e painéis Education por papel. Não retomar o dashboard misto ou promoção de prática acima do trabalho da turma. Inbox por atividade, sem inventar agregados. 45 testes/lint/build e jornadas reais de exercício/feedback/sessão/rascunho passaram; projeto completo em demonstração. Publicação em fechamento no [[Session Handoff]]. Próximo passo continua ensaio com usuário novo, sem expansão de recursos.
+Implementados hub/catálogo/editor Standard próprios e painéis Education por papel. Não retomar o dashboard misto ou promoção de prática acima do trabalho da turma. Inbox por atividade, sem inventar agregados. 45 testes/lint/build e jornadas reais de exercício/feedback/sessão/rascunho passaram; projeto completo em demonstração. Preview protegido validado com contas reais, URL/SHA no [[Session Handoff]]. Próximo passo continua ensaio com usuário novo, sem expansão de recursos.
