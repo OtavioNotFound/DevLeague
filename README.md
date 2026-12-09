@@ -180,4 +180,5 @@ automática de código. Consulte [contratos, migration e validação local](docs
 
 A retomada de 09/12/2026 concluiu o [aceite Standard e a regressão Education hospedados](docs/55_STANDARD_HOSTED_ACCEPTANCE.md).
 Os [refinamentos seguintes de prática](docs/56_STANDARD_PRACTICE_REFINEMENTS.md) foram
-validados localmente contra a API real; exigem um novo Preview para publicação.
+[verificados no Preview protegido de Standard](docs/57_STANDARD_COURSE_HANDOFF.md).
+Para continuar no curso, use o [guia atualizado entre computadores](docs/47_CROSS_DEVICE_SETUP.md).

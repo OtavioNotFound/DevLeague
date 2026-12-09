@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "frontend": "https://dev-league-lqhv9rt7e-otavio-moury-s-projects.vercel.app",
+  "backend": "real development Render/Supabase",
+  "deployedCommit": "4a1008c17e077a886e4fe536aaf57c3feed0de6c",
+  "checks": [
+    "Latest real saved draft resumes correct language; saved/untouched filters, URL and empty-state reset",
+    "Unsaved source survives internal navigation, dashboard, history and language switch; native refresh warning also protects hidden pending source",
+    "Actual network failure keeps pending source; explicit retry saves with understandable timestamp",
+    "Real Monaco preserves mobile panel edits, headings receive focus, sticky controls and 320/768/1440 do not overflow",
+    "Hosted save restored exactly after refresh",
+    "Short Education regression: student published grade, teacher activities and both refresh with real roles",
+    "Preview API proxy health/readiness 200"
+  ],
+  "errors": []
+}

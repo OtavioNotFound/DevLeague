@@ -1,0 +1,24 @@
+{
+  "id": "dpl_BcXgZFkpg8eKfUC1YvjScJHe1fXL",
+  "url": "https://dev-league-lqhv9rt7e-otavio-moury-s-projects.vercel.app",
+  "projectId": "prj_WvJo0WgHA3OxqyBsQlvvjeNZirI9",
+  "state": "READY",
+  "environment": "preview",
+  "source": "git",
+  "branch": "feat/standard-practice",
+  "commit": "4a1008c17e077a886e4fe536aaf57c3feed0de6c",
+  "ssoProtection": {
+    "enabled": true,
+    "deploymentType": "all_except_custom_domains"
+  },
+  "anonymousProbe": {
+    "status": 302,
+    "redirectHost": "vercel.com"
+  },
+  "deploymentAction": "Reused existing automatic Git deployment for this exact commit; no duplicate deployment or project created.",
+  "milestone": {
+    "tag": "v0.2.0-standard-mvp",
+    "annotatedTagObject": "8958589f103544a2409260c7b4a4c8a751765459",
+    "commit": "4a1008c17e077a886e4fe536aaf57c3feed0de6c"
+  }
+}

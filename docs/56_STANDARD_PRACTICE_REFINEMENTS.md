@@ -134,3 +134,7 @@ Não há fila offline, backup em localStorage, merge automático, histórico de 
 execução, ranking, streak ou conclusão automática. Firefox foi usado no aceite do
 artefato hospedado anterior; o incremento novo foi verificado em Chromium. Safari e
 leitor de tela não foram testados. A API continua sendo a autoridade de persistência.
+
+Atualização de publicação: os mesmos refinamentos foram verificados no Preview
+protegido de 4a1008c. Consulte [handoff para o curso e marco Standard](57_STANDARD_COURSE_HANDOFF.md).
+A indicação de frontend ainda local acima descreve o estado anterior a esse handoff.

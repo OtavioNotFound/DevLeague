@@ -4,13 +4,17 @@ import { parseEnv } from 'node:util';
 import { expect } from '@playwright/test';
 const hostedOrigin =
   'https://dev-league-i6iho5qe7-otavio-moury-s-projects.vercel.app';
+const reviewedHostedOrigins = new Set([
+  hostedOrigin,
+  'https://dev-league-lqhv9rt7e-otavio-moury-s-projects.vercel.app'
+]);
 export const origin =
   process.env.TEST_FRONTEND_ORIGIN ||
   process.env.PREVIEW_ORIGIN ||
   hostedOrigin;
-if (origin !== hostedOrigin && origin !== 'http://127.0.0.1:5174')
+if (!reviewedHostedOrigins.has(origin) && origin !== 'http://127.0.0.1:5174')
   throw Error('Refusing an unreviewed hosted acceptance target.');
-if (origin === hostedOrigin && !process.env.VERCEL_OIDC_TOKEN)
+if (reviewedHostedOrigins.has(origin) && !process.env.VERCEL_OIDC_TOKEN)
   throw Error('Local Vercel OIDC is required.');
 const file = process.env.HOSTED_ACCOUNTS_FILE;
 if (!file || (await stat(file)).mode & 0o077)
@@ -35,7 +39,7 @@ export async function context(browser) {
     viewport: { width: 1440, height: 1000 },
     reducedMotion: 'reduce'
   });
-  if (origin === hostedOrigin)
+  if (reviewedHostedOrigins.has(origin))
     await ctx.route(origin + '/**', (route) =>
       route.continue({
         headers: {
