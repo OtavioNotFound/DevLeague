@@ -1,4 +1,4 @@
-﻿import { ClassroomRoster } from './education-classroom.jsx';
+import { ClassroomRoster } from './education-classroom.jsx';
 import {
   EducationLayout,
   EducationNavigation,
@@ -53,15 +53,12 @@ export function TeacherWorkspace({
   onCreateAssignment,
   onSelectAssignment,
   onRefresh,
-  onSignOut,
   children,
   classroomForm,
   enrollmentForm
 }) {
   const [view, setView] = useState(readView);
-  const [collapsed, setCollapsed] = useState(
-    () => window.matchMedia('(max-width: 720px)').matches
-  );
+  const collapsed = false;
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
   const dialog = useRef(null),
@@ -156,15 +153,7 @@ export function TeacherWorkspace({
       <aside className="teacher-sidebar">
         <div className="teacher-sidebar-heading">
           <span className="teacher-sidebar-label">Espaço do professor</span>
-          <button
-            type="button"
-            className="button quiet teacher-toggle"
-            aria-label={collapsed ? 'Expandir navegação' : 'Recolher navegação'}
-            aria-expanded={!collapsed}
-            onClick={() => setCollapsed(!collapsed)}
-          >
-            <Icon path="M4 4h16v16H4zM9 4v16" />
-          </button>
+
         </div>
         <EducationNavigation
           items={views}
@@ -176,6 +165,7 @@ export function TeacherWorkspace({
           <label className="teacher-sidebar-label">
             Organização
             <select
+              aria-label="Organização"
               value={membership.organizationId}
               disabled={pending}
               onChange={(e) => onOrganization(e.target.value)}
@@ -187,34 +177,13 @@ export function TeacherWorkspace({
               ))}
             </select>
           </label>
-          <h2 className="teacher-sidebar-label">Suas turmas</h2>
-          <ul className="teacher-classrooms">
-            {membership.classrooms.map((c, i) => (
-              <li key={c.classroomId}>
-                <button
-                  type="button"
-                  disabled={pending}
-                  title={collapsed ? c.name : undefined}
-                  aria-label={c.name}
-                  aria-current={
-                    selectedClass?.classroomId === c.classroomId
-                      ? 'true'
-                      : undefined
-                  }
-                  onClick={() => onClassroom(c.classroomId)}
-                >
-                  <span className="teacher-class-mark" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="teacher-sidebar-label">{c.name}</span>
-                  <span className="sr-only">{collapsed ? c.name : ''}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <div className="teacher-sidebar-label teacher-new-class">
-            {classroomForm}
-          </div>
+          <label>Turma
+            <select aria-label="Turma" value={selectedClass?.classroomId || ''} disabled={pending || !membership.classrooms.length} onChange={e => onClassroom(e.target.value)}>
+              {!membership.classrooms.length && <option value="">Crie sua primeira turma</option>}
+              {membership.classrooms.map(c => <option key={c.classroomId} value={c.classroomId}>{c.name}</option>)}
+            </select>
+          </label>
+          <details className="teacher-new-class"><summary>Criar turma</summary>{classroomForm}</details>
         </div>
         <p className="teacher-sidebar-label teacher-sidebar-note">
           Piloto 18+
@@ -223,42 +192,11 @@ export function TeacherWorkspace({
         </p>
       </aside>
       <section className="teacher-main">
-        <header className="teacher-toolbar">
-          <div>
-            <strong>{me?.username ?? 'Professor'}</strong>
-            <span className="teacher-account-role">Professor responsável</span>
-          </div>
-          <div className="actions">
-            <button
-              className="button quiet"
-              disabled={pending}
-              onClick={onRefresh}
-            >
-              Atualizar dados
-            </button>
-            <button
-              className="button quiet"
-              disabled={pending}
-              onClick={onSignOut}
-            >
-              Sair
-            </button>
-          </div>
-        </header>
-        <div className="teacher-context">
-          <p>
-            Education <span aria-hidden="true">/</span>{' '}
-            {selectedClass?.name ?? 'Suas turmas'}
-          </p>
-          <p className="muted teacher-persistence">
-            Ambiente conectado · confirmação pelo servidor
-          </p>
-        </div>
         <header className="teacher-page-heading">
           <div>
-            <h2 ref={heading} tabIndex={-1}>
+            <h1 ref={heading} tabIndex={-1}>
               {title}
-            </h2>
+            </h1>
             <p className="muted">
               {view === 'activities'
                 ? 'Planeje a prática. Acompanhe cada entrega.'
@@ -269,6 +207,8 @@ export function TeacherWorkspace({
                     : 'Acompanhe os marcos informados pelos alunos.'}
             </p>
           </div>
+          <div className="actions">
+            <button className="button secondary" disabled={pending} onClick={onRefresh}>Atualizar dados</button>
           {selectedClass && (
             <button
               type="button"
@@ -279,6 +219,7 @@ export function TeacherWorkspace({
               <span aria-hidden="true">+</span> Criar atividade
             </button>
           )}
+          </div>
         </header>
         <p className="status teacher-status" role="status">
           {pending ? 'Consultando a API…' : notice}
@@ -286,16 +227,20 @@ export function TeacherWorkspace({
         <p role="alert" className="connected-error">
           {error}
         </p>
-        {!selectedClass ? (
+        {selectedClass && !classData ? (
+          <section className="teacher-empty" role="status">
+            <p>{pending ? 'Carregando atividades da turma…' : 'Os dados desta turma ainda não estão disponíveis. Use Atualizar dados para tentar novamente.'}</p>
+          </section>
+        ) : !selectedClass ? (
           <div className="teacher-empty">
             <h3>Sua primeira turma começa aqui.</h3>
             <p>
-              Crie uma turma na navegação para preparar exercícios e projetos.
+              Abra Criar turma acima para preparar exercícios e projetos.
             </p>
           </div>
         ) : (
           <>
-            <div className="teacher-class-context">
+            {(view === 'home' || view === 'classes') && <div className="teacher-class-context">
               <h3>{selectedClass.name}</h3>
               <span>
                 {classData
@@ -310,7 +255,7 @@ export function TeacherWorkspace({
                 </p>
                 {enrollmentForm}
               </details>
-            </div>
+            </div>}
             {view === 'home' ? (
               <>
                 <EducationOverview

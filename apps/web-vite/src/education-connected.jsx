@@ -1,4 +1,4 @@
-﻿import { StudentWorkspace } from './education-student.jsx';
+import { StudentWorkspace } from './education-student.jsx';
 import { ReviewQueue } from './education-review.jsx';
 import { TeacherWorkspace } from './teacher-workspace.jsx';
 import { AccountSetup } from './account-setup.jsx';
@@ -10,7 +10,7 @@ import React, {
   useState
 } from 'react';
 import { createEducationApi, errorMessage } from './education-api.js';
-import { getAuthClient } from './session.js';
+import { useAppSession } from './app-session.jsx';
 import {
   AssignmentEditor,
   AssignmentBrief,
@@ -253,42 +253,7 @@ export function SignIn({ auth, introduction = null }) {
 }
 
 export function AuthenticatedArea({ render }) {
-  const [auth] = useState(() => {
-    try {
-      return getAuthClient();
-    } catch {
-      return null;
-    }
-  });
-  const [session, setSession] = useState(null),
-    [loading, setLoading] = useState(true);
-  useEffect(() => {
-    if (!auth) {
-      setLoading(false);
-      return;
-    }
-    let active = true;
-    auth.auth
-      .getSession()
-      .then(({ data, error }) => {
-        if (active) {
-          setSession(error ? null : data.session);
-          setLoading(false);
-        }
-      })
-      .catch(() => {
-        if (active) setLoading(false);
-      });
-    const {
-      data: { subscription }
-    } = auth.auth.onAuthStateChange((_event, next) => {
-      if (active) setSession(next);
-    });
-    return () => {
-      active = false;
-      subscription.unsubscribe();
-    };
-  }, [auth]);
+  const { auth, session, loading, error } = useAppSession();
   if (!auth)
     return (
       <section className="auth-panel">
@@ -303,7 +268,7 @@ export function AuthenticatedArea({ render }) {
       </section>
     );
   if (loading) return <p role="status">Restaurando a sessão…</p>;
-  if (!session) return <SignIn auth={auth} />;
+  if (!session) return <>{error && <p role="alert">{error}</p>}<SignIn auth={auth} /></>;
   return (
     <>
       {import.meta.env.VITE_AUTH_FIXTURE_MODE === 'true' && (
@@ -339,10 +304,10 @@ function RemoteWorkspace({ auth }) {
   );
   const [workspace, setWorkspace] = useState(null),
     [me, setMe] = useState(null);
-  const [organizationId, setOrganization] = useState(''),
-    [classroomId, setClassroom] = useState('');
+  const [organizationId, setOrganization] = useState(() => new URLSearchParams(location.search).get('organization') || ''),
+    [classroomId, setClassroom] = useState(() => new URLSearchParams(location.search).get('classroom') || '');
   const [classData, setClassData] = useState(null),
-    [assignmentId, setAssignment] = useState('');
+    [assignmentId, setAssignment] = useState(() => new URLSearchParams(location.search).get('activity') || '');
   const [assignmentData, setAssignmentData] = useState(null),
     [reviews, setReviews] = useState([]);
   const [pending, setPending] = useState(false),
@@ -400,6 +365,13 @@ function RemoteWorkspace({ auth }) {
     [org, cls]
   );
   const teacher = role === 'TEACHER';
+  useEffect(() => {
+    if (!org) return;
+    const url = new URL(location.href);
+    url.searchParams.set('organization', org);
+    if (cls) url.searchParams.set('classroom', cls); else url.searchParams.delete('classroom');
+    history.replaceState(history.state, '', url);
+  }, [org, cls]);
   const loadClass = useCallback(async () => {
     if (!scope) return;
     const data = teacher
@@ -410,7 +382,8 @@ function RemoteWorkspace({ auth }) {
   useEffect(() => {
     const n = ++generation.current;
     setClassData(null);
-    setAssignment('');
+    const route = new URLSearchParams(location.search);
+    setAssignment(route.get('classroom') === scope?.classroomId ? route.get('activity') || '' : '');
     setAssignmentData(null);
     setReviews([]);
     if (!scope) return;
@@ -438,8 +411,15 @@ function RemoteWorkspace({ auth }) {
         publishedAt: a.publishedAt
       }));
   const selected =
-    assignments.find((a) => a.assignmentId === assignmentId) ?? assignments[0];
+    assignments.find((a) => a.assignmentId === assignmentId) ?? (teacher ? assignments[0] : null);
   const aid = selected?.assignmentId;
+  useEffect(() => {
+    if (!classData) return;
+    const url = new URL(location.href);
+    if (aid) url.searchParams.set('activity', aid);
+    else url.searchParams.delete('activity');
+    history.replaceState(history.state, '', url);
+  }, [aid, classData]);
   const assignmentScope = useMemo(
     () => (scope && aid ? { ...scope, assignmentId: aid } : null),
     [scope, aid]
@@ -618,12 +598,6 @@ function RemoteWorkspace({ auth }) {
             await loadAssignment();
           }, 'Dados atualizados da API.')
         }
-        onSignOut={() =>
-          run(async () => {
-            const { error } = await auth.auth.signOut({ scope: 'local' });
-            if (error) throw error;
-          }, 'Sessão encerrada.')
-        }
         onCreateAssignment={(v) =>
           run(async () => {
             const a = await api.createAssignment(scope, v);
@@ -688,12 +662,6 @@ function RemoteWorkspace({ auth }) {
           await loadClass();
           await loadAssignment();
         }, 'Dados atualizados da API.')
-      }
-      onSignOut={() =>
-        run(async () => {
-          const { error } = await auth.auth.signOut({ scope: 'local' });
-          if (error) throw error;
-        }, 'Sessão encerrada.')
       }
     >
       {assignmentDetail()}

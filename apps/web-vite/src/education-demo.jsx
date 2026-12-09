@@ -1,4 +1,4 @@
-﻿import { initialData } from './education-demo-data.js';
+import { useEducationDemo } from './education-demo-state.jsx';
 import { ClassroomRoster } from './education-classroom.jsx';
 import {
   EducationLayout,
@@ -30,9 +30,8 @@ function readLocation() {
   };
 }
 export function EducationDemo() {
-  const [data, setData] = useState(initialData);
+  const { data, setData, role, setRole } = useEducationDemo();
   const [route, setRoute] = useState(readLocation);
-  const [role, setRole] = useState('teacher');
   const [classId, setClassId] = useState('all');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
@@ -183,6 +182,7 @@ export function EducationDemo() {
           <button
             aria-pressed={teacher}
             onClick={() => {
+              if (!window.dispatchEvent(new Event('devleague-before-navigation', { cancelable: true }))) return;
               setRole('teacher');
               navigate('home');
             }}
@@ -192,6 +192,7 @@ export function EducationDemo() {
           <button
             aria-pressed={!teacher}
             onClick={() => {
+              if (!window.dispatchEvent(new Event('devleague-before-navigation', { cancelable: true }))) return;
               setRole('student');
               navigate('home');
             }}
@@ -255,7 +256,7 @@ export function EducationDemo() {
                 {route.screen === 'home'
                   ? teacher
                     ? 'Acompanhe as entregas e prepare a próxima aula.'
-                    : 'Suas atividades, entregas e conquistas em um só lugar.'
+                    : 'Suas atividades, entregas e feedback em um só lugar.'
                   : 'Organize o trabalho com foco no que importa agora.'}
               </p>
             </div>

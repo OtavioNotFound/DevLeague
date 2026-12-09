@@ -1,11 +1,11 @@
 import React from 'react';
 
 // Marca original: apps/web/components/brand.tsx. Sem dependência de Next.js.
-export function Brand({ navigate }) {
+export function Brand({ navigate, homeHref = '/' }) {
   return (
     <a
       className="brand"
-      href="/"
+      href={homeHref}
       onClick={navigate}
       aria-label="DevLeague — início"
     >

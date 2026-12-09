@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "frontend": "http://localhost:5173",
+  "backend": "Render/Supabase de desenvolvimento reais; dados adultos sintéticos; sem acesso direto ao banco",
+  "checks": [
+    "Login real de professor/aluno pela UI; papéis confirmados pela API, home sem fixtures",
+    "Standard real: catálogo, salvar, refresh, guard de saída e retomada pela home",
+    "Professor acessa turma sintética criada neste smoke e matricula somente a conta autorizada pela UI",
+    "Autoria guiada, rubrica e publicação persistem na API de desenvolvimento",
+    "Aluno legítimo: Monaco real, draft restaurado após refresh, submissão real",
+    "Feedback privado não aparece ao aluno; nota manual e publicação recuperadas após refresh",
+    "404 reais: aluno sem matrícula, autoria e fila de revisão; sem sessão retorna 401",
+    "Uma sessão entre áreas; logout remove área autenticada; novo login restaura home"
+  ],
+  "errors": []
+}

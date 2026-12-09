@@ -1,5 +1,6 @@
 ﻿import React from 'react';
 import './education-product.css';
+import { ContextNavigation } from './app-shell.jsx';
 export const educationDestinations = [
   ['home', 'Início'],
   ['classes', 'Turmas'],
@@ -22,7 +23,7 @@ export function EducationNavigation({
   collapsed = false
 }) {
   return (
-    <nav aria-label="Navegação de Education">
+    <ContextNavigation><nav aria-label="Navegação de Education">
       {items.map(([id, label]) => (
         <a
           key={id}
@@ -39,6 +40,7 @@ export function EducationNavigation({
             )
               return;
             event.preventDefault();
+            if (!window.dispatchEvent(new Event('devleague-before-navigation', { cancelable: true }))) return;
             onNavigate(id);
           }}
         >
@@ -47,7 +49,7 @@ export function EducationNavigation({
           {counts[id] > 0 && <span>{counts[id]}</span>}
         </a>
       ))}
-    </nav>
+    </nav></ContextNavigation>
   );
 }
 export function EducationOverview({
@@ -71,7 +73,7 @@ export function EducationOverview({
                 (pendingCount === 1
                   ? ' entrega para revisar'
                   : ' entregas para revisar')
-              : pendingCount + ' atividades para explorar'}
+              : pendingCount + (pendingCount === 1 ? ' atividade para explorar' : ' atividades para explorar')}
         </h2>
         <p className="muted">
           {teacher

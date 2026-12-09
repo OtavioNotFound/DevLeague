@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "iterations": 10,
+  "widths": [
+    1440,
+    390
+  ],
+  "checks": [
+    "Monaco real via teclado",
+    "Digitação rápida sem atrasos artificiais",
+    "Texto exato no fallback",
+    "Save e restauração exatos após refresh"
+  ],
+  "errors": []
+}

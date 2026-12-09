@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
 export function CodeEditor({
   value,
@@ -13,9 +13,10 @@ export function CodeEditor({
   const host = useRef(null),
     editor = useRef(null),
     change = useRef(onChange),
-    initial = useRef(value);
+    initial = useRef(value),
+    applyingValue = useRef(false);
   const labelId = useId();
-  useEffect(() => {
+  useLayoutEffect(() => {
     change.current = onChange;
   }, [onChange]);
   useEffect(() => {
@@ -68,15 +69,18 @@ export function CodeEditor({
           readOnly,
           automaticLayout: true,
           minimap: { enabled: false },
+          // 0.55.1 leaves WordHighlighter's delayed promise unhandled on disposal.
+          // Syntax highlighting stays enabled; optional occurrence scans do not.
+          occurrencesHighlight: 'off',
           fontSize: 14,
           tabFocusMode: true,
           ariaLabel: 'Código da solução',
           theme: 'devleague',
           scrollBeyondLastLine: false
         });
-        subscription = editor.current.onDidChangeModelContent(() =>
-          change.current((initial.current = editor.current.getValue()))
-        );
+        subscription = editor.current.onDidChangeModelContent(() => {
+          if (!applyingValue.current) change.current((initial.current = editor.current.getValue()));
+        });
       })
       .catch(() => {
         if (!disposed) {
@@ -95,10 +99,15 @@ export function CodeEditor({
       editor.current = null;
     };
   }, [enhanced, readOnly, language]);
-  useEffect(() => {
+  // Commit controlled values before the next input/paint, so an older passive
+  // effect cannot reset Monaco's current edit and cursor during rapid typing.
+  useLayoutEffect(() => {
     initial.current = value;
-    if (editor.current && editor.current.getValue() !== value)
-      editor.current.setValue(value);
+    if (editor.current && editor.current.getValue() !== value) {
+      applyingValue.current = true;
+      try { editor.current.setValue(value); }
+      finally { applyingValue.current = false; }
+    }
   }, [value]);
   return (
     <div className="code-input">

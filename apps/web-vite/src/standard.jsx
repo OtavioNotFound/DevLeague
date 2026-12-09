@@ -603,23 +603,6 @@ export function Standard({ path, navigate }) {
   const challenge = challenges.find((item) => path === `/practice/${item.id}`);
   return (
     <div className="standard">
-      <nav className="standard-nav" aria-label="Prática individual">
-        <a
-          href={standardHref('/dashboard')}
-          onClick={navigate}
-          aria-current={path === '/dashboard' ? 'page' : undefined}
-        >
-          Visão geral
-        </a>
-        <a
-          href={standardHref('/practice')}
-          onClick={navigate}
-          aria-current={path.startsWith('/practice') ? 'page' : undefined}
-        >
-          Desafios
-        </a>
-        <span>Standard</span>
-      </nav>
       <aside className="standard-notice">
         <strong>Demonstração individual</strong>
         <span>

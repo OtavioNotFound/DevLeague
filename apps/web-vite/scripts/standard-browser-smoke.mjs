@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 const origin = process.env.STANDARD_PREVIEW_ORIGIN || 'http://localhost:5173';
 const directory = 'output/playwright/standard';
 await mkdir(directory, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_BROWSER_CHANNEL || undefined });
 const context = await browser.newContext({
   viewport: { width: 1440, height: 1000 }
 });
@@ -63,7 +63,7 @@ try {
     .getByRole('link', { name: 'Voltar ao catálogo', exact: true })
     .click();
   await expect(page.getByText('Rascunho local', { exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Visão geral', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Navegação principal', exact: true }).getByRole('link', { name: 'Standard', exact: true }).click();
   await page.screenshot({
     path: directory + '/dashboard-resume-1440.png',
     fullPage: true
@@ -273,6 +273,8 @@ try {
     page.getByRole('button', { name: /Executar|Submeter|Aceito/ })
   ).toHaveCount(0);
   await page.getByRole('link', { name: 'Education', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Seu próximo passo.' })).toBeVisible();
+  await button('Ambiente conectado').click();
   await expect(
     page.getByRole('heading', { name: 'Aprender, entregar, evoluir.' })
   ).toBeVisible();

@@ -8,10 +8,15 @@ import { PlatformApi } from './platform-api.jsx';
 import { Brand } from './ui.jsx';
 import { Landing } from './landing.jsx';
 import { Standard } from './standard-area.jsx';
+import { ApplicationShell } from './app-shell.jsx';
+import { SessionProvider, useAppSession } from './app-session.jsx';
+import { EducationDemoProvider } from './education-demo-state.jsx';
+import { ProductHome } from './product-home.jsx';
 import './styles.css';
 import './education-teacher.css';
 
 const navigation = [
+  { path: '/home', title: 'In?cio' },
   { path: '/dashboard', title: 'Standard' },
   { path: '/education', title: 'Education' },
   { path: '/talent', title: 'Talent' },
@@ -79,11 +84,18 @@ function Destination({ path, navigate }) {
 }
 
 function EducationArea() {
+  const { session } = useAppSession();
   const [mode, setMode] = useState(() =>
     new URLSearchParams(location.search).get('mode') === 'preview'
       ? 'preview'
       : 'connected'
   );
+  useEffect(() => {
+    const restore = () => setMode(new URLSearchParams(location.search).get('mode') === 'preview' ? 'preview' : 'connected');
+    window.addEventListener('popstate', restore);
+    window.addEventListener('devleague-location-change', restore);
+    return () => { window.removeEventListener('popstate', restore); window.removeEventListener('devleague-location-change', restore); };
+  }, []);
   return (
     <>
       <div
@@ -97,7 +109,9 @@ function EducationArea() {
           onClick={() => {
             const url = new URL(location.href);
             url.searchParams.delete('mode');
-            history.replaceState(null, '', url);
+            if (!window.dispatchEvent(new Event('devleague-before-navigation', { cancelable: true }))) return;
+            history.replaceState(history.state, '', url);
+            window.dispatchEvent(new Event('devleague-location-change'));
             setMode('connected');
           }}
         >
@@ -109,7 +123,9 @@ function EducationArea() {
           onClick={() => {
             const url = new URL(location.href);
             url.searchParams.set('mode', 'preview');
-            history.replaceState(null, '', url);
+            if (!window.dispatchEvent(new Event('devleague-before-navigation', { cancelable: true }))) return;
+            history.replaceState(history.state, '', url);
+            window.dispatchEvent(new Event('devleague-location-change'));
             setMode('preview');
           }}
         >
@@ -120,7 +136,7 @@ function EducationArea() {
         <EducationDemo />
       ) : (
         <>
-          <header className="page-intro education-intro">
+          {!session && <header className="page-intro education-intro">
             <div>
               <p className="kicker">Education · piloto local 18+</p>
               <h1>Aprender, entregar, evoluir.</h1>
@@ -133,7 +149,7 @@ function EducationArea() {
               Ambiente conectado à API · dados persistidos somente após
               confirmação do servidor.
             </p>
-          </header>
+          </header>}
           <ConnectedEducation />
         </>
       )}
@@ -188,6 +204,12 @@ function TalentArea() {
 function App() {
   const [path, setPath] = useState(readPath);
   const main = useRef(null);
+  useEffect(() => {
+    const update = () => refreshLocation(value => value + 1);
+    window.addEventListener('devleague-location-change', update);
+    return () => window.removeEventListener('devleague-location-change', update);
+  }, []);
+  const [, refreshLocation] = useState(0);
   const currentUrl = useRef(location.pathname + location.search);
   const historyIndex = useRef(history.state?.devleagueIndex ?? 0);
   const restoringHistory = useRef(false);
@@ -241,6 +263,7 @@ function App() {
       historyIndex.current =
         typeof nextIndex === 'number' ? nextIndex : historyIndex.current;
       currentUrl.current = location.pathname + location.search;
+      refreshLocation(value => value + 1);
       if (nextPath !== path) {
         focusOnRouteChange.current = true;
         setPath(nextPath);
@@ -253,7 +276,7 @@ function App() {
   useEffect(() => {
     document.title = `${title} | DevLeague`;
     if (focusOnRouteChange.current) {
-      main.current.focus();
+      main.current?.focus();
       window.scrollTo(0, 0);
       focusOnRouteChange.current = false;
     }
@@ -285,6 +308,8 @@ function App() {
     historyIndex.current += 1;
     history.pushState({ devleagueIndex: historyIndex.current }, '', nextUrl);
     currentUrl.current = nextUrl;
+    refreshLocation(value => value + 1);
+    window.dispatchEvent(new Event('devleague-location-change'));
     if (path !== nextPath) {
       focusOnRouteChange.current = true;
       setPath(nextPath);
@@ -292,11 +317,14 @@ function App() {
     return true;
   }
 
+  const product = path === '/home' || path === '/dashboard' || path.startsWith('/practice') || path === '/education';
+  const content = path === '/home' ? <ProductHome navigate={navigate} /> : path === '/dashboard' || path === '/practice' || path.startsWith('/practice/') ? <Standard path={path} navigate={navigate} /> : path === '/education' ? <EducationArea /> : <Destination path={path} navigate={navigate} />;
   return (
     <>
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
+      {product ? <ApplicationShell path={path} navigate={navigate} mainRef={main}>{content}</ApplicationShell> : <>
       <header className="site-header">
         <div className="frame header-inner">
           <Brand navigate={navigate} />
@@ -343,8 +371,9 @@ function App() {
           <Destination path={path} navigate={navigate} />
         )}
       </main>
+      </>}
     </>
   );
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(<SessionProvider><EducationDemoProvider><App /></EducationDemoProvider></SessionProvider>);

@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "mode": "Demonstração explícita; sem comprovação de persistência hospedada",
+  "checks": [
+    "Início unificado → catálogo → salvar → início → retomar → refresh",
+    "Dados Education em memória sobrevivem à troca de área; navegação de aluno não oferece correções",
+    "1440/1024/768/390/320: home, catálogo, workspace, professor e aluno sem overflow; menu e Escape",
+    "Menu de conta compartilhado, Escape, reduced motion e foco de rota"
+  ],
+  "viewports": [
+    1440,
+    1024,
+    768,
+    390,
+    320
+  ],
+  "errors": []
+}

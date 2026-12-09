@@ -23,11 +23,11 @@ export function Landing({ navigate }) {
               Aprenda programando. Compartilhe o que sabe. Transforme prática em
               evolução, com espaço para ensinar, avaliar e construir.
             </p>
-            <ProductLink href="/education" navigate={navigate} primary>
-              Explorar Education
+            <ProductLink href="/home" navigate={navigate} primary>
+              Entrar no DevLeague
             </ProductLink>
-            <a className="quiet-link" href="/talent" onClick={navigate}>
-              Conhecer Talent
+            <a className="quiet-link" href="/home?mode=preview" onClick={navigate}>
+              Explorar demonstração
             </a>
           </div>
         </div>

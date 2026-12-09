@@ -1,8 +1,15 @@
 # DevLeague — documentação de produto e arquitetura
 
-> Status: **implementação inicial da V0.1; núcleo competitivo em desenvolvimento**
+> **Apresentação de 11/12/2026:** Standard e Education compartilham a entrada
+> `/home`, navegação e conta no frontend React/Vite. Veja as
+> [decisões e evidências](docs/58_UNIFIED_PRODUCT_PRESENTATION.md) e o
+> [roteiro de cinco minutos, fallback e handoff](docs/59_PRESENTATION_WALKTHROUGH.md).
+> Entrega acadêmica final: 18/12/2026. A demonstração explícita abre em
+> `http://localhost:5173/home?mode=preview`.
+
+> Status: **Standard e Education funcionais no piloto; experiência unificada para apresentação acadêmica**
 >
-> Última revisão documental: 2026-12-07
+> Última revisão documental: 2026-12-09
 >
 > Nome: `DevLeague` é um codinome provisório.
 
@@ -165,11 +172,11 @@ competitivos e a restrição do piloto a dados adultos sintéticos continuam ati
 
 ## Continuar em outro computador
 
-Clone a branch `hosting/render-pilot` para obter o MVP completo e siga
+Use a branch de desenvolvimento `feat/standard-practice` e siga
 [docs/47_CROSS_DEVICE_SETUP.md](docs/47_CROSS_DEVICE_SETUP.md). Esse guia cobre
-Vite em memória, fixture PostgreSQL local, Render/Supabase e a reinstalação do
-bridge privado. O banco hospedado ainda exige configuração da Session pooler no
-Render; isso não bloqueia a demonstração local em memória.
+Vite demonstrativo, configuração pública para Render/Supabase e preservação de
+checkouts entre computadores. A Session pooler do piloto hospedado já foi validada;
+trocar de computador não exige deploy de backend ou migração. O bridge é opcional.
 
 ## Prática individual Standard
 

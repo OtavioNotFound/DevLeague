@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "mode": "Contas reais de desenvolvimento; somente leituras e falhas de transporte deliberadas, sem respostas fabricadas",
+  "checks": [
+    "TEACHER: rota direta e 1440/1024/768/390/320 sem overflow",
+    "TEACHER: troca entre áreas conserva turma, atividade e seção",
+    "STUDENT: rota direta e 1440/1024/768/390/320 sem overflow",
+    "STUDENT: troca entre áreas conserva turma, atividade e seção",
+    "Falha real de transporte institucional conserva home Standard; retry explícito recupera vínculos reais",
+    "Save com rede offline falha conservando texto; recarga confirmada restaura o rascunho real sem escrita"
+  ],
+  "errors": []
+}

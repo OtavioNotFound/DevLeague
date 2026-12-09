@@ -1,10 +1,13 @@
 ﻿import React, { useState, useRef } from 'react';
 import { Delivery, Grade } from './education-assignment.jsx';
+import { useUnsavedWork } from './use-unsaved-work.js';
 export function ReviewQueue({ reviews, pending, onSave, onPublish }) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
   const [selectedId, setSelectedId] = useState(null);
   const dirty = useRef(false);
+  const [unsaved, setUnsaved] = useState(false);
+  useUnsavedWork(unsaved, 'Há uma revisão não salva. Sair e descartar essas alterações?');
   const visible = reviews.filter(
     (r) =>
       (r.studentName || r.submission.studentId)
@@ -24,6 +27,7 @@ export function ReviewQueue({ reviews, pending, onSave, onPublish }) {
   function choose(id) {
     if (canLeave()) {
       dirty.current = false;
+      setUnsaved(false);
       setSelectedId(id);
     }
   }
@@ -39,6 +43,7 @@ export function ReviewQueue({ reviews, pending, onSave, onPublish }) {
               if (canLeave()) {
                 dirty.current = false;
                 setQuery(e.target.value);
+                setUnsaved(false);
               }
             }}
           />
@@ -52,6 +57,7 @@ export function ReviewQueue({ reviews, pending, onSave, onPublish }) {
               if (canLeave()) {
                 dirty.current = false;
                 setFilter(e.target.value);
+                setUnsaved(false);
               }
             }}
           >
@@ -105,6 +111,7 @@ export function ReviewQueue({ reviews, pending, onSave, onPublish }) {
               pending={pending}
               onDirty={() => {
                 dirty.current = true;
+                setUnsaved(true);
               }}
               onSave={async (body, scores) => {
                 const ok = await onSave(
@@ -112,7 +119,7 @@ export function ReviewQueue({ reviews, pending, onSave, onPublish }) {
                   body,
                   scores
                 );
-                if (ok !== false) dirty.current = false;
+                if (ok !== false) { dirty.current = false; setUnsaved(false); }
               }}
               onPublish={() => onPublish(selected.submission.studentId)}
             />

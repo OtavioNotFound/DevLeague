@@ -19,7 +19,6 @@ export function StudentWorkspace({
   onClassroom,
   onAssignment,
   onRefresh,
-  onSignOut,
   children
 }) {
   const readView = () =>
@@ -41,6 +40,8 @@ export function StudentWorkspace({
     return () => window.removeEventListener('popstate', pop);
   }, []);
   const [query, setQuery] = useState('');
+  const showingWork = view === 'activities' && Boolean(selectedId);
+  const selected = assignments.find(item => item.assignmentId === selectedId);
   const list = assignments
     .filter((a) =>
       a.title
@@ -55,12 +56,6 @@ export function StudentWorkspace({
   return (
     <section className="edu-product" aria-busy={pending}>
       <header className="workspace-bar">
-        <div>
-          <strong>{me?.username || 'Aluno'}</strong>
-          <p className="muted">
-            Ambiente conectado · dados confirmados pela API
-          </p>
-        </div>
         <div className="actions">
           <button
             className="button secondary"
@@ -68,13 +63,6 @@ export function StudentWorkspace({
             onClick={onRefresh}
           >
             Atualizar dados
-          </button>
-          <button
-            className="button quiet"
-            disabled={pending}
-            onClick={onSignOut}
-          >
-            Sair
           </button>
         </div>
       </header>
@@ -106,6 +94,7 @@ export function StudentWorkspace({
             <label className="edu-class-filter">
               Organização
               <select
+                aria-label="Organização"
                 value={membership.organizationId}
                 disabled={pending}
                 onChange={(e) => onOrganization(e.target.value)}
@@ -120,6 +109,7 @@ export function StudentWorkspace({
             <label className="edu-class-filter">
               Turma
               <select
+                aria-label="Turma"
                 value={selectedClass?.classroomId || ''}
                 disabled={pending || !membership.classrooms.length}
                 onChange={(e) => onClassroom(e.target.value)}
@@ -135,17 +125,17 @@ export function StudentWorkspace({
               </select>
             </label>
           </aside>
-          <div className="edu-content">
+          <div className={"edu-content" + (showingWork ? " edu-content--detail" : "")}>
             <header className="edu-heading">
               <div>
                 <p className="kicker">{selectedClass?.name || 'Suas turmas'}</p>
-                <h2>
-                  {view === 'home'
+                <h1>
+                  {showingWork ? selected?.title : view === 'home'
                     ? 'Continue construindo.'
                     : view === 'classes'
                       ? 'Minhas turmas'
                       : 'Atividades'}
-                </h2>
+                </h1>
               </div>
             </header>
             {view === 'home' && (
@@ -156,7 +146,13 @@ export function StudentWorkspace({
                 onOpen={() => setView('activities')}
               />
             )}
-            {view === 'classes' ? (
+            {showingWork ? <>
+              <button className="button quiet" onClick={() => {
+                if (!window.dispatchEvent(new Event('devleague-before-navigation', { cancelable: true }))) return;
+                onAssignment('');
+              }}>← Voltar às atividades</button>
+              {children}
+            </> : view === 'classes' ? (
               <div className="edu-class-list">
                 {membership.classrooms.map((c) => (
                   <section key={c.classroomId}>
@@ -197,6 +193,7 @@ export function StudentWorkspace({
                             a.assignmentId === selectedId ? 'true' : undefined
                           }
                           onClick={() => {
+                            if (!window.dispatchEvent(new Event('devleague-before-navigation', { cancelable: true }))) return;
                             onAssignment(a.assignmentId);
                             setView('activities');
                           }}
@@ -228,7 +225,6 @@ export function StudentWorkspace({
                     uma publicação.
                   </p>
                 )}
-                {view === 'activities' && children}
               </>
             )}
             <details>

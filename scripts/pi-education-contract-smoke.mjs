@@ -142,10 +142,11 @@ try {
       await expect(
         page.getByRole('heading', { name: 'Atividades', exact: true })
       ).toBeVisible();
+      await page.getByRole('button', { name: /Exercício do contrato/ }).click();
       await expect(
         page.getByLabel('Código da solução', { exact: true })
       ).toBeVisible();
-      await page.getByRole('link', { name: 'Início', exact: true }).click();
+      await page.getByRole('navigation', { name: 'Navegação de Education', exact: true }).getByRole('link', { name: 'Início', exact: true }).click();
       await expect(
         page.getByRole('heading', { name: 'Continue construindo.' })
       ).toBeVisible();

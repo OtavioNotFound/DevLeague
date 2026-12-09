@@ -13,7 +13,7 @@ import {
 } from './standard.jsx';
 import { SignIn } from './education-connected.jsx';
 import { AccountSetup } from './account-setup.jsx';
-import { getAuthClient } from './session.js';
+import { useAppSession } from './app-session.jsx';
 import { ApiError } from './education-api.js';
 import {
   createPracticeApi,
@@ -174,6 +174,8 @@ function ConnectedBody({ path, navigate, auth, owner }) {
       createPracticeApi({
         baseUrl: import.meta.env.VITE_API_BASE_URL || '/api/v1',
         getToken: async () => {
+          // Keep an offline save failure distinct from an expired account session.
+          if (!navigator.onLine) throw new TypeError('Offline');
           const { data, error } = await auth.auth.getSession();
           if (error || data.session?.user.id !== owner)
             throw new ApiError(401, 'UNAUTHORIZED');
@@ -334,64 +336,9 @@ function ConnectedBody({ path, navigate, auth, owner }) {
   ) : null;
 }
 function ConnectedStandard({ path, navigate }) {
-  const [auth] = useState(getAuthClient);
-  const [session, setSession] = useState(null),
-    [loading, setLoading] = useState(true),
-    [error, setError] = useState('');
-  useEffect(() => {
-    if (!auth) {
-      setLoading(false);
-      return;
-    }
-    let active = true,
-      eventReceived = false;
-    const { data } = auth.auth.onAuthStateChange((_event, next) => {
-      if (active) {
-        eventReceived = true;
-        setSession(next);
-        setLoading(false);
-      }
-    });
-    auth.auth
-      .getSession()
-      .then(({ data, error }) => {
-        if (active && !eventReceived) {
-          if (error)
-            setError('Não foi possível recuperar a sessão. Entre novamente.');
-          setSession(data.session);
-          setLoading(false);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setError('Não foi possível acessar a sessão. Recarregue a página.');
-          setLoading(false);
-        }
-      });
-    return () => {
-      active = false;
-      data.subscription.unsubscribe();
-    };
-  }, [auth]);
+  const { auth, session, loading, error: sessionError } = useAppSession();
   return (
     <div className="standard">
-      <nav className="standard-nav" aria-label="Prática individual">
-        <a
-          href="/dashboard"
-          onClick={navigate}
-          aria-current={path === '/dashboard' ? 'page' : undefined}
-        >
-          Visão geral
-        </a>
-        <a
-          href="/practice"
-          onClick={navigate}
-          aria-current={path.startsWith('/practice') ? 'page' : undefined}
-        >
-          Desafios
-        </a>
-        <span>Standard</span>
-      </nav>
       <aside className="standard-notice">
         <strong>Prática na sua conta</strong>
         <span>
@@ -406,7 +353,7 @@ function ConnectedStandard({ path, navigate }) {
           verificada e PostgreSQL descartável. Não é o Supabase hospedado.
         </p>
       )}
-      {error && <p role="alert">{error}</p>}
+      {sessionError && <p role="alert">{sessionError}</p>}
       {loading ? (
         <p role="status">Verificando sessão…</p>
       ) : !auth ? (
@@ -425,23 +372,6 @@ function ConnectedStandard({ path, navigate }) {
         />
       ) : (
         <>
-          <div className="standard-account">
-            <span>Conta: {session.user.email}</span>
-            <button
-              className="button quiet"
-              onClick={async () => {
-                if (!allowStandardNavigation()) return;
-                setError('');
-                const { error } = await auth.auth.signOut({ scope: 'local' });
-                if (error)
-                  setError(
-                    'Não foi possível sair. Confira a conexão e tente novamente.'
-                  );
-              }}
-            >
-              Sair da conta
-            </button>
-          </div>
           <AccountSetup key={session.user.id} auth={auth} user={session.user}>
             <ConnectedBody
               key={session.user.id}
@@ -472,7 +402,8 @@ export function Standard({ path, navigate }) {
         )
       );
     window.addEventListener('popstate', restore);
-    return () => window.removeEventListener('popstate', restore);
+    window.addEventListener('devleague-location-change', restore);
+    return () => { window.removeEventListener('popstate', restore); window.removeEventListener('devleague-location-change', restore); };
   }, []);
   return (
     <>

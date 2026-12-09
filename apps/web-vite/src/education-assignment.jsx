@@ -1,5 +1,6 @@
-﻿import React, { useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { CodeEditor } from './code-editor.jsx';
+import { useUnsavedWork } from './use-unsaved-work.js';
 function localDateTime(value) {
   if (!value) return '';
   const date = new Date(value);
@@ -178,6 +179,8 @@ export function AssignmentForm({
     ),
     [error, setError] = useState('');
   const [step, setStep] = useState(0);
+  const [unsaved, setUnsaved] = useState(false);
+  useUnsavedWork(unsaved);
   const [milestones, setMilestones] = useState(() =>
     (initial.configuration?.milestones || []).map((m) => ({
       ...m,
@@ -222,7 +225,7 @@ export function AssignmentForm({
       className={`connected-form ${guided ? 'teacher-author-form' : ''}`}
       ref={formRef}
       noValidate={guided}
-      onInput={onDirty}
+      onInput={() => { setUnsaved(true); onDirty?.(); }}
       onSubmit={async (e) => {
         e.preventDefault();
         if (guided && step < 2) {
@@ -295,8 +298,10 @@ export function AssignmentForm({
               instructions: v.instructions,
               configuration
             })
-          )
+          ) {
+            setUnsaved(false);
             form.reset();
+          }
         } catch (err) {
           setError(err.message);
         }
@@ -643,6 +648,18 @@ export function StudentWork({
         deliverables: repo.deliverables || ''
       })
     : body;
+  const signature = JSON.stringify([payload, milestones]);
+  const [acknowledged, setAcknowledged] = useState(signature);
+  const [saving, setSaving] = useState(false);
+  const [workNotice, setWorkNotice] = useState('');
+  useUnsavedWork(signature !== acknowledged);
+  async function saveDraft() {
+    setSaving(true); setWorkNotice('');
+    try {
+      const ok = await onDraft(payload, milestones);
+      if (ok !== false) { setAcknowledged(signature); setWorkNotice(inMemory ? 'Rascunho salvo nesta demonstração.' : 'Rascunho confirmado pelo servidor.'); }
+    } finally { setSaving(false); }
+  }
   return (
     <div className="student-work">
       <section className="student-work-brief">
@@ -650,6 +667,7 @@ export function StudentWork({
         <p className="instruction-text">{detail.assignment.instructions}</p>
       </section>
       <section className="student-work-solution">
+        {workNotice && <p role="status" className="edu-notice">{workNotice}</p>}
         {project && (
           <section>
             <h4>Progresso declarado pelo aluno</h4>
@@ -707,9 +725,11 @@ export function StudentWork({
           </section>
         ) : (
           <form
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              onSubmit(payload);
+              setWorkNotice('');
+              const ok = await onSubmit(payload);
+              if (ok !== false) setAcknowledged(signature);
             }}
           >
             {project ? (
@@ -750,8 +770,8 @@ export function StudentWork({
               <button
                 type="button"
                 className="button secondary"
-                disabled={pending}
-                onClick={() => onDraft(payload, milestones)}
+                disabled={pending || saving}
+                onClick={saveDraft}
               >
                 Salvar rascunho e progresso
               </button>
@@ -772,7 +792,7 @@ export function StudentWork({
           <button
             className="button secondary"
             disabled={pending}
-            onClick={() => onDraft(payload, milestones)}
+            onClick={saveDraft}
           >
             Salvar progresso declarado
           </button>

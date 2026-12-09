@@ -1,0 +1,134 @@
+/* Shared application frame. Original DevLeague tokens and local Switzer only. */
+.application-shell { display:grid; grid-template-columns:232px minmax(0,1fr); min-height:100dvh; }
+.app-sidebar { position:sticky; top:0; height:100dvh; overflow-y:auto; padding:30px 18px 22px; border-right:1px solid var(--line); background:#101010; display:flex; flex-direction:column; gap:5px; }
+.app-sidebar .brand { margin:0 10px 42px; font-size:1.15rem; gap:9px; }
+.app-sidebar .brand-symbol { width:27px; height:27px; }
+.app-nav-caption { color:var(--muted-2); text-transform:uppercase; font-size:.66rem; letter-spacing:.12em; margin:16px 13px 12px; }
+.app-sidebar nav { display:grid; gap:5px; }
+.app-sidebar nav a { display:flex; align-items:center; gap:12px; padding:12px 14px; min-height:46px; border-radius:9px; color:var(--muted); text-decoration:none; font-size:.875rem; position:relative; }
+.app-sidebar nav a:hover { background:#1a1a1a; color:var(--text); }
+.app-sidebar nav a[aria-current='page'] { background:#252021; color:var(--text); }
+.app-sidebar nav a[aria-current='page']::before { content:''; position:absolute; left:0; height:18px; width:3px; border-radius:3px; background:var(--accent); }
+.app-context-nav { margin-top:16px; padding-top:10px; border-top:1px solid var(--line); }
+.app-context-nav[hidden] { display:none; }
+.app-context-nav nav a { padding-left:16px; font-size:.8125rem; justify-content:space-between; }
+.app-future { margin:32px 10px 20px; color:var(--muted-2); font-size:.75rem; }
+.app-future summary { min-height:44px; padding:8px 0; cursor:pointer; }
+.app-future summary span { display:block; font-size:.65rem; margin-top:6px; }
+.app-future p { margin:10px 0; line-height:1.6; }
+.app-future a { min-height:44px; display:flex; justify-content:space-between; align-items:center; text-decoration:none; gap:8px; }
+.app-future a span { font-size:.65rem; }
+.app-sidebar-footer { margin-top:auto; padding:20px 12px 0; border-top:1px solid var(--line); font-size:.7rem; color:var(--muted); }
+.app-sidebar-footer p { margin-top:9px; color:var(--muted-2); }
+.app-status-dot { display:inline-block; flex-shrink:0; width:6px; height:6px; margin-right:5px; background:var(--success); border-radius:50%; }
+.app-body { min-width:0; }
+.app-header { min-height:82px; padding:18px 40px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.app-breadcrumb { display:flex; gap:12px; font-size:.8125rem; align-items:center; color:var(--muted-2); }
+.app-breadcrumb a { text-decoration:none; }
+.app-breadcrumb [aria-current] { color:var(--text); }
+.application-shell .app-header .app-menu-toggle { display:none; }
+.application-shell .button.primary { background:var(--accent); color:white; border-color:var(--accent); }
+.application-shell .button.primary:hover { background:#cb1931; }
+.application-shell .app-account { padding:0; border:0; margin:0; }
+.application-shell .app-account > summary { padding:0; }
+.app-account { position:relative; font-size:.8125rem; }
+.app-account > summary { display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; list-style:none; }
+.app-account > summary::-webkit-details-marker { display:none; }
+.app-avatar { display:grid; place-items:center; width:30px; height:30px; background:var(--surface-2); border:1px solid var(--line-strong); border-radius:50%; font-size:.7rem; }
+.app-account-panel { position:absolute; top:calc(100% + 14px); right:0; width:min(320px,calc(100vw - 32px)); z-index:30; padding:24px; display:grid; gap:14px; background:var(--surface); border:1px solid var(--line-strong); border-radius:12px; box-shadow:0 16px 50px #0009; line-height:1.6; overflow-wrap:anywhere; }
+.app-environment { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:12px 40px; font-size:.7rem; color:var(--muted-2); border-bottom:1px solid var(--line); }
+.app-environment strong { color:var(--muted); font-weight:500; }
+.app-environment--preview .app-status-dot { background:var(--warning); }
+.app-content { padding:36px 40px 64px; max-width:1600px; margin-inline:auto; min-width:0; }
+.app-content:focus { outline:none; }
+.app-content > .workspace-bar { margin:0 0 24px; padding:0; justify-content:flex-start; }
+.app-content > .workspace-bar .button { font-size:.75rem; min-height:36px; padding:8px 14px; }
+.app-content .standard-nav { display:none; }
+.app-content .standard-account { display:none; }
+.app-content .standard-notice { margin:0 0 28px; padding:0 0 18px; border-bottom:1px solid var(--line); font-size:.75rem; gap:16px; }
+.app-content .standard-intro { margin-bottom:28px; gap:24px; }
+.app-content .standard-intro h1 { font-size:clamp(2rem,3.3vw,3rem); }
+.app-content .standard-intro p { font-size:.9375rem; }
+.app-content .standard-next { padding:30px; gap:32px; margin-bottom:38px; border-radius:12px; }
+.app-content .standard-next-aside { padding-left:28px; }
+.app-content .standard-next-aside > span { font-size:3rem; }
+.app-content .standard-section-heading h2, .app-content .standard-saved h2 { font-size:1.35rem; }
+.app-content .standard-row-meta > span:first-child { padding:4px 10px; border:1px solid var(--line-strong); border-radius:20px; font-size:.7rem; white-space:nowrap; }
+.app-content .standard-filters { gap:16px; }
+.app-content .standard-workspace { gap:28px; }
+.app-content .standard-editor { min-width:0; }
+.app-content .standard-save { scroll-margin-top:24px; }
+.app-content .code-input > label { font-size:.8125rem; font-weight:500; }
+.app-content .code-input > p { font-size:.75rem; line-height:1.6; }
+.app-content .code-input > .button { font-size:.75rem; }
+.app-content .education-intro { margin:0 0 24px; }
+.app-content .education-intro .preview-note { display:none; }
+.app-content .edu-layout, .app-content .teacher-shell { display:block; min-height:0; }
+.app-content .edu-sidebar { display:flex; flex-direction:row; align-items:center; gap:20px; padding:18px 0; border-right:0; border-bottom:1px solid var(--line); }
+.app-content .edu-sidebar > .kicker, .app-content .edu-person, .app-content .edu-sidebar-note { display:none; }
+.app-content .edu-sidebar .edu-class-filter { margin:0; min-width:0; max-width:420px; flex:1; }
+.app-content .edu-content { padding:28px 0 0; }
+.app-content .edu-product { border-top:0; }
+.app-content .edu-demo-bar { padding:0 0 18px; }
+.app-content .edu-heading h1 { font-size:clamp(1.8rem,2.8vw,2.5rem); }
+.app-content .edu-heading .button.primary { background:var(--accent); color:white; border-color:var(--accent); }
+.app-content .edu-focus { padding-block:26px; }
+.app-content .teacher-sidebar { padding:18px 0; border-right:0; border-bottom:1px solid var(--line); }
+.app-content .teacher-sidebar-heading, .app-content .teacher-sidebar-note { display:none; }
+.app-content .teacher-sidebar-section { display:grid; grid-template-columns:minmax(160px,1fr) minmax(160px,1fr); gap:16px; margin:0; padding:0; border:0; }
+.app-content .teacher-sidebar-section label { display:grid; gap:8px; }
+.app-content .teacher-sidebar-section h2 { margin:0; }
+.app-content .teacher-classrooms { display:flex; flex-wrap:wrap; gap:8px; margin:0; }
+.app-content .teacher-classrooms button { padding:8px 12px; }
+.app-content .teacher-class-mark { display:none; }
+.app-content .teacher-new-class { grid-column:1 / -1; }
+.app-content .teacher-new-class { margin:0; padding:0; border:0; }
+.app-content .teacher-new-class summary { padding:10px 0; min-height:44px; font-size:.8rem; }
+.app-content .teacher-new-class form { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; max-width:600px; gap:12px; }
+.app-content .teacher-main { padding:24px 0 0; }
+.app-content .teacher-toolbar { justify-content:flex-end; min-height:0; padding:0 0 16px; }
+.app-content .teacher-toolbar > div:first-child { display:none; }
+.app-content .teacher-context { padding:0; }
+.app-content .teacher-page-heading { padding-top:20px; }
+.app-content .teacher-page-heading :is(h1,h2) { font-size:2rem; }
+.app-content .edu-product > .workspace-bar { justify-content:flex-end; padding:0 0 16px; margin:0; }
+.app-content .edu-content--detail .assignment-detail > h3 { display:none; }
+.app-content .edu-content--detail .assignment-detail { margin-top:24px; }
+.app-content .teacher-content-grid { grid-template-columns:1fr; }
+.app-content :is(.edu-notice,.connected-error):empty { display:none; }
+.home-heading { margin:12px 0 36px; }
+.home-heading .kicker { margin-bottom:16px; }
+.home-heading h1 { font-size:clamp(2rem,4vw,3.4rem); line-height:1.08; margin-bottom:18px; }
+.home-heading .lead { font-size:1rem; line-height:1.75; color:var(--muted); }
+.home-primary-grid { display:grid; grid-template-columns:1.15fr 1fr; border-block:1px solid var(--line-strong); }
+.home-primary-grid > section { padding:30px 28px 26px 0; min-width:0; }
+.home-primary-grid > section + section { border-left:1px solid var(--line); padding-left:32px; padding-right:0; }
+.home-primary-grid .kicker { display:flex; align-items:center; gap:16px; margin-bottom:28px; color:var(--muted-2); }
+.home-primary-grid .kicker span { color:var(--muted); }
+.home-primary-grid h2 { font-size:clamp(1.6rem,2.3vw,2.1rem); margin-bottom:24px; }
+.home-problem-title { font-size:1rem; line-height:1.5; margin-bottom:8px; }
+.home-primary-grid .muted { line-height:1.7; font-size:.85rem; min-height:48px; }
+.home-primary-grid .button { margin-top:24px; }
+.home-footnote { margin-top:24px; color:var(--muted-2); font-size:.7rem; line-height:1.7; }
+.home-secondary-grid { display:grid; grid-template-columns:1fr 1fr; gap:44px; margin-top:40px; }
+.home-section-title { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; padding-bottom:20px; border-bottom:1px solid var(--line); }
+.home-section-title h2 { font-size:1.2rem; }
+.home-section-title a { font-size:.75rem; color:var(--muted); text-decoration:none; }
+.home-empty { color:var(--muted-2); padding:24px 0; font-size:.85rem; line-height:1.9; }
+.home-scope { margin-top:16px; font-size:.7rem; color:var(--muted-2); }
+.home-work-list { padding:0; margin:8px 0 0; list-style:none; }
+.home-work-list li { border-bottom:1px solid var(--line); }
+.home-work-list a { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 0; text-decoration:none; }
+.home-work-list a:hover strong { text-decoration:underline; text-underline-offset:4px; }
+.home-work-list strong { display:block; font-size:.875rem; font-weight:500; line-height:1.5; }
+.home-work-list small { display:block; margin-top:7px; font-size:.7rem; color:var(--muted-2); line-height:1.6; }
+.home-data-note { margin-top:36px; padding-top:20px; border-top:1px solid var(--line); font-size:.7rem; color:var(--muted-2); line-height:1.8; max-width:95ch; }
+.home-recovery { line-height:1.8; font-size:.875rem; }
+@media(min-width:1600px) { .app-content { padding-inline:64px; } }
+@media(max-width:1100px) { .application-shell { grid-template-columns:204px minmax(0,1fr); } .app-header,.app-environment { padding-inline:26px; } .app-content { padding:28px 26px 48px; } .app-sidebar { padding-inline:12px; } .app-content .standard-intro { grid-template-columns:1fr; gap:16px; } .app-content .standard-next { grid-template-columns:1fr; } .app-content .standard-next-aside { display:none; } .home-primary-grid { grid-template-columns:1fr 1fr; } .home-primary-grid > section + section { padding-left:24px; } .home-secondary-grid { gap:28px; } }
+@media(max-width:900px) { .application-shell { display:block; } .app-sidebar { display:none; position:relative; height:auto; border-right:0; border-bottom:1px solid var(--line-strong); padding:20px 24px; } .application-shell--open .app-sidebar { display:flex; } .app-sidebar .brand { margin-bottom:10px; } .app-sidebar-footer { display:none; } .app-future { margin-block:12px; } .app-header { padding:12px 24px; min-height:68px; } .app-menu-toggle { display:inline-flex; gap:12px; font-size:.8125rem; padding:8px 10px; } .app-header .app-breadcrumb { margin-right:auto; } .app-breadcrumb a,.app-breadcrumb > span:first-of-type { display:none; } .app-environment { padding:10px 24px; } .app-content { padding:26px 24px 48px; } }
+@media(max-width:600px) { .app-header { gap:8px; padding:10px 16px; } .app-account summary { gap:6px; } .app-account summary > span:nth-child(2) { font-size:.75rem; } .app-breadcrumb { font-size:.75rem; } .app-content { padding:24px 16px 40px; } .app-environment { padding:10px 16px; font-size:.65rem; line-height:1.6; } .app-environment > span:last-child { flex-basis:100%; } .home-heading { margin-top:0; margin-bottom:28px; } .home-heading h1 { font-size:2.2rem; max-width:13ch; } .home-desktop-break { display:none; } .home-primary-grid,.home-secondary-grid { grid-template-columns:1fr; } .home-primary-grid > section { padding:26px 0; } .home-primary-grid > section + section { padding:26px 0; border-left:0; border-top:1px solid var(--line); } .home-primary-grid .kicker { margin-bottom:20px; } .home-primary-grid h2 { font-size:1.8rem; } .home-secondary-grid { margin-top:30px; gap:28px; } .home-heading .lead { font-size:.9375rem; } .app-content .standard-notice { display:block; margin-bottom:22px; } .app-content .standard-notice strong { display:block; margin-bottom:8px; } .app-content .standard-next { padding:22px; } .app-content .edu-heading { align-items:flex-start; flex-direction:column; gap:16px; } .app-content .edu-demo-bar { flex-direction:column; align-items:flex-start; gap:10px; } .app-content .edu-sidebar { align-items:stretch; flex-direction:column; } .app-content .teacher-sidebar-section { grid-template-columns:1fr; } .app-content .teacher-new-class form { grid-template-columns:1fr; } .app-content .teacher-page-heading { flex-direction:column; align-items:flex-start; gap:18px; } .app-content :is(input,select,textarea) { font-size:16px; } .app-content .standard-mobile-tabs { top:0; } }
+@media(max-width:900px) { .application-shell .app-header .app-menu-toggle { display:inline-flex; } }
+@media(max-width:900px) { .application-shell .app-breadcrumb a { display:inline; color:var(--text); font-weight:500; } .application-shell .app-breadcrumb [aria-current] { display:none; } }
+@media(max-width:360px) { .application-shell .app-account summary > span:nth-child(2) { display:none; } }
+@media(prefers-reduced-motion:reduce) { .application-shell *, .application-shell *::before, .application-shell *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
