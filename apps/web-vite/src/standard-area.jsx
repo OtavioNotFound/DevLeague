@@ -20,7 +20,7 @@ import {
   practiceError,
   practiceProblem
 } from './practice-api.js';
-import { createDraftSession } from './practice-session.js';
+import { createPracticeWorkspace } from './practice-workspace.js';
 
 export function allowStandardNavigation() {
   return window.dispatchEvent(
@@ -30,6 +30,17 @@ export function allowStandardNavigation() {
 function useDraftGuard(dirty) {
   useEffect(() => {
     const guard = (event) => {
+      const destination = event.detail?.destination;
+      if (destination) {
+        const url = new URL(destination, location.origin);
+        if (
+          (url.pathname === '/dashboard' ||
+            url.pathname === '/practice' ||
+            url.pathname.startsWith('/practice/')) &&
+          url.searchParams.get('mode') !== 'preview'
+        )
+          return;
+      }
       if (
         dirty &&
         !window.confirm(
@@ -39,11 +50,20 @@ function useDraftGuard(dirty) {
         event.preventDefault();
     };
     window.addEventListener('devleague-before-navigation', guard);
-    return () =>
+    const beforeUnload = (event) => {
+      if (dirty) {
+        event.preventDefault();
+        event.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', beforeUnload);
+    return () => {
       window.removeEventListener('devleague-before-navigation', guard);
+      window.removeEventListener('beforeunload', beforeUnload);
+    };
   }, [dirty]);
 }
-function ServerWorkspace({ problem, api, navigate }) {
+function ServerWorkspace({ problem, workspace, navigate }) {
   const [language, setLanguage] = useState(() => {
     const desired = new URLSearchParams(location.search).get('language');
     return problem.languages.includes(desired)
@@ -57,10 +77,9 @@ function ServerWorkspace({ problem, api, navigate }) {
       key={language}
       problem={problem}
       language={language}
-      api={api}
+      workspace={workspace}
       navigate={navigate}
       changeLanguage={(next) => {
-        if (!allowStandardNavigation()) return;
         const url = new URL(location.href);
         url.searchParams.set('language', next);
         history.replaceState(history.state, '', url);
@@ -69,22 +88,22 @@ function ServerWorkspace({ problem, api, navigate }) {
     />
   );
 }
-function RemoteEditor({ problem, language, api, navigate, changeLanguage }) {
+function RemoteEditor({
+  problem,
+  language,
+  workspace,
+  navigate,
+  changeLanguage
+}) {
   const session = useMemo(
-    () =>
-      createDraftSession({
-        api,
-        version: problem.versionId,
-        language,
-        starter: problem.starterCode[language] ?? ''
-      }),
-    [api, problem, language]
+    () => workspace.open(problem, language),
+    [workspace, problem, language]
   );
   const draft = useSyncExternalStore(session.subscribe, session.getSnapshot);
   const [online, setOnline] = useState(navigator.onLine);
   useEffect(() => {
-    session.load();
-    return session.dispose;
+    const current = session.getSnapshot();
+    if (!current.dirty && !current.saving) session.load();
   }, [session]);
   useEffect(() => {
     const update = () => setOnline(navigator.onLine);
@@ -95,7 +114,6 @@ function RemoteEditor({ problem, language, api, navigate, changeLanguage }) {
       window.removeEventListener('offline', update);
     };
   }, []);
-  useDraftGuard(draft.dirty || draft.saving);
   const status = !online
     ? 'Offline. Seu texto permanece nesta tela; tente salvar quando a conexão voltar.'
     : draft.loading
@@ -103,9 +121,9 @@ function RemoteEditor({ problem, language, api, navigate, changeLanguage }) {
       : draft.saving
         ? 'Salvando na sua conta…'
         : draft.dirty
-          ? 'Alterações ainda não salvas na sua conta.'
+          ? 'Alterações não sincronizadas. Seu texto fica nesta sessão até você salvar.'
           : draft.savedAt
-            ? 'Rascunho salvo na sua conta.'
+            ? `Rascunho salvo na sua conta. Última sincronização: ${new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(draft.savedAt))}.`
             : 'Código inicial. Nenhum rascunho salvo na conta.';
   return (
     <Workspace
@@ -114,6 +132,17 @@ function RemoteEditor({ problem, language, api, navigate, changeLanguage }) {
       remote={{
         draft,
         status,
+        syncState: !online
+          ? 'offline'
+          : draft.error
+            ? 'error'
+            : draft.saving
+              ? 'saving'
+              : draft.dirty
+                ? 'pending'
+                : draft.savedAt
+                  ? 'saved'
+                  : 'initial',
         languages: problem.languages,
         edit: session.edit,
         save: session.save,
@@ -156,6 +185,13 @@ function ConnectedBody({ path, navigate, auth, owner }) {
   const [data, setData] = useState(null),
     [error, setError] = useState(''),
     [attempt, retry] = useState(0);
+  const workspace = useMemo(() => createPracticeWorkspace(api), [api]);
+  const pending = useSyncExternalStore(
+    workspace.subscribe,
+    workspace.hasPending
+  );
+  useDraftGuard(pending);
+  useEffect(() => () => workspace.dispose(), [workspace]);
   useEffect(() => {
     let active = true;
     setData(null);
@@ -165,7 +201,10 @@ function ConnectedBody({ path, navigate, auth, owner }) {
       : null;
     Promise.all([
       api.catalog(),
-      api.drafts(),
+      api.drafts().then(
+        (items) => ({ items, error: '' }),
+        (error) => ({ items: [], error: practiceError(error) })
+      ),
       id ? api.problem(id) : Promise.resolve(null)
     ])
       .then(([catalog, drafts, problem]) => {
@@ -195,9 +234,35 @@ function ConnectedBody({ path, navigate, auth, owner }) {
       </section>
     );
   if (!data)
-    return <p role="status">Carregando catálogo e rascunhos da conta…</p>;
+    return (
+      <section className="standard-loading" role="status" aria-live="polite">
+        <p>Carregando catálogo e rascunhos da conta…</p>
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+      </section>
+    );
   const collection = data.catalog.map(practiceProblem);
-  const drafts = data.drafts
+  const metadata = new Map(
+    data.drafts.items.map((draft) => [
+      `${draft.problemVersionId}:${draft.language}`,
+      draft
+    ])
+  );
+  workspace.entries().forEach((draft) => {
+    const existing = metadata.get(
+      `${draft.problemVersionId}:${draft.language}`
+    );
+    if (
+      draft.dirty ||
+      (draft.savedAt && (!existing || draft.savedAt >= existing.updatedAt))
+    )
+      metadata.set(`${draft.problemVersionId}:${draft.language}`, {
+        ...draft,
+        updatedAt: draft.savedAt
+      });
+  });
+  const drafts = [...metadata.values()]
     .map((draft) => ({
       ...draft,
       challenge: (() => {
@@ -211,9 +276,16 @@ function ConnectedBody({ path, navigate, auth, owner }) {
       savedAt: draft.updatedAt
     }))
     .filter((draft) => draft.challenge)
-    .sort((a, b) => b.savedAt.localeCompare(a.savedAt));
+    .sort((a, b) =>
+      ((b.dirty ? b.touchedAt : b.savedAt) ?? '').localeCompare(
+        (a.dirty ? a.touchedAt : a.savedAt) ?? ''
+      )
+    );
   const repository = {
     connected: true,
+    available: !data.drafts.error,
+    error: data.drafts.error,
+    retry: () => retry((value) => value + 1),
     list: () => drafts,
     read: (challenge) =>
       drafts.find(
@@ -256,7 +328,7 @@ function ConnectedBody({ path, navigate, auth, owner }) {
     <ServerWorkspace
       key={data.problem.versionId}
       problem={data.problem}
-      api={api}
+      workspace={workspace}
       navigate={navigate}
     />
   ) : null;

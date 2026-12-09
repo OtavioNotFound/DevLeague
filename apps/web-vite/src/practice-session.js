@@ -24,7 +24,11 @@ export function createDraftSession({ api, version, language, starter }) {
   };
   const edit = (code) => {
     edits++;
-    update({ code, dirty: code !== state.baseline });
+    update({
+      code,
+      dirty: code !== state.baseline,
+      touchedAt: new Date().toISOString()
+    });
   };
   async function load() {
     const ticket = ++generation,

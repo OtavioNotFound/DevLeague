@@ -177,3 +177,7 @@ O Vite oferece `/dashboard`, `/practice` e `/practice/:problemId` conectados ao
 catálogo autenticado e a rascunhos privados por conta, versão e linguagem.
 `/dashboard?mode=preview` mantém a demonstração local separada, sem importação
 automática de código. Consulte [contratos, migration e validação local](docs/52_STANDARD_SYNCHRONIZED_DRAFTS.md).
+
+A retomada de 09/12/2026 concluiu o [aceite Standard e a regressão Education hospedados](docs/55_STANDARD_HOSTED_ACCEPTANCE.md).
+Os [refinamentos seguintes de prática](docs/56_STANDARD_PRACTICE_REFINEMENTS.md) foram
+validados localmente contra a API real; exigem um novo Preview para publicação.

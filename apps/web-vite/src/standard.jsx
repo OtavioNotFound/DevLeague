@@ -49,14 +49,27 @@ export function ChallengeList({
               </div>
               <div className="standard-row-meta">
                 <span>{challenge.difficulty}</span>
-                {(draft.savedAt || draft.dirty) && (
-                  <span className="standard-draft">
+                {(draft.savedAt || draft.dirty || repository.connected) && (
+                  <span
+                    className={
+                      draft.savedAt || draft.dirty
+                        ? 'standard-draft'
+                        : 'standard-caption'
+                    }
+                  >
                     {draft.dirty
                       ? 'Rascunho nesta sessão'
-                      : repository.connected
-                        ? 'Rascunho na conta'
-                        : 'Rascunho local'}
+                      : repository.available === false
+                        ? 'Rascunhos indisponíveis'
+                        : !draft.savedAt
+                          ? 'Sem rascunho'
+                          : repository.connected
+                            ? 'Rascunho na conta'
+                            : 'Rascunho local'}
                   </span>
+                )}
+                {repository.connected && draft.language && (
+                  <span>{draft.language}</span>
                 )}
                 <span aria-hidden="true">↗</span>
               </div>
@@ -75,6 +88,10 @@ export function Dashboard({
   const [, refresh] = useState(0);
   const drafts = repository.list();
   const last = drafts[0];
+  const fresh = collection.filter((challenge) => {
+    const draft = repository.read(challenge);
+    return !draft.savedAt && !draft.dirty;
+  });
   return (
     <>
       <header className="standard-intro">
@@ -105,9 +122,11 @@ export function Dashboard({
                 : repository.connected
                   ? 'Seu rascunho está salvo na sua conta. Continue em qualquer navegador.'
                   : 'Seu rascunho está salvo neste navegador. A próxima ideia pode começar daqui.'
-              : repository.connected
-                ? 'Abra um desafio publicado, leia os exemplos e escreva sua solução. Salve para continuar em qualquer navegador.'
-                : 'Uma função, dois números e um ponto de partida. Abra o enunciado e experimente escrever sua solução.'}
+              : repository.available === false
+                ? 'O catálogo está disponível. Atualize seus rascunhos para conferir de onde continuar.'
+                : repository.connected
+                  ? 'Abra um desafio publicado, leia os exemplos e escreva sua solução. Salve para continuar em qualquer navegador.'
+                  : 'Uma função, dois números e um ponto de partida. Abra o enunciado e experimente escrever sua solução.'}
           </p>
           <PracticeLink
             primary
@@ -127,19 +146,49 @@ export function Dashboard({
           <p>Sem execução ou avaliação automática neste incremento.</p>
         </div>
       </section>
+      {repository.error && (
+        <section
+          className="standard-recovery"
+          aria-label="Recuperação dos rascunhos"
+        >
+          <p role="alert">
+            Não foi possível consultar seus rascunhos. {repository.error}
+          </p>
+          <button className="button secondary" onClick={repository.retry}>
+            Atualizar rascunhos
+          </button>
+        </section>
+      )}
       <div className="standard-section-heading">
-        <h2>Explore novos problemas</h2>
+        <h2>
+          {fresh.length && repository.available !== false
+            ? 'Explore novos problemas'
+            : 'Explore o catálogo'}
+        </h2>
         <a href={standardHref('/practice')} onClick={navigate}>
           Ver os {collection.length} desafios
         </a>
       </div>
       <ChallengeList
-        items={collection.slice(0, 3)}
+        items={(fresh.length && repository.available !== false
+          ? fresh
+          : collection
+        ).slice(0, 3)}
         navigate={navigate}
         repository={repository}
       />
       <section className="standard-saved">
         <h2>Seus rascunhos</h2>
+        {repository.connected && drafts.length > 0 && (
+          <p>
+            {drafts.length} {drafts.length === 1 ? 'rascunho' : 'rascunhos'} em{' '}
+            {new Set(drafts.map((draft) => draft.challenge.id)).size}{' '}
+            {new Set(drafts.map((draft) => draft.challenge.id)).size === 1
+              ? 'desafio'
+              : 'desafios'}
+            . Salvar guarda seu texto; não indica conclusão.
+          </p>
+        )}
         {drafts.length ? (
           <>
             <ChallengeList
@@ -169,15 +218,17 @@ export function Dashboard({
           </>
         ) : (
           <p>
-            Ainda não há rascunhos. Ao salvar uma solução, você poderá retomá-la
-            aqui. Salvar não marca o desafio como resolvido.
+            {repository.available === false
+              ? 'Seus rascunhos não puderam ser consultados. Atualize os dados antes de concluir que não há texto salvo.'
+              : 'Ainda não há rascunhos. Ao salvar uma solução, você poderá retomá-la aqui. Salvar não marca o desafio como resolvido.'}
           </p>
         )}
       </section>
       {collection.some((challenge) => repository.read(challenge).error) && (
         <p role="status" className="standard-error">
-          Alguns rascunhos não puderam ser lidos ou apagados. Abra o desafio
-          para recuperar o texto ou tentar novamente.
+          {repository.connected
+            ? 'Há rascunhos com falha de sincronização nesta sessão. Abra o desafio para conferir seu texto e tentar novamente.'
+            : 'Alguns rascunhos não puderam ser lidos ou apagados. Abra o desafio para recuperar o texto ou tentar novamente.'}
         </p>
       )}
     </>
@@ -207,7 +258,16 @@ export function Catalog({
       `/practice${params.size ? `?${params}` : ''}`
     );
   }
-  const items = filterChallenges(filters, collection);
+  const items = filterChallenges(filters, collection).filter((challenge) => {
+    if (repository.available === false) return true;
+    const draft = repository.read(challenge);
+    const hasDraft = Boolean(draft.savedAt || draft.dirty);
+    return filters.draft === 'with'
+      ? hasDraft
+      : filters.draft === 'without'
+        ? !hasDraft
+        : true;
+  });
   const topics = [...new Set(collection.flatMap((item) => item.topics))];
   return (
     <>
@@ -257,10 +317,40 @@ export function Catalog({
             ))}
           </select>
         </label>
+        {repository.connected && (
+          <label>
+            Rascunhos
+            <select
+              aria-label="Rascunhos"
+              value={
+                repository.available === false ? '' : (filters.draft ?? '')
+              }
+              disabled={repository.available === false}
+              onChange={(event) =>
+                change({ ...filters, draft: event.target.value })
+              }
+            >
+              <option value="">Todos</option>
+              <option value="with">Com rascunho</option>
+              <option value="without">Sem rascunho</option>
+            </select>
+          </label>
+        )}
         <button className="button quiet" onClick={() => change({})}>
           Limpar filtros
         </button>
       </div>
+      {repository.error && (
+        <section className="standard-recovery">
+          <p role="alert">
+            Não foi possível consultar os rascunhos. A lista mostra os desafios
+            publicados.
+          </p>
+          <button className="button secondary" onClick={repository.retry}>
+            Atualizar rascunhos
+          </button>
+        </section>
+      )}
       <p className="standard-caption" role="status">
         {items.length} de {collection.length} desafios
       </p>
@@ -288,6 +378,8 @@ export function Workspace({ challenge, navigate, remote = null }) {
   );
   const draft = remote?.draft ?? localDraft;
   const [panel, setPanel] = useState('statement');
+  const editorHeading = React.useRef(null);
+  const statementHeading = React.useRef(null);
   useEffect(() => {
     const warn = (event) => {
       if (draft.dirty) {
@@ -324,21 +416,35 @@ export function Workspace({ challenge, navigate, remote = null }) {
         <button
           className="button secondary"
           aria-pressed={panel === 'statement'}
-          onClick={() => setPanel('statement')}
+          aria-controls="standard-statement"
+          onClick={() => {
+            setPanel('statement');
+            requestAnimationFrame(() => statementHeading.current?.focus());
+          }}
         >
           Enunciado
         </button>
         <button
           className="button secondary"
           aria-pressed={panel === 'editor'}
-          onClick={() => setPanel('editor')}
+          aria-controls="standard-editor"
+          onClick={() => {
+            setPanel('editor');
+            requestAnimationFrame(() => editorHeading.current?.focus());
+          }}
         >
           Editor
         </button>
       </div>
       <div className={`standard-workspace standard-panel-${panel}`}>
-        <section className="standard-statement" aria-label="Enunciado">
-          <h2>O problema</h2>
+        <section
+          id="standard-statement"
+          className="standard-statement"
+          aria-label="Enunciado"
+        >
+          <h2 ref={statementHeading} tabIndex={-1}>
+            O problema
+          </h2>
           <div className="standard-problem-text">{challenge.statement}</div>
           {challenge.constraints && (
             <>
@@ -367,9 +473,15 @@ export function Workspace({ challenge, navigate, remote = null }) {
             leitura; não são executados aqui.
           </p>
         </section>
-        <section className="standard-editor" aria-label="Solução">
+        <section
+          id="standard-editor"
+          className="standard-editor"
+          aria-label="Solução"
+        >
           <div className="standard-editor-heading">
-            <h2>Sua solução</h2>
+            <h2 ref={editorHeading} tabIndex={-1}>
+              Sua solução
+            </h2>
             <a href="#apos-editor">Pular editor</a>
           </div>
           {remote && (
@@ -411,7 +523,11 @@ export function Workspace({ challenge, navigate, remote = null }) {
             />
           )}
           <div id="apos-editor" className="standard-save">
-            <p role="status">
+            <p
+              role="status"
+              className={remote ? 'standard-sync' : undefined}
+              data-state={remote?.syncState}
+            >
               {remote
                 ? remote.status
                 : draft.dirty

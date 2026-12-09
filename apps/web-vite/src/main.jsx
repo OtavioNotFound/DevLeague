@@ -217,7 +217,10 @@ function App() {
       const nextIndex = history.state?.devleagueIndex;
       if (
         !window.dispatchEvent(
-          new Event('devleague-before-navigation', { cancelable: true })
+          new CustomEvent('devleague-before-navigation', {
+            cancelable: true,
+            detail: { destination: location.pathname + location.search }
+          })
         )
       ) {
         if (
@@ -272,7 +275,10 @@ function App() {
     if (location.pathname + location.search === nextUrl) return true;
     if (
       !window.dispatchEvent(
-        new Event('devleague-before-navigation', { cancelable: true })
+        new CustomEvent('devleague-before-navigation', {
+          cancelable: true,
+          detail: { destination: nextUrl }
+        })
       )
     )
       return false;

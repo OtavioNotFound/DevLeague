@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "frontend": "http://127.0.0.1:5174",
+  "backend": "real development Render/Supabase",
+  "notDeployed": true,
+  "checks": [
+    "Latest real saved draft resumes correct language; saved/untouched filters, URL and empty-state reset",
+    "Unsaved source survives internal navigation, dashboard, history and language switch; native refresh warning also protects hidden pending source",
+    "Actual network failure keeps pending source; explicit retry saves with understandable timestamp",
+    "Real Monaco preserves mobile panel edits, headings receive focus, sticky controls and 320/768/1440 do not overflow",
+    "Deliberately aborted metadata request keeps actual catalog available without claiming untouched; explicit retry recovers",
+    "Logout disposes unsaved account memory; next account cannot restore the prior account source"
+  ],
+  "errors": []
+}

@@ -197,17 +197,17 @@ try {
     pb.getByRole('status').filter({ hasText: 'Rascunho salvo na sua conta.' })
   ).toBeVisible();
   await solution(pb).fill('unsaved guard');
-  pb.once('dialog', (dialog) => dialog.dismiss());
-  await pb
-    .getByRole('link', { name: 'Voltar ao catálogo', exact: true })
-    .click();
+  await pb.getByRole('link', { name: 'Voltar ao catálogo', exact: true }).click();
+  await pb.locator(`.standard-list a[href^="/practice/${challenge.id}"]`).click();
   await expect(solution(pb)).toHaveValue('unsaved guard');
-  pb.once('dialog', (dialog) => dialog.dismiss());
   await pb.getByLabel('Linguagem', { exact: true }).selectOption('python');
+  await expect(solution(pb)).not.toHaveValue('unsaved guard');
+  await pb.getByLabel('Linguagem', { exact: true }).selectOption('javascript');
   await expect(solution(pb)).toHaveValue('unsaved guard');
-  pb.once('dialog', (dialog) => dialog.accept());
+  await solution(pb).fill('offline code');
+  await button(pb, 'Salvar rascunho').click();
+  await expect(pb.getByRole('status').filter({ hasText: 'Rascunho salvo na sua conta.' })).toBeVisible();
   await pb.getByLabel('Linguagem', { exact: true }).selectOption('python');
-  await expect(solution(pb)).not.toHaveValue('offline code');
   await solution(pb).fill('');
   await button(pb, 'Salvar rascunho').click();
   await expect(
@@ -218,7 +218,7 @@ try {
   await pb.getByLabel('Linguagem', { exact: true }).selectOption('javascript');
   await expect(solution(pb)).toHaveValue('offline code');
   checks.push(
-    'real network offline failure/retry; unsaved navigation/language guard; per-language empty draft restored'
+    'real network offline failure/retry; unsaved navigation/language retention; per-language empty draft restored'
   );
   // Keep the real backend response pending while the user continues editing.
   let releaseSave, reachedSave;
@@ -244,7 +244,7 @@ try {
   await expect(
     pb
       .getByRole('status')
-      .filter({ hasText: 'Alterações ainda não salvas na sua conta.' })
+      .filter({ hasText: 'Alterações não sincronizadas.' })
   ).toBeVisible();
   await expect(solution(pb)).toHaveValue('newer text while saving');
   await pb.unroute(endpoint);
@@ -313,13 +313,14 @@ try {
   await pb.getByRole('link', { name: 'Retomar rascunho', exact: true }).click();
   await expect(solution(pb)).toHaveValue('offline code');
   await solution(pb).fill('guarded browser back');
-  pb.once('dialog', (dialog) => dialog.dismiss()); await pb.goBack();
-  await expect(pb).toHaveURL(new RegExp(`/practice/${challenge.id}`));
-  await expect(solution(pb)).toHaveValue('guarded browser back');
-  pb.once('dialog', (dialog) => dialog.accept()); await pb.goBack();
+  await pb.goBack();
   await expect(pb.getByRole('link', { name: 'Retomar rascunho', exact: true })).toBeVisible();
-  await pb.goForward(); await expect(solution(pb)).toHaveValue('offline code');
-  checks.push('browser back cancellation preserves code and history; confirmed discard and forward recover persisted draft');
+  await pb.goForward();
+  await expect(solution(pb)).toHaveValue('guarded browser back');
+  await solution(pb).fill('offline code');
+  await button(pb, 'Salvar rascunho').click();
+  await expect(pb.getByRole('status').filter({ hasText: 'Rascunho salvo na sua conta.' })).toBeVisible();
+  checks.push('browser back/forward retains unsaved source in the account session');
   await po.goto(origin + '/dashboard');
   let releaseOld, reachedOld, completedOld;
   const oldReached = new Promise((resolve) => { reachedOld = resolve; });
