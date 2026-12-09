@@ -29,7 +29,7 @@ O arquivo privado `/home/otavionotfound/.config/devleague/hosted-pilot-accounts.
 existe em modo 0600 e contém os quatro campos esperados. Seu conteúdo não foi
 impresso, copiado ao repositório ou enviado ao navegador de teste.
 
-O endpoint real `POST /auth/v1/token?grant_type=password` respondeu **400 / 
+O endpoint real `POST /auth/v1/token?grant_type=password` respondeu **400 /
 invalid_credentials** para TEACHER e STUDENT. Isso isoladamente não prova ausência.
 Uma consulta administrativa somente de leitura em `auth.users`, comparando hashes
 dos e-mails sem retorná-los, confirmou **account_exists=false para ambos**.
