@@ -1,0 +1,36 @@
+/* Shared Standard tokens. The approved Activity Center sets the visual reference. */
+.standard-shell {
+  --standard-canvas:#18181a;
+  --standard-sidebar:#101011;
+  --standard-surface:#242426;
+  --standard-raised:#29292c;
+  --standard-line:#38383b;
+  --standard-accent:#b11226;
+  --standard-blue:#b8d1e3;
+  --standard-red:#e6a1ad;
+  --standard-green:#a5d5b8;
+  --canvas:var(--standard-canvas);
+  --surface:var(--standard-surface);
+  --surface-2:var(--standard-raised);
+  --surface-3:#303034;
+  --line:var(--standard-line);
+  --accent:var(--standard-accent);
+  --text:#f1f1ef;
+  --muted:#bcb9bf;
+}
+.standard-shell .button { min-height:44px; border-radius:6px; font-size:14px; line-height:22px; padding:10px 14px; transition:background-color 150ms ease,border-color 150ms ease,transform 150ms ease; }
+.standard-shell .button.secondary { background:#424143; color:var(--text); border:1px solid #555154; box-shadow:0 2px 0 #151416; }
+.standard-shell .button.secondary:hover { background:#515052; border-color:#716a6e; }
+.standard-shell .button.primary { background:var(--standard-accent); border:1px solid var(--standard-accent); color:#fff; box-shadow:0 3px 0 #740e1a; }
+.standard-shell .button.primary:hover { background:#c41c32; border-color:#c41c32; }
+.standard-shell .button.quiet { background:transparent; color:#ded8df; border:1px solid transparent; box-shadow:none; }
+.standard-shell .button.quiet:hover { background:#333036; }
+.standard-shell :is(a,button,input,textarea,select,summary):focus-visible { outline:2px solid #f0c5a0; outline-offset:3px; }
+.standard-shell .app-account-panel { background:var(--standard-surface); border-radius:9px; }
+.standard-shell .library-heading h1 { font-size:28px; line-height:36px; font-weight:600; letter-spacing:-.025em; }
+.standard-shell .library-heading p { font-size:14px; color:var(--muted); }
+.standard-shell .app-sidebar .app-practice-nav a { font-size:13px; min-height:44px; padding:8px 12px; }
+/* Keep the approved compact mobile header button geometry, including the open state. */
+@media(max-width:900px) { .standard-shell .app-header .app-menu-toggle { padding:6px; min-height:38px; font-size:13px; line-height:22px; } }
+@media(max-width:600px) { .standard-shell .library-heading h1 { font-size:25px; line-height:32px; } }
+@media(prefers-reduced-motion:reduce) { .standard-shell :is(a,button,input,textarea,select,summary) { transition:none; } .standard-shell .button:active { transform:none; } }

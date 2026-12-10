@@ -4,6 +4,13 @@ export const demoPeople = [
   { id: 'demo-bruno', username: 'bruno_demo' }
 ];
 export const communityDemoKey = 'devleague:community-demo:v1';
+export function filterCommunityQuestions(questions, { query = '', status = '' } = {}) {
+  const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR').trim();
+  const search = normalize(query);
+  return questions.filter(question => (!search || normalize(question.title + ' ' + question.body).includes(search)) &&
+    (status !== 'unanswered' || question.replies.length === 0) &&
+    (status !== 'helpful' || Boolean(question.helpfulId)));
+}
 const fail = message => { throw new Error(message); };
 const person = id => demoPeople.find(p => p.id === id) || fail('Escolha uma identidade da demonstração.');
 function content(value, max, required = true) {

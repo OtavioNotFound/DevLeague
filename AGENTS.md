@@ -11,9 +11,13 @@
 - Preserve o backend NestJS/TypeScript, o monólito modular, as regras de negócio, os contratos, os dados e os gates de segurança. Limite cada mudança ao incremento solicitado. Autorização de frontend não autoriza reescrita de backend ou cutover.
 - Priorize Education, Talent e Platform API no piloto local com perfis adultos e dados sintéticos. Mantenha a Arena como área secundária com seus gates. Menores, produção, contratação automatizada, execução arbitrária e serviços pagos permanecem bloqueados.
 
+## Checkpoint vigente
+
+- Visual Standard 66/67 aprovado; entrega e handoff em [68](docs/68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md), roteiro e dados sintéticos em [69](docs/69_PRESENTATION_DEMO_DATA.md). Pedidos históricos de aguardar inspeção foram substituídos pela autorização explícita atual. Não redesenhar.
+
 ## Como implementar
 
-- Direção vigente de Standard: [documento 64](docs/64_STANDARD_PILLARS.md), entrada compacta com Praticar/Arena/Comunidade; [documento 63](docs/63_STANDARD_LIBRARY_COLLECTIONS.md) continua como base aprovada da Biblioteca/Coleções. Arena e Comunidade nesta rodada são demonstrações explícitas separadas; não ligar gates nem tratar storage local como backend social. Compartilhe marca, conta e sessão com Education, mantendo workspaces próprios. Não restaurar dashboard misto ou banner de exercício.
+- Direção vigente: Home [66](docs/66_STANDARD_ACTIVITY_CENTER.md) visualmente aprovada e preservada; [67](docs/67_STANDARD_PRESENTATION_POLISH.md) estende seu shell a todo Standard e harmoniza as demos Arena/Comunidade. Resultado final somente local, aguardando inspeção antes de push/deploy. [63](docs/63_STANDARD_LIBRARY_COLLECTIONS.md) mantém composição/funcionalidade de Biblioteca/Coleções; [64](docs/64_STANDARD_PILLARS.md) mantém limites demonstrativos e gates fechados. Education compartilha marca/conta/sessão, preservando seu workspace próprio. Não reiniciar redesign nem ampliar backend.
 
 - Siga o [design system](docs/12_DESIGN_SYSTEM.md) para identidade, estados, responsividade e acessibilidade. Consulte as skills instaladas que forem pertinentes ao incremento e aplique suas orientações no contexto do produto.
 - Confira o estado do worktree antes de editar. Preserve alterações existentes do usuário e de outras tarefas e mantenha o diff restrito ao escopo autorizado.

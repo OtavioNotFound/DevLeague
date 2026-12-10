@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-10",
+  "unit": {
+    "passed": 66,
+    "failed": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "scope": "apps/web-vite/src",
+    "result": "PASS",
+    "warnings": 0
+  },
+  "build": {
+    "node": "24.24.0",
+    "pnpm": "11.16.0",
+    "vite": "7.3.6",
+    "result": "PASS",
+    "warning": "Some chunks larger than 500 kB"
+  },
+  "diffCheck": "PASS after removing trailing whitespace from archived design prompt",
+  "unchangedPrivateFiles": [
+    ".env",
+    "apps/web-vite/.env.local"
+  ],
+  "infrastructureChanges": false
+}

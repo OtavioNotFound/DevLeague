@@ -1,5 +1,9 @@
 # Backlog
 
+## Checkpoint 68 — decisão vigente
+
+Preservar visual 66/67 aprovado; prioridade imediata é ensaio em máquina com hora correta e fallback demo explícito. Não criar features nem ampliar Arena/Comunidade conectadas. [Estado e limitações atuais](../docs/68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md); [roteiro](../docs/69_PRESENTATION_DEMO_DATA.md).
+
 ## Concluído nesta rodada
 
 Memória persistente; auditoria com gravidade/esforço; home por tarefa, catálogo/enunciado, filtros/prazos do aluno, autoria guiada e visibilidade de feedback; cinco larguras e fluxos reais professor/aluno. Evidências no [documento 60](../docs/60_USABILITY_PRODUCT_MATURITY.md).

@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "origin": "http://127.0.0.1:5173",
+  "checks": [
+    "Dashboard direto, prática, Monaco/fallback e rascunho exato após refresh; persistência apenas local",
+    "Discussão sintética criada pela UI, resposta de outra identidade e marcação útil; nenhuma conta real",
+    "Education demo professor/aluno, navegação por papel e rota direta; dados fictícios explicitamente isolados"
+  ],
+  "errors": [],
+  "apiRequests": [],
+  "assetFailures": [],
+  "realAccountsUsed": false
+}

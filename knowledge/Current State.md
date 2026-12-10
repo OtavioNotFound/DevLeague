@@ -1,5 +1,62 @@
 # Estado atual
 
+## Checkpoint 68 — aprovado para publicação, 10/12/2026
+
+Visual Standard 66/67 aprovado pelo usuário; publicar na branch `feat/standard-practice`, mantendo Education e infraestrutura existentes. [Handoff autoritativo 68](../docs/68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md) e [roteiro/dados sintéticos 69](../docs/69_PRESENTATION_DEMO_DATA.md) substituem os pedidos históricos abaixo de aguardar inspeção. Não redesenhar.
+
+**Verificado nesta rodada:** 66 testes unitários, lint frontend, build e diff-check PASS; sessão professor/aluno real, Standard com Monaco/save/refresh e restauração do texto original, Education com feedback existente e autorização PASS com hora alinhada apenas no Playwright. Demo isolada de discussão PASS sem conta nem API. Capturas antes/depois, referências visuais originais e SVGs incluídos no Git. Relógio Windows +3h permanece limitação; falhas iniciais e condições estão documentadas. Identificação do commit/Preview será acrescentada após publicar.
+
+**Histórico abaixo — não representa pendência de aprovação atual.**
+
+
+## Rodada 67 — acabamento local para 11/12
+
+Home 66 aprovada pelo usuário e preservada. Shell compartilhado em todo Standard,
+Arena versus/Monaco/encerramento e Comunidade por discussões implementados localmente.
+Branch `feat/standard-practice`, HEAD `20a2847`; Vite permanece em
+http://127.0.0.1:5173/home?mode=preview. **Sem commit/push/deploy; aguarda inspeção final.**
+66 frontend/lint/build/diff PASS, navegador real/demo em seis larguras PASS,
+Home/Education desktop com PNGs idênticos; sessão aluno/professor PASS com relógio
+ajustado somente no Playwright. Windows continua adiantado; login comum exige sync.
+Sem escrita remota nesta validação, dependências/configuração privada/backend/gates
+preservados. Checklist, capturas, evidências e limites em [67](../docs/67_STANDARD_PRESENTATION_POLISH.md).
+Registros anteriores abaixo são históricos.
+
+## Rodada 66 — Home local aguardando aprovação visual
+
+Central de atividades implementada conforme pacote visual fornecido, sem publicar.
+`/home?mode=preview` em http://127.0.0.1:5173/; HEAD continua `20a2847`, mudanças locais.
+Biblioteca, Coleções e Education preservados com comparação PNG idêntica.
+63 unitários frontend/lint/build PASS, Home real/demo em seis larguras e sessão
+local completa PASS. Capturas, relatórios e condição de relógio dos testes conectados
+em [66](../docs/66_STANDARD_ACTIVITY_CENTER.md). O Preview continua na UI antiga `c1f960d`.
+Não fazer push/deploy antes de aprovação do usuário; não reabrir redesign de outras áreas.
+
+## Recuperação no curso — 10/12/2026
+
+**Verificado:** checkout Windows `C:\Users\Aluno 27\NERDFUDIDO\devleague`, branch
+`feat/standard-practice`, HEAD `20a2847f57557189feace91df6903489f9e026b2`, atualizado
+por fetch/fast-forward a partir de `9306cda`. Vite permanece em
+http://127.0.0.1:5173/home?mode=preview com Node 24.24.0 e pnpm 11.16.0.
+Sem redesign; configuração privada, main, tags, backend, gates e infraestrutura preservados.
+
+**Validação atual:** 56 testes frontend, lint/build e build backend PASS.
+Gates no Windows: **23 PASS / 1 FAIL**, expectativa POSIX de caminho de certificado.
+Demonstração independente PASS nas cinco larguras. Biblioteca/Coleções e sessão
+conectada local/Preview PASS **com relógio corrigido somente no navegador Playwright**,
+incluindo professor/aluno, Monaco, rascunho restaurado, sessão/switcher/abas/logout.
+O Preview continua READY na aplicação `c1f960d`, assets iguais e health/readiness 200.
+
+**Bloqueio do computador:** hora Windows cerca de três horas adiantada; W32Time não
+sincronizado. `w32tm /resync` retornou acesso negado; requer administrador.
+Execuções com hora nativa falharam por 429/renovações Auth e continuam FAIL.
+A segunda tentativa hospedada controlada passou sem `ERR_NETWORK_CHANGED`;
+o FAIL histórico permanece registrado. Demonstração pronta; conectado no navegador
+comum depende de corrigir o relógio. Sem novas funcionalidades até inspeção do usuário.
+
+[Comandos, condições e evidências da recuperação](../docs/65_COURSE_RECOVERY_2026_12_10.md).
+Os resultados das rodadas abaixo são históricos.
+
 ## Rodada 64 — 10/12/2026
 
 Base verificada `0bd33fb`/aplicação `1325118`, worktree limpo na entrada. Início compacto, navegação dos três pilares e perfil próprio implementados; prática 63 preservada. Arena online não existe no PilotHttpModule; gates intactos. Comunidade conectada ausente; demo local separada permite perguntar/responder/útil com identidades fictícias por aba. 56 testes frontend e 24 testes existentes de gates PASS; lint/build PASS. Smokes de pilares, Biblioteca, estados e layouts PASS; regressão de sessão/Monaco/Education e travessia das novas áreas com código pendente PASS. [Fonte atual](../docs/64_STANDARD_PILLARS.md). Histórico abaixo.

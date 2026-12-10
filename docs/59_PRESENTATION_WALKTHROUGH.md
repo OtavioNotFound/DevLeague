@@ -1,5 +1,12 @@
 # 59 — Roteiro de apresentação, fallback e retomada
 
+> Checkpoint de apresentação aprovado e handoff ChatGPT: [68](68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md). Roteiro vigente e discussões sintéticas isoladas: [69](69_PRESENTATION_DEMO_DATA.md).
+
+> Roteiro vigente: [67 — checklist de apresentação, recursos reais e demonstrações](67_STANDARD_PRESENTATION_POLISH.md#checklist-de-apresentação--cerca-de-cinco-minutos).
+> Recuperação real do curso, validações e bloqueio de horário do Windows:
+> [65](65_COURSE_RECOVERY_2026_12_10.md). Os detalhes das rodadas anteriores abaixo
+> são históricos; não restaurar o hub/tiles ou a home mista.
+
 > Atualização vigente — rodada 62: comece pelo site público em `/`. O hub Standard em `/home` é exclusivo de prática; Education tem seu próprio painel de turma. Use o switcher Standard / Education, mantendo a mesma conta. Não apresente a antiga home mista. [Novo Preview, capturas e testes reais](62_DISTINCT_PRODUCT_WORKSPACES.md).
 
 Primeira apresentação: **11/12/2026**, cerca de cinco minutos.

@@ -6,9 +6,10 @@ export function CodeEditor({
   readOnly = false,
   language = 'plaintext',
   maxLength = 20000,
+  defaultEnhanced = false,
   description = 'Texto para revisão humana. Seu código não será executado. Tab sai do editor.'
 }) {
-  const [enhanced, setEnhanced] = useState(false);
+  const [enhanced, setEnhanced] = useState(defaultEnhanced);
   const [error, setError] = useState('');
   const host = useRef(null),
     editor = useRef(null),

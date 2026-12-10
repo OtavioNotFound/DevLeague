@@ -1,0 +1,28 @@
+{
+  "result": "FAIL",
+  "stage": "connected",
+  "error": "expect(locator).toBeVisible() failed\n\nLocator: locator('.activity-center')\nExpected: visible\nTimeout: 90000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.activity-center') with timeout 90000ms\n  - waiting for locator('.activity-center')\n",
+  "checks": [
+    "Approved Home and Education desktop PNGs identical to pre-polish captures",
+    "Every Standard area: identical 216px sidebar/64px header, charcoal background and one demo badge at all six widths; no horizontal overflow",
+    "Arena preparation/readiness → automatic desktop Monaco editing → fallback/Monaco exact text → unsaved navigation cancel → completion preserving text → guarded restart; no verdict or execution",
+    "Community starts with real empty list; deliberate question/code creation, independent tab identity, reply/helpful ownership, live actual counts, accent-insensitive search/filter, inert markup, storage failure and unsaved-text protection",
+    "Six-width screenshots: Arena every phase, Community list/thread and Home; mobile drawer/Escape, Education switch/back, reduced motion and fresh-context isolation"
+  ],
+  "comparisons": [
+    {
+      "page": "approved Home desktop",
+      "pngIdentical": true
+    },
+    {
+      "page": "Education desktop",
+      "pngIdentical": true
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 429 ()",
+    "Failed to load resource: the server responded with a status of 429 ()"
+  ],
+  "forbiddenRequests": []
+}

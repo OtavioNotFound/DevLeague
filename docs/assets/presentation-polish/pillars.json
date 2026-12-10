@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "origin": "http://127.0.0.1:5173",
+  "mode": "Navegação real e demonstrações locais identificadas; social conectado ausente",
+  "checks": [
+    "Conta real: home com três pilares, ação principal, Arena indisponível, comunidade sem posts fictícios e perfil próprio sem e-mail; Enter e refresh",
+    "Demo local: autora e respondente em abas com identidades independentes, pergunta/código inertes, resposta, ownership de útil, atualização entre abas e refresh persistido; saída cancelada preserva texto",
+    "Outra conta real não vê posts demonstrativos; outro contexto de navegador tem demonstração vazia",
+    "Erro de armazenamento preserva texto sem publicar; dados locais corrompidos têm recuperação explícita",
+    "Arena: confirmação explícita, editor/fallback/Monaco e encerramento demonstrativos; sem envio, judge ou vencedor",
+    "Home, Arena, Comunidade, Perfil, Biblioteca, Coleções e demos em 1440/1024/768/390/320 sem overflow; menu/Escape/foco"
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "forbiddenRequests": []
+}

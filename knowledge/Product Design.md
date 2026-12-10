@@ -1,5 +1,44 @@
 # Design do produto
 
+## Checkpoint 68 — aprovado para publicação, 10/12/2026
+
+Visual Standard 66/67 aprovado pelo usuário; publicar na branch `feat/standard-practice`, mantendo Education e infraestrutura existentes. [Handoff autoritativo 68](../docs/68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md) e [roteiro/dados sintéticos 69](../docs/69_PRESENTATION_DEMO_DATA.md) substituem os pedidos históricos abaixo de aguardar inspeção. Não redesenhar.
+
+**Verificado nesta rodada:** 66 testes unitários, lint frontend, build e diff-check PASS; sessão professor/aluno real, Standard com Monaco/save/refresh e restauração do texto original, Education com feedback existente e autorização PASS com hora alinhada apenas no Playwright. Demo isolada de discussão PASS sem conta nem API. Capturas antes/depois, referências visuais originais e SVGs incluídos no Git. Relógio Windows +3h permanece limitação; falhas iniciais e condições estão documentadas. Identificação do commit/Preview será acrescentada após publicar.
+
+**Histórico abaixo — não representa pendência de aprovação atual.**
+
+
+## Direção vigente — acabamento para apresentação, rodada 67
+
+**Decisão explícita:** usuário aprovou a Home da rodada 66. Preservar sua composição,
+artes, desafios, filtros e retomada; seu shell agora é comum a todas as áreas Standard.
+Sidebar desktop 216px/header 64px; carvão #18181A, sidebar #101011, superfícies #242426,
+vermelho #B11226, Switzer e logo originais. Education continua com experiência própria.
+Arena tem versus/estados existentes, Monaco desktop e fallback acessível; sem resultado
+inventado. Comunidade começa pela lista/vazio e abre formulário via Nova pergunta;
+contagens/filtros derivam somente de conversas locais realmente criadas. Demos explícitas,
+sem fake social conectado. Capturas Home/Education desktop idênticas às anteriores.
+**Acabamento final aguarda inspeção local; não publicar.** [67](../docs/67_STANDARD_PRESENTATION_POLISH.md).
+As direções abaixo são históricas quando conflitarem com esta atualização.
+
+## Direção atual — Central de atividades local, rodada 66
+
+O usuário forneceu `Downloads/DevLeague-Standard-design` (extraído do zip) e o
+`CODEX-DESIGN-PROMPT.md`, lido integralmente. A referência substitui **somente a Home
+com três links horizontais**: Prática/Arena em 7/5, artes SVG fornecidas, três desafios
+publicados, temas, comunidade demonstrativa e retomada real. Switzer/logo preservados.
+Implementação React/JS/Vite local em `/home`; chrome condicionado à Home para manter
+Biblioteca/Coleções/Education intactos. Não há fallback de catálogo conectado para demo.
+**Resultado visual ainda aguarda aprovação; sem push/deploy.**
+
+Geometria 1440: sidebar 216, header 64, conteúdo x=248, painéis y=172/258px; mobile
+390: margem 14 e ordem da referência. Seis larguras verificadas; comparação antes/depois
+de Biblioteca/Coleções/Education com PNGs idênticos. Código pendente continua protegido
+ao entrar em demos/Education e pode ser retomado sem inventar salvamento/conclusão.
+Fontes, limites, capturas e resultados em [66](../docs/66_STANDARD_ACTIVITY_CENTER.md).
+As decisões anteriores abaixo são históricas nos pontos de Home substituídos.
+
 **Decisão existente:** canvas #0a0a0a, superfícies carvão, vermelho #b11226, Switzer local e marca original. Listas/separadores e hierarquia editorial; sem templates de dashboard, gráficos decorativos ou métricas inventadas.
 
 **Direção desta rodada:** priorizar retomada e trabalho que exige atenção; reduzir avisos técnicos repetidos e navegação sem ação clara. Hierarquia por tarefa e papel; revelar opções avançadas somente quando úteis. Em erro, informar o que falhou e como recuperar, sem mostrar falsos zeros.

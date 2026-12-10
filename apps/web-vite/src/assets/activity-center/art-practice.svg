@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none">
+  <path d="M15 214 152 135 301 213 164 250z" fill="#202023"/>
+  <path d="m21 184 130-75 140 76-130 75z" stroke="#434147" stroke-width="1" stroke-dasharray="4 8"/>
+  <path d="m56 155 75-43 127 69-74 45z" fill="#4e4340"/>
+  <path d="m56 155 128 71v14l-128-71z" fill="#312c2e"/>
+  <path d="m184 226 74-45v14l-74 45z" fill="#1b191b"/>
+  <path d="M74 63 211 36 211 145 74 171z" fill="#18181a" stroke="#71696a" stroke-width="2"/>
+  <path d="m74 63 13-12 137-26-13 11z" fill="#50464a"/>
+  <path d="m211 36 13-11v111l-13 9z" fill="#5b3a40"/>
+  <path d="m84 76 116-23v80l-116 23z" fill="#343037"/>
+  <path d="m84 76 116-23v13L84 89z" fill="#47414b"/>
+  <circle cx="92" cy="81" r="2.2" fill="#d87481"/>
+  <circle cx="99" cy="80" r="2.2" fill="#d4ae7a"/>
+  <circle cx="106" cy="78" r="2.2" fill="#96c0ac"/>
+  <path d="m99 104 12-17m-12 17 12 12m59-40-12 17m12-17-12-12M141 79l-11 36" stroke="#e7c28e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m112 132 44-9m-37 16 22-4" stroke="#ac98a5" stroke-width="3" stroke-linecap="round"/>
+  <path d="m90 177 90-17 42 24-90 19z" fill="#a37c58"/>
+  <path d="m90 177 42 26v9l-42-25z" fill="#6c5142"/>
+  <path d="m132 203 90-19v9l-90 19z" fill="#75503c"/>
+  <path d="m109 179 9-2 7 4-9 2zm16-3 9-2 7 4-9 2zm16-3 9-2 7 4-9 2zm16-3 9-2 7 4-9 2zm-35 16 9-2 7 4-9 2zm16-3 9-2 7 4-9 2zm16-3 9-2 7 4-9 2zm16-3 9-2 7 4-9 2z" fill="#e7c28e"/>
+  <path d="m226 72 22-12 24 14-22 13z" fill="#d1a77b"/>
+  <path d="m226 72 24 15v25l-24-14z" fill="#956748"/>
+  <path d="m250 87 22-13v25l-22 13z" fill="#6d4d41"/>
+  <path d="m236 85 8 13m0-12-8 4" stroke="#f1dbbc" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m255 133 20-11 23 14-20 11z" fill="#83aa95"/>
+  <path d="m255 133 23 14v21l-23-14z" fill="#527761"/>
+  <path d="m278 147 20-11v21l-20 11z" fill="#3b594a"/>
+  <path d="m264 143 4 8 6-1" stroke="#d2e7d7" stroke-width="2" stroke-linecap="round"/>
+  <path d="M38 103h11m-5.5-5.5v11M280 45h12m-6-6v12M45 208h11m-5.5-5.5v11" stroke="#b6a08b" stroke-width="2" stroke-linecap="round"/>
+</svg>

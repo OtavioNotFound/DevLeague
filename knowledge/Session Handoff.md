@@ -1,5 +1,97 @@
 # Handoff da sessão
 
+## Checkpoint 68 — aprovado para publicação, 10/12/2026
+
+Visual Standard 66/67 aprovado pelo usuário; publicar na branch `feat/standard-practice`, mantendo Education e infraestrutura existentes. [Handoff autoritativo 68](../docs/68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md) e [roteiro/dados sintéticos 69](../docs/69_PRESENTATION_DEMO_DATA.md) substituem os pedidos históricos abaixo de aguardar inspeção. Não redesenhar.
+
+**Verificado nesta rodada:** 66 testes unitários, lint frontend, build e diff-check PASS; sessão professor/aluno real, Standard com Monaco/save/refresh e restauração do texto original, Education com feedback existente e autorização PASS com hora alinhada apenas no Playwright. Demo isolada de discussão PASS sem conta nem API. Capturas antes/depois, referências visuais originais e SVGs incluídos no Git. Relógio Windows +3h permanece limitação; falhas iniciais e condições estão documentadas. Identificação do commit/Preview será acrescentada após publicar.
+
+**Histórico abaixo — não representa pendência de aprovação atual.**
+
+
+## Acabamento para apresentação — rodada 67, 10/12/2026
+
+- Usuário **aprovou a Home 66** e autorizou harmonizar o shell e as demos Arena/
+  Comunidade. Não redesenhar novamente a Central de atividades.
+- Implementado: mesmo sidebar/header/conta/switcher/badge em todas as rotas Standard;
+  Arena com versus/estados existentes e Monaco desktop; Comunidade lista/vazio primeiro,
+  Nova pergunta sob demanda, busca/filtros derivados dos dados locais. Education distinta.
+- **Resultado final aguarda inspeção visual. Sem commit, push ou deploy.** Branch
+  `feat/standard-practice`, HEAD `20a2847f57557189feace91df6903489f9e026b2`.
+  Melhorias anteriores preservadas; backup do diff em `output/playwright/presentation-polish`.
+- Vite segue em **http://127.0.0.1:5173/home?mode=preview**. Arena e Comunidade usam
+  `?mode=preview` para demonstração explícita; modo conectado não mostra posts fictícios.
+- **PASS:** 66 frontend, lint/build/diff; fluxo Playwright completo, navegação por
+  teclado/links nas seis larguras, guards, Monaco/fallback, duas abas/resposta/útil,
+  storage/isolamento, reduced motion. Home/Education desktop PNGs idênticos antes/depois.
+  Sessão real aluno/professor/switcher/refresh/abas/logout PASS condicionado ao relógio
+  correto somente no Playwright. Sem escrita remota ou alteração do computador/Auth.
+- Windows ainda cerca de três horas adiantado: sincronizar com administrador antes
+  do login normal; a demo é fallback independente de login. Preview continua antigo
+  `c1f960d`; não tem este design. Não atribuir testes locais à aplicação hospedada.
+- Capturas revisadas, relatório sanitizado, limitações e checklist de apresentação
+  real/demo em [67](../docs/67_STANDARD_PRESENTATION_POLISH.md). Próximo passo:
+  inspeção do usuário. Não habilitar multiplayer, judge, social real ou mudar hosting.
+
+Os handoffs abaixo são históricos nos pontos substituídos pela rodada 67.
+
+## Home redesenhada localmente — rodada 66, 10/12/2026
+
+- Pedido visual explícito do usuário: pacote `Downloads/DevLeague-Standard-design.zip`,
+  extraído e prompt lido por completo; PNGs desktop/mobile e três SVGs inspecionados.
+- Home `/home` agora é Central de atividades, com composição 7/5 e artes fornecidas,
+  catálogo/temas reais, demos deliberadas e retomada de rascunho. A direção anterior
+  de três links horizontais foi substituída somente para a Home.
+- **Ainda não aprovado visualmente pelo usuário. Não fazer push ou deploy.**
+  Branch `feat/standard-practice`, HEAD continua `20a2847`; implementação e memória
+  estão no diff local. Alterações anteriores da recuperação 65 foram preservadas.
+- Vite segue em **http://127.0.0.1:5173/home?mode=preview**; conectado em `/home`.
+  Biblioteca/Coleções/editor/Education mantidos; PNGs equivalentes dos três workspaces
+  foram idênticos antes/depois. Nenhuma dependência/backend/schema/Auth/gate alterado.
+- 63 testes frontend, lint/build e smoke novo de Home real/demo PASS. Sessão conectada
+  local completa PASS, com rascunho sintético restaurado. Resultados finais adicionais,
+  capturas e limites em [66](../docs/66_STANDARD_ACTIVITY_CENTER.md) e
+  `output/playwright/activity-center/verification.json`.
+- Windows ainda com hora adiantada: testes conectados usam relógio correto apenas
+  no browser Playwright. Não confundir com reparo da máquina. Ver 65 antes de login normal.
+- O Preview `c1f960d` continua antigo. A repetição de sua suíte serve à regressão
+  hospedada, não à validação remota da nova Home inédita.
+- Próximo passo: usuário inspecionar desktop/mobile e aprovar ou solicitar ajustes.
+  Manter SVGs originais, Biblioteca/Coleções e demonstrações honestas, sem ampliar escopo.
+
+Os handoffs abaixo são históricos.
+
+## Recuperação efetiva no Windows — 10/12/2026
+
+- Checkout do curso inspecionado e atualizado, sem reset: branch `feat/standard-practice`,
+  HEAD **`20a2847f57557189feace91df6903489f9e026b2`**. Um worktree; main e tags preservadas.
+- Frontend continua rodando em **http://127.0.0.1:5173/**; para inspecionar sem login:
+  **http://127.0.0.1:5173/home?mode=preview**. Node 24.24.0 isolado em cache, pnpm
+  11.16.0 existente reutilizado, CMD funcional, esbuild sem reparos necessários.
+- **Problema pendente:** Windows cerca de três horas adiantado; W32Time sem sync;
+  `w32tm /resync` negado por permissão. Sincronização com administrador necessária
+  antes do uso conectado normal. Não alterar políticas de segurança ou Auth para contornar.
+- **PASS:** 56 frontend, lint/build, build backend e demonstração independente.
+  **23/24 gates PASS**, um FAIL de expectativa de caminho Linux no Windows.
+- **PASS condicionado:** sessão local e no Preview, Biblioteca/Coleções, professor/aluno,
+  Monaco/save/restauração, switcher/abas/logout e cinco larguras, usando horário do
+  servidor somente nos browsers Playwright. Nenhum dado Auth/HTTP conectado fabricado.
+  Sem essa condição, suítes falharam por 429; preservar os resultados nativos FAIL.
+- Preview protegido original READY em aplicação `c1f960d`, JS/CSS iguais ao build,
+  health/readiness 200 e proteção 302. Duas tentativas hospedadas nesta recuperação:
+  primeira FAIL/429; segunda PASS com relógio de teste, sem `ERR_NETWORK_CHANGED`.
+  O FAIL histórico da sessão de casa não foi substituído nem ocultado.
+- `.env` e `.env.local` existentes intactos por hash; contas sintéticas existentes
+  reutilizadas. Sem publicação, migration, serviços pagos ou alteração de gates.
+  Memória desta recuperação atualizada apenas no worktree, sem commit/push automático.
+- Demonstração pronta para inspeção/apresentação; conectado normal exige reparar a hora.
+  **Parar aqui para o usuário inspecionar o design**; preservar Biblioteca/Coleções e
+  distinção Standard/Education. Arena e Comunidade continuam demos, sem multiplayer/social persistente.
+
+[Registro autoritativo e reprodução](../docs/65_COURSE_RECOVERY_2026_12_10.md),
+[evidência sanitizada](../docs/assets/course-recovery/verification.json).
+O handoff anterior abaixo é histórico.
+
 Rodada 64, 10/12/2026. Base verificada: `0bd33fb`, aplicação anterior `1325118`, branch `feat/standard-practice`, worktree `devleague-standard`, inicialmente limpo.
 
 **Direção vigente:** Início compacto com Praticar/Arena/Comunidade e uma ação primária para Biblioteca. Biblioteca/Coleções/rascunhos/Monaco aprovados no documento 63 preservados. `/dashboard` continua Biblioteca; `/home` com filtros antigos direciona à prática. Perfil próprio em `/profile` usa username/estado de `GET /me`, sem expor e-mail como nome público. [Documento 64](../docs/64_STANDARD_PILLARS.md).

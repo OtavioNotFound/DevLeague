@@ -1,0 +1,198 @@
+/* Supplied Activity Center composition. Approved composition with shared Standard chrome; Education stays separate. */
+.standard-shell { --canvas:#18181a; --text:#f1f1ef; --muted:#bcb9bf; --line:#38383b; --line-strong:#454043; background:var(--canvas); }
+@media(min-width:901px) { .standard-shell { grid-template-columns:216px minmax(0,1fr); } }
+.standard-shell .app-sidebar { padding:24px 14px 22px; background:#101011; }
+.standard-shell .app-sidebar .brand { margin:0 8px 14px; font-size:20px; gap:9px; }
+.standard-shell .app-sidebar .brand-symbol { width:28px; height:28px; }
+.standard-shell .app-product-name { padding:0; margin:8px 10px 5px; border:0; font-size:12px; line-height:18px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:#aaa6ac; }
+.standard-shell .app-product-name > span { display:none; }
+.standard-shell .app-sidebar nav a { min-height:46px; padding:12px; font-size:15px; border-radius:5px; }
+.standard-shell .app-sidebar nav a[aria-current='page'] { background:#352326; }
+.standard-shell .app-sidebar nav a[aria-current='page']::before { width:3px; height:24px; background:#db4c5c; }
+.standard-shell .app-sidebar nav a:nth-child(2) svg { color:#e7c28e; }
+.standard-shell .app-sidebar nav a:nth-child(3) svg { color:#dc8391; }
+.standard-shell .app-sidebar nav a:nth-child(4) svg { color:#b8d1e3; }
+.standard-shell .app-sidebar-footer { padding:16px 12px 0; font-size:14px; }
+.standard-shell .app-sidebar-footer a { min-height:44px; display:flex; align-items:center; text-decoration:none; }
+.standard-shell .app-header { min-height:64px; height:64px; padding:8px 16px 8px 32px; background:#141416; display:flex; gap:24px; }
+.standard-shell .app-breadcrumb { margin-right:auto; font-size:14px; }
+.standard-shell .app-product-switcher a[aria-current] { display:none; }
+.standard-shell .app-product-switcher { margin:0; flex:none; width:auto; }
+.standard-shell .app-product-switcher a { font-size:14px; min-height:44px; display:flex; align-items:center; padding:8px 2px; }
+.standard-shell .app-avatar { border-radius:5px; background:#3b3033; color:#e8b5be; font-size:14px; font-weight:600; width:33px; height:33px; }
+.standard-shell .app-account { font-size:14px; }
+.standard-shell .app-content { padding:30px 32px 36px; max-width:1304px; }
+.home-mobile-brand,.standard-shell .app-sidebar .home-mobile-product-nav { display:none; }
+.home-demo-badge { display:inline-flex; gap:6px; align-items:center; white-space:nowrap; min-height:28px; padding:4px 9px; color:#e7c28e; border:1px solid #59462e; background:#29231b; border-radius:4px; font-size:12px; line-height:18px; }
+.home-demo-badge > span { width:6px; height:6px; background:#e7c28e; border-radius:2px; }
+.activity-center { min-width:0; }
+.activity-center-heading { margin-bottom:16px; }
+.activity-center-heading h1 { margin:0 0 4px; font-size:30px; line-height:36px; font-weight:600; letter-spacing:-.025em; text-wrap:initial; }
+.activity-center-heading > p { font-size:15px; line-height:22px; color:#bcb9bf; }
+.activity-center-grid { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); grid-template-areas:'practice arena' 'challenges community' 'recent recent'; gap:22px 18px; }
+.home-activity-card { position:relative; min-width:0; min-height:258px; padding:23px 24px 11px; display:grid; grid-template-columns:minmax(0,52fr) minmax(0,48fr); grid-template-rows:1fr auto; gap:12px 0; border:1px solid #454043; border-radius:10px; background:#29292c; box-shadow:0 2px 0 #111113; }
+.home-practice-card { grid-area:practice; }
+.home-arena-card { grid-area:arena; background:#302125; border-color:#54363d; }
+.home-card-copy { grid-column:1; grid-row:1; min-width:0; }
+.home-activity-label { display:flex; align-items:center; gap:8px; margin:0 0 12px; font-size:13px; line-height:16px; font-weight:600; letter-spacing:.035em; text-transform:uppercase; color:#d4ced3; }
+.home-activity-label::before { content:''; width:8px; height:8px; border-radius:2px; background:#e7c28e; flex-shrink:0; }
+.home-arena-card .home-activity-label::before { background:#db6376; }
+.home-card-copy h2 { font-size:34px; line-height:34px; font-weight:600; letter-spacing:-.025em; max-width:240px; text-wrap:initial; }
+.home-card-description { max-width:23ch; margin-top:10px; color:#cbc5cb; font-size:14px; line-height:20px; }
+.home-card-art { position:absolute; right:2%; top:7px; width:46%; height:244px; object-fit:contain; pointer-events:none; }
+.home-card-actions { grid-column:1; grid-row:2; display:flex; align-items:center; gap:14px; min-width:0; width:max-content; max-width:calc(200% - 12px); }
+.activity-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:10px 14px; border-radius:6px; border:1px solid #555154; background:#424143; color:#f1f1ef; text-decoration:none; font-size:14px; font-weight:600; line-height:22px; box-shadow:0 3px 0 #151416; transition:background-color 150ms ease,border-color 150ms ease,transform 150ms ease,box-shadow 150ms ease; }
+.activity-button-primary { background:#b11226; border-color:#b11226; color:#fff; box-shadow:0 3px 0 #740e1a; }
+.activity-button-primary:hover { background:#c41c32; border-color:#c41c32; }
+.activity-button-neutral:hover { background:#515052; border-color:#716a6e; }
+.activity-button:active { transform:translateY(2px); box-shadow:0 1px 0 #151416; }
+.activity-chevron { width:16px; height:16px; flex-shrink:0; }
+.home-collections-link { display:flex; align-items:center; min-height:44px; font-size:14px; color:#d9d2d7; text-decoration:none; padding:8px 0; }
+.home-collections-link:hover { text-decoration:underline; text-underline-offset:4px; }
+.home-demo-action { flex-direction:column; align-items:flex-start; gap:4px; }
+.home-demo-action > p { font-size:12px; line-height:16px; color:#e4bba8; white-space:nowrap; }
+.home-challenges { grid-area:challenges; min-width:0; }
+.home-community { grid-area:community; min-width:0; }
+.activity-section-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; min-height:28px; }
+.activity-section-heading h2 { font-size:22px; line-height:28px; letter-spacing:-.015em; font-weight:600; }
+.activity-section-heading > a { display:inline-flex; align-items:center; justify-content:flex-end; min-height:44px; margin-block:-8px; font-size:13px; color:#c8c2ca; text-decoration:none; padding:8px 4px; flex-shrink:0; }
+.activity-section-heading > a:hover { color:#fff; text-decoration:underline; text-underline-offset:4px; }
+.home-challenge-list { padding:0; margin:0; list-style:none; border:1px solid #38383b; border-radius:8px; background:#242426; overflow:hidden; }
+.home-challenge-list > li + li { border-top:1px solid #38383b; }
+.home-challenge-list a { display:grid; grid-template-columns:32px minmax(0,1fr) auto 16px; align-items:center; gap:12px; padding:12px 14px; min-height:67px; color:var(--text); text-decoration:none; }
+.home-challenge-list a:hover { background:#303033; }
+.home-challenge-list a:active { background:#35282d; }
+.home-challenge-symbol { display:grid; place-items:center; width:32px; height:32px; border-radius:5px; background:#3a3036; color:#e3b6c0; font-family:var(--mono); font-size:14px; font-weight:600; }
+.home-challenge-symbol[data-tone='gold'] { background:#3b352b; color:#e7c28e; }
+.home-challenge-symbol[data-tone='green'] { background:#263d36; color:#a5d5b8; }
+.home-challenge-symbol[data-tone='blue'] { background:#2c3a43; color:#b8d1e3; }
+.home-challenge-copy { min-width:0; }
+.home-challenge-copy strong { display:block; font-size:16px; font-weight:600; line-height:21px; overflow-wrap:anywhere; }
+.home-challenge-copy > span { display:block; font-size:13px; line-height:19px; color:#bcb9bf; margin-top:2px; overflow-wrap:anywhere; }
+.home-challenge-difficulty { font-size:13px; line-height:20px; color:#e7c28e; }
+.home-challenge-difficulty[data-level='Fácil'] { color:#a5d5b8; }
+.home-challenge-difficulty[data-level='Difícil'] { color:#eda7b2; }
+.home-challenge-list .activity-chevron { color:#c5bdc6; }
+.home-theme-links { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:14px; font-size:13px; line-height:20px; color:#bcb9bf; }
+.home-theme-links a { display:inline-flex; align-items:center; min-height:36px; padding:6px 11px; color:#ded8df; background:#29292c; border:1px solid #464247; border-radius:5px; text-decoration:none; }
+.home-theme-links a:hover { background:#3a3338; border-color:#70616c; }
+.home-community-panel { min-height:254px; border:1px solid #3a4147; background:#252a2e; border-radius:8px; overflow:hidden; }
+.home-community-intro { display:grid; grid-template-columns:minmax(0,1fr) 116px; align-items:center; min-height:92px; padding:16px 18px; border-bottom:1px solid #3a4147; background:#23282b; gap:12px; }
+.home-community-intro p { font-size:12px; line-height:18px; letter-spacing:.04em; font-weight:600; text-transform:uppercase; color:#b8d1e3; margin-bottom:4px; }
+.home-community-intro h3 { font-size:20px; font-weight:600; line-height:25px; letter-spacing:-.015em; }
+.home-community-intro img { width:116px; height:64px; object-fit:contain; }
+.home-community-body { padding:12px 18px 18px; }
+.home-community-body > p:first-child { font-size:14px; line-height:20px; color:#cbc7ce; max-width:39ch; margin-bottom:10px; }
+.activity-button-community { width:100%; justify-content:space-between; background:#37464f; border-color:#566773; box-shadow:0 2px 0 #151e24; }
+.activity-button-community:hover { background:#435760; border-color:#82939d; }
+.home-community-body > p:last-child { color:#bec8d0; font-size:12px; line-height:18px; margin-top:10px; }
+.home-recent-work { grid-area:recent; display:flex; align-items:center; gap:14px; min-width:0; min-height:74px; padding:14px; background:#222224; border:1px solid #38383b; border-radius:8px; }
+.home-draft-symbol { width:38px; height:38px; border:1px solid #454348; border-radius:5px; background:#2b2b2e; display:grid; place-items:center; color:#c9c0ce; flex-shrink:0; }
+.home-draft-symbol svg { width:22px; height:22px; }
+.home-recent-copy { min-width:0; }
+.home-recent-copy h2 { font-size:16px; line-height:21px; font-weight:600; letter-spacing:0; overflow-wrap:anywhere; }
+.home-recent-copy p { color:#bcb9bf; font-size:13px; line-height:20px; margin-top:2px; }
+.activity-text-action { display:flex; gap:8px; align-items:center; justify-content:center; flex-shrink:0; min-height:44px; padding:8px 12px; margin-left:auto; border:0; background:transparent; color:#e2dbe3; font-size:13px; line-height:20px; text-decoration:none; }
+.activity-text-action:hover { background:#333036; border-radius:5px; }
+.home-catalog-state { min-height:204px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:10px; padding:20px; border:1px solid #38383b; border-radius:8px; background:#242426; }
+.home-catalog-state p { color:#bcb9bf; font-size:14px; line-height:21px; }
+.home-catalog-state p[role='alert'] { color:#efb6bf; }
+.activity-center :is(a,button):focus-visible { outline:2px solid #f0c5a0; outline-offset:3px; }
+.home-challenge-list a:focus-visible { outline-offset:-3px; background:#343036; }
+@media(min-width:1600px) { .standard-shell .app-content { padding-inline:32px; } }
+@media(min-width:901px) and (max-width:1200px) {
+  .standard-shell .app-content { padding:28px 24px 36px; }
+  .activity-center-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:'practice practice' 'arena arena' 'challenges community' 'recent recent'; }
+  .home-card-copy h2 { max-width:350px; }
+  .home-card-art { height:244px; }
+  .home-community-intro { grid-template-columns:minmax(0,1fr) 80px; padding:16px 14px; }
+  .home-community-intro img { width:80px; }
+  .activity-section-heading h2 { font-size:20px; }
+}
+@media(max-width:900px) {
+  .standard-shell { display:block; }
+  .standard-shell .app-header { min-height:64px; height:64px; display:flex; gap:7px; padding:8px 14px; }
+  .standard-shell .app-header .app-menu-toggle { display:inline-flex; flex-shrink:0; gap:4px; min-height:38px; padding:6px; font-size:13px; border-radius:5px; border:1px solid #3e3d42; background:#272729; }
+  .standard-shell .app-breadcrumb { display:flex; flex:1; min-width:0; margin-right:0; }
+  .home-location-label { display:none; }
+  .home-mobile-brand { display:block; }
+  .home-mobile-brand .brand { margin:0; gap:6px; font-size:18px; white-space:nowrap; }
+  .home-mobile-brand .brand-symbol { width:26px; height:26px; }
+  .standard-shell .app-breadcrumb .brand { display:flex; }
+  .standard-shell .app-header > .app-product-switcher { display:none; }
+  .standard-shell .app-account { flex-shrink:0; }
+  .standard-shell .app-account > summary { min-height:44px; }
+  .standard-shell .app-account > summary > span:not(.app-avatar) { display:none; }
+  .standard-shell .app-avatar { width:30px; height:30px; }
+  .standard-shell .home-demo-badge { padding:4px 8px; }
+  .standard-shell .app-sidebar .home-mobile-product-nav { display:grid; margin-top:16px; border-top:1px solid #38383b; padding-top:10px; }
+  .standard-shell .app-content { padding:18px 20px 30px; }
+  .activity-center-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:'practice practice' 'arena arena' 'challenges community' 'recent recent'; gap:20px 16px; }
+  .home-card-copy h2 { max-width:330px; }
+  .home-card-art { height:244px; }
+  .home-community-intro { grid-template-columns:minmax(0,1fr) 80px; padding-inline:14px; }
+  .home-community-intro img { width:80px; }
+  .activity-section-heading h2 { font-size:20px; }
+  .home-challenge-copy strong { font-size:14px; }
+  .home-challenge-list a { gap:10px; padding:12px; }
+  .home-theme-links a { min-height:36px; }
+}
+@media(max-width:700px) {
+  .standard-shell .app-content { padding:14px 14px 28px; }
+  .activity-center-heading { margin-bottom:12px; }
+  .activity-center-heading h1 { font-size:26px; line-height:32px; margin-bottom:2px; }
+  .activity-center-heading > p { font-size:14px; line-height:20px; }
+  .activity-center-grid { grid-template-columns:minmax(0,1fr); grid-template-areas:'practice' 'arena' 'challenges' 'community' 'recent'; gap:16px; }
+  .home-activity-card { min-height:244px; padding:18px 17px 13px; grid-template-columns:minmax(0,56fr) minmax(0,44fr); gap:12px 0; }
+  .home-card-copy h2 { font-size:28px; line-height:30px; max-width:190px; }
+  .home-activity-label { font-size:13px; margin-bottom:16px; }
+  .home-card-description { font-size:14px; line-height:20px; margin-top:10px; }
+  .home-card-art { position:static; grid-column:2; grid-row:1; height:148px; width:calc(100% + 14px); align-self:center; transform:translateY(15px); }
+  .home-card-actions { grid-column:1/-1; max-width:100%; gap:15px; }
+  .home-card-actions > .activity-button { padding-inline:14px; }
+  .home-arena-card { min-height:258px; }
+  .home-arena-card .home-activity-label { margin-bottom:16px; }
+  .home-demo-action { gap:5px; }
+  .home-demo-action > p { font-size:12px; }
+  .activity-section-heading { margin-bottom:9px; min-height:30px; }
+  .activity-section-heading h2 { font-size:21px; line-height:27px; }
+  .activity-section-heading > a { font-size:12px; padding:0; min-height:44px; }
+  .home-challenge-list a { grid-template-columns:32px minmax(0,1fr) auto 12px; min-height:67px; gap:10px; padding:12px 13px; }
+  .home-challenge-copy strong { font-size:14px; line-height:20px; }
+  .home-challenge-copy > span { font-size:12px; line-height:18px; }
+  .home-challenge-difficulty { font-size:12px; }
+  .home-challenge-list .activity-chevron { width:12px; }
+  .home-theme-links { margin-top:12px; gap:6px; }
+  .home-theme-links a { padding-inline:10px; }
+  .home-community-intro { padding:15px 18px; grid-template-columns:minmax(0,1fr) 116px; min-height:92px; }
+  .home-community-intro img { width:116px; height:62px; }
+  .home-community-intro h3 { font-size:17px; line-height:23px; }
+  .home-community-panel { min-height:244px; }
+  .home-community-body { padding:12px 18px 16px; }
+  .home-community-body > p:first-child { margin-bottom:8px; }
+  .home-recent-work { gap:12px; padding:12px; min-height:74px; }
+  .home-draft-symbol { width:20px; height:28px; background:transparent; border:0; }
+  .home-recent-copy h2 { font-size:15px; line-height:20px; }
+  .home-recent-copy p { font-size:12px; line-height:18px; }
+  .activity-text-action { max-width:94px; font-size:12px; padding:6px 0 6px 6px; }
+  .activity-text-action .activity-chevron { display:none; }
+}
+@media(max-width:360px) {
+  .home-mobile-brand .brand-name { display:none; }
+  .activity-center-heading h1 { font-size:25px; }
+  .home-activity-card { grid-template-columns:minmax(0,60fr) minmax(0,40fr); padding-inline:15px; }
+  .home-card-copy h2 { font-size:25px; line-height:28px; }
+  .home-card-art { height:134px; }
+  .home-card-description { font-size:13px; }
+  .home-card-actions { gap:12px; }
+  .activity-button { font-size:13px; padding-inline:10px; }
+  .activity-section-heading h2 { font-size:19px; }
+  .home-challenge-list a { grid-template-columns:28px minmax(0,1fr) auto 10px; gap:7px; padding-inline:10px; }
+  .home-challenge-symbol { width:28px; height:30px; }
+  .home-community-intro { padding-inline:14px; grid-template-columns:minmax(0,1fr) 74px; gap:7px; }
+  .home-community-intro img { width:74px; }
+  .home-community-intro h3 { font-size:16px; }
+  .home-community-intro p { font-size:11px; }
+  .home-community-body { padding-inline:14px; }
+}
+@media(prefers-reduced-motion:reduce) { .activity-center :is(a,button) { transition:none; } .activity-center .activity-button:active { transform:none; } }

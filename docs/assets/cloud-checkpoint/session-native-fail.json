@@ -1,0 +1,14 @@
+{
+  "result": "FAIL",
+  "stage": "session-TEACHER",
+  "checks": [
+    "/api/v1/health: 200 real",
+    "/api/v1/health/ready: 200 real",
+    "Visitante: três páginas públicas sem chamadas à API mesmo bloqueada; demonstração deliberada → Prática/Education → site; cinco larguras, menu/Escape/foco sem overflow",
+    "TEACHER: Standard sem requests Education, catálogo em linhas, filtros com/sem rascunho e busca vazia recuperável",
+    "TEACHER: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado"
+  ],
+  "error": "expect(locator).toBeVisible() failed\n\nLocator: locator('.classroom-review-inbox [role=\"alert\"]')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.classroom-review-inbox [role=\"alert\"]') with timeout 30000ms\n  - waiting for locator('.classroom-review-inbox [role=\"alert\"]')\n",
+  "errors": [],
+  "consoleErrors": []
+}

@@ -1,5 +1,7 @@
 # DevLeague — documentação de produto e arquitetura
 
+> Checkpoint de apresentação aprovado e handoff ChatGPT: [68](docs/68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md). Roteiro vigente e discussões sintéticas isoladas: [69](docs/69_PRESENTATION_DEMO_DATA.md).
+
 > **Apresentação de 11/12/2026:** Standard e Education compartilham conta e sessão
 > no frontend React/Vite, com espaços de trabalho próprios. Standard abre no
 > Início (`/home`), com Praticar, Arena e Comunidade; Biblioteca em `/practice`.

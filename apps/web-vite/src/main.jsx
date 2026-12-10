@@ -19,6 +19,9 @@ import './website.css';
 import './product-experiences.css';
 import './practice-library.css';
 import './standard-pillars.css';
+import './activity-center.css';
+import './standard-shell.css';
+import './standard-presentation.css';
 
 const navigation = [
   { path: '/home', title: 'Início' },

@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-10",
+  "branch": "feat/standard-practice",
+  "commit": "20a2847f57557189feace91df6903489f9e026b2",
+  "applicationCommit": "c1f960da321c9b567f0e5f1d0dfe85a00a9e231d",
+  "localURL": "http://127.0.0.1:5173/",
+  "previewURL": "https://dev-league-5l5zs5kmd-otavio-moury-s-projects.vercel.app/home",
+  "environment": {
+    "node": "24.24.0",
+    "globalNodePreserved": "26.12.1",
+    "pnpm": "11.16.0",
+    "browser": "Installed Google Chrome via Playwright",
+    "frontendPID": 15340,
+    "systemClockUnchanged": true,
+    "windowsAheadSeconds": 10800,
+    "timeService": "Unsynchronized, Local CMOS Clock",
+    "resync": "FAIL: Access denied 0x80070005",
+    "securityPoliciesChanged": false,
+    "privateFilesUnchanged": true,
+    "lockfileChanged": false
+  },
+  "commands": {
+    "frontendTests": {
+      "command": "pnpm.cmd --filter @devleague/web-vite test",
+      "result": "PASS",
+      "passed": 56,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frontendLint": {
+      "command": "pnpm.cmd exec eslint apps/web-vite/src --max-warnings=0",
+      "result": "PASS"
+    },
+    "frontendBuild": {
+      "command": "pnpm.cmd --filter @devleague/web-vite build",
+      "result": "PASS",
+      "warning": "Existing Monaco chunks larger than 500 kB"
+    },
+    "backendBuild": {
+      "command": "pnpm.cmd --filter @devleague/api... build",
+      "result": "PASS"
+    },
+    "backendGates": {
+      "command": "pnpm.cmd --filter @devleague/api exec vitest run src/hosting/pilot-environment.test.ts src/matchmaking/matchmaking.service.test.ts src/matches/matches.controller.test.ts",
+      "result": "FAIL",
+      "passed": 23,
+      "failed": 1,
+      "reason": "POSIX path expected by pilot-environment.test.ts:19 differs from node:path.resolve on Windows",
+      "expected": "/tmp/devleague-api/supabase-ca.crt",
+      "actual": "C:\\tmp\\devleague-api\\supabase-ca.crt",
+      "sourceAndAssertionsChanged": false
+    }
+  },
+  "historical": {
+    "source": "docs/assets/pillars/preview-verification.json",
+    "conclusion": {
+      "pillars": "PASS",
+      "sessionSuite": "FAIL",
+      "sessionFunctionalChecksCompleted": true,
+      "unresolved": "A suíte de sessão concluiu as jornadas mas falhou no assert final de console devido a net::ERR_NETWORK_CHANGED. Não houve pageerror. Recurso causador não foi correlacionado nos logs originais. Sem terceiro retry de suíte completa.",
+      "classification": "Falha de transporte/rede observada, sem mudança de aplicação entre tentativas; não é aceite integral de console limpo."
+    },
+    "rewritten": false
+  },
+  "nativeClock": {
+    "demo": {
+      "result": "PASS",
+      "mode": "Demonstração explícita, contexto de navegador isolado, sem autenticação ou prova de persistência remota",
+      "checks": [
+        "Landing e páginas públicas Prática/Education renderizam sem API",
+        "Prática demo: Biblioteca → desafio → salvar/refresh → Monaco/fallback → Meus rascunhos → texto exato",
+        "Coleções demonstrativas abrem o catálogo filtrado",
+        "Arena demonstrativa: preparação, Monaco/fallback e encerramento; sem execução ou rival online",
+        "Comunidade demo: identidades por aba, pergunta/resposta/útil e persistência local",
+        "Education demo: professor cria turma local, troca Standard/Education preserva contexto, aluno tem navegação própria",
+        "Landing, Início, Biblioteca, Coleções, rascunhos, Arena, Comunidade, Perfil e Education em cinco larguras sem overflow"
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "apiRequests": []
+    },
+    "localPillarsAttempt1": {
+      "result": "FAIL",
+      "stage": "login",
+      "error": "expect(locator).toHaveCount(expected) failed\n\nLocator:  locator('.standard-pillars a')\nExpected: 3\nReceived: 0\nTimeout:  30000ms\n\nCall log:\n  - Expect \"toHaveCount\" locator('.standard-pillars a') with timeout 30000ms\n  - waiting for locator('.standard-pillars a')\n    63 × locator resolved to 0 elements\n       - unexpected value \"0\"\n",
+      "checks": [],
+      "errors": [],
+      "consoleErrors": [],
+      "forbiddenRequests": []
+    },
+    "localPillarsAttempt2": {
+      "result": "FAIL",
+      "stage": "layouts",
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'Failed to load resource: the server responded with a status of 429 ()',\n+   'AuthApiError: Request rate limit reached\\n' +\n+     '    at handleError2 (http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12368:9)\\n' +\n+     '    at async _handleRequest2 (http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12408:5)\\n' +\n+     '    at async _request (http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12393:16)\\n' +\n+     '    at async http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:18222:16\\n' +\n+     '    at async http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12055:26',\n+   'AuthApiError: Request rate limit reached\\n' +\n+     '    at handleError2 (http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12368:9)\\n' +\n+     '    at async _handleRequest2 (http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12408:5)\\n' +\n+     '    at async _request (http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12393:16)\\n' +\n+     '    at async http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:18222:16\\n' +\n+     '    at async http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12055:26'\n+ ]\n- []\n",
+      "checks": [
+        "Conta real: home com três pilares, ação principal, Arena indisponível, comunidade sem posts fictícios e perfil próprio sem e-mail; Enter e refresh",
+        "Demo local: autora e respondente em abas com identidades independentes, pergunta/código inertes, resposta, ownership de útil, atualização entre abas e refresh persistido; saída cancelada preserva texto",
+        "Outra conta real não vê posts demonstrativos; outro contexto de navegador tem demonstração vazia",
+        "Erro de armazenamento preserva texto sem publicar; dados locais corrompidos têm recuperação explícita",
+        "Arena: confirmação explícita, editor/fallback/Monaco e encerramento demonstrativos; sem envio, judge ou vencedor",
+        "Home, Arena, Comunidade, Perfil, Biblioteca, Coleções e demos em 1440/1024/768/390/320 sem overflow; menu/Escape/foco"
+      ],
+      "errors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 429 ()",
+        "AuthApiError: Request rate limit reached\n    at handleError2 (http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12368:9)\n    at async _handleRequest2 (http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12408:5)\n    at async _request (http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12393:16)\n    at async http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:18222:16\n    at async http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12055:26",
+        "AuthApiError: Request rate limit reached\n    at handleError2 (http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12368:9)\n    at async _handleRequest2 (http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12408:5)\n    at async _request (http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12393:16)\n    at async http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:18222:16\n    at async http://127.0.0.1:5173/node_modules/.vite/deps/@supabase_supabase-js.js?v=123753bd:12055:26"
+      ],
+      "forbiddenRequests": []
+    },
+    "localSession": {
+      "result": "FAIL",
+      "stage": "session-TEACHER",
+      "checks": [
+        "/api/v1/health: 200 real",
+        "/api/v1/health/ready: 200 real",
+        "Visitante: três páginas públicas sem chamadas à API mesmo bloqueada; demonstração deliberada → Prática/Education → site; cinco larguras, menu/Escape/foco sem overflow"
+      ],
+      "error": "expect(locator).toBeVisible() failed\n\nLocator: locator('.library-rows')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.library-rows') with timeout 30000ms\n  - waiting for locator('.library-rows')\n",
+      "errors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 429 ()"
+      ]
+    },
+    "hostedSessionAttempt1": {
+      "result": "FAIL",
+      "stage": "session-TEACHER",
+      "checks": [
+        "/api/v1/health: 200 real",
+        "/api/v1/health/ready: 200 real",
+        "Visitante: três páginas públicas sem chamadas à API mesmo bloqueada; demonstração deliberada → Prática/Education → site; cinco larguras, menu/Escape/foco sem overflow",
+        "TEACHER: Standard sem requests Education, catálogo em linhas, filtros com/sem rascunho e busca vazia recuperável"
+      ],
+      "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Início' })\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'Início' }) with timeout 30000ms\n  - waiting for getByRole('heading', { name: 'Início' })\n",
+      "errors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 429 ()"
+      ]
+    }
+  },
+  "controlledBrowserClock": {
+    "condition": "Only Playwright page.clock.setSystemTime aligned to the HTTPS Render Date header (~-10800 seconds). The Windows clock and application source remain unchanged. This does not approve native-clock operation.",
+    "localSession": {
+      "result": "PASS",
+      "origin": "http://127.0.0.1:5173",
+      "mode": "Serviços reais de desenvolvimento; contas sintéticas autorizadas; nenhum emissor ou resposta HTTP fabricada",
+      "checks": [
+        "/api/v1/health: 200 real",
+        "/api/v1/health/ready: 200 real",
+        "Visitante: três páginas públicas sem chamadas à API mesmo bloqueada; demonstração deliberada → Prática/Education → site; cinco larguras, menu/Escape/foco sem overflow",
+        "TEACHER: Standard sem requests Education, catálogo em linhas, filtros com/sem rascunho e busca vazia recuperável",
+        "TEACHER: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+        "TEACHER: home Education própria, cinco larguras, contexto real; portal com Escape/foco; inbox selecionado com erro/retry sem falso zero (professor)",
+        "TEACHER: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+        "TEACHER: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login",
+        "STUDENT: Standard sem requests Education, catálogo em linhas, filtros com/sem rascunho e busca vazia recuperável",
+        "STUDENT: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+        "STUDENT: home Education própria, cinco larguras, contexto real; portal com Escape/foco; inbox selecionado com erro/retry sem falso zero (professor)",
+        "STUDENT: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+        "Standard preserva texto pendente ao passar por Arena/Comunidade/Perfil, cancela entrada na demo e retoma desafio/linguagem corretos",
+        "Standard real: Monaco/pendência, saída cancelada, salvar/refresh, painéis mobile 320; texto anterior restaurado",
+        "STUDENT: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login"
+      ],
+      "errors": [],
+      "consoleErrors": []
+    },
+    "library": {
+      "result": "PASS",
+      "origin": "http://127.0.0.1:5173",
+      "checks": [
+        "Destino Coleções preservado pelo login e refresh",
+        "Todos os links de coleção abrem o filtro e a contagem correspondentes",
+        "Busca+dificuldade, filtros com/sem rascunho, vazio recuperável e filtros após refresh",
+        "Biblioteca, Coleções, rascunhos e editor em 1440/1024/768/390/320 sem overflow",
+        "Linha abre com Enter; Education e sessão preservados após refresh"
+      ],
+      "errors": []
+    },
+    "hostedSessionAttempt2": {
+      "result": "PASS",
+      "origin": "https://dev-league-5l5zs5kmd-otavio-moury-s-projects.vercel.app",
+      "mode": "Serviços reais de desenvolvimento; contas sintéticas autorizadas; nenhum emissor ou resposta HTTP fabricada",
+      "checks": [
+        "/api/v1/health: 200 real",
+        "/api/v1/health/ready: 200 real",
+        "Visitante: três páginas públicas sem chamadas à API mesmo bloqueada; demonstração deliberada → Prática/Education → site; cinco larguras, menu/Escape/foco sem overflow",
+        "TEACHER: Standard sem requests Education, catálogo em linhas, filtros com/sem rascunho e busca vazia recuperável",
+        "TEACHER: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+        "TEACHER: home Education própria, cinco larguras, contexto real; portal com Escape/foco; inbox selecionado com erro/retry sem falso zero (professor)",
+        "TEACHER: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+        "TEACHER: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login",
+        "STUDENT: Standard sem requests Education, catálogo em linhas, filtros com/sem rascunho e busca vazia recuperável",
+        "STUDENT: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+        "STUDENT: home Education própria, cinco larguras, contexto real; portal com Escape/foco; inbox selecionado com erro/retry sem falso zero (professor)",
+        "STUDENT: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+        "Standard preserva texto pendente ao passar por Arena/Comunidade/Perfil, cancela entrada na demo e retoma desafio/linguagem corretos",
+        "Standard real: Monaco/pendência, saída cancelada, salvar/refresh, painéis mobile 320; texto anterior restaurado",
+        "STUDENT: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login"
+      ],
+      "errors": [],
+      "consoleErrors": []
+    }
+  },
+  "hostedArtifact": {
+    "result": "PASS",
+    "origin": "https://dev-league-5l5zs5kmd-otavio-moury-s-projects.vercel.app",
+    "access": "Temporary authorized share cookie, scoped to Preview; no persistent auth state",
+    "assets": [
+      {
+        "path": "/assets/index-BFUZMUKZ.js",
+        "sha256": "6b6dea67dfb396883bb179c3761e1882fd3510a98528ff7436fac579bd78e4e0"
+      },
+      {
+        "path": "/assets/index-DvyDrdTD.css",
+        "sha256": "8c3d160baefea2e799b0d25274025dec29d12d54ae5544c6fdce1905da448c53"
+      }
+    ],
+    "health": [
+      {
+        "path": "/api/v1/health",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/health/ready",
+        "status": 200
+      }
+    ],
+    "unauthenticatedStatus": 302
+  },
+  "scope": {
+    "designChanged": false,
+    "backendChanged": false,
+    "schemaChanged": false,
+    "deploymentsCreated": false,
+    "gatesEnabled": false,
+    "mainOrTagsChanged": false,
+    "hostingPlansChanged": false,
+    "arena": "Demonstration only; no multiplayer/judge/rating",
+    "community": "Browser-local demonstration only; no persistent connected social features"
+  },
+  "conclusion": {
+    "demo": "PASS with native Windows clock",
+    "connected": "PASS only with controlled browser clock; ordinary Windows browser remains blocked pending administrator time synchronization",
+    "presentation": "Demonstration fallback ready; synchronize Windows time before connected rehearsal",
+    "furtherDesignWork": "Stopped for user inspection"
+  }
+}

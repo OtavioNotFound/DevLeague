@@ -31,6 +31,7 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
   useEffect(() => { const close = () => setOpen(false); window.addEventListener('devleague-context-navigation',close); return () => window.removeEventListener('devleague-context-navigation',close); }, []);
   const preview = new URLSearchParams(location.search).get('mode') === 'preview';
   const education = path === '/education';
+  const standardShell = !education;
   const draftView = ['/home', '/dashboard', '/practice'].includes(path) && new URLSearchParams(location.search).get('draft') === 'with';
   const practice = ['/practice', '/collections', '/dashboard'].includes(path) || path.startsWith('/practice/');
   const current = education ? 'Education' : path === '/home' ? 'Início' : path === '/arena' ? 'Arena' : path === '/community' ? 'Comunidade' : path === '/profile' ? 'Meu perfil' : path === '/collections' ? 'Coleções' : draftView ? 'Meus rascunhos' : path.startsWith('/practice/') ? 'Editor' : 'Biblioteca';
@@ -54,7 +55,7 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
     finally { setSigningOut(false); }
   }
   return <NavigationSlot.Provider value={slot}>
-    <div className={'application-shell ' + (education ? 'product-education' : 'product-standard') + (open ? ' application-shell--open' : '')} onKeyDown={event => { if(event.key === 'Escape' && open && event.target.closest('#app-navigation')) { event.stopPropagation(); setOpen(false); menu.current?.focus(); } }}>
+    <div className={'application-shell ' + (education ? 'product-education' : 'product-standard') + (standardShell ? ' standard-shell' : '') + (open ? ' application-shell--open' : '')} onKeyDown={event => { if(event.key === 'Escape' && open && event.target.closest('#app-navigation')) { event.stopPropagation(); setOpen(false); menu.current?.focus(); } }}>
       <aside className="app-sidebar" id="app-navigation" aria-label="Navegação da plataforma" onClick={e => { if(e.target.closest('a')) setOpen(false); }}>
         <Brand navigate={link} homeHref="/" />
         <p className="app-product-name">{education ? 'Education' : 'Standard'}<span>{education ? 'Espaço da turma' : 'Prática, Arena e Comunidade'}</span></p>
@@ -71,15 +72,17 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
           <p>Fora desta apresentação. Explore os registros do piloto.</p>
           {[['/talent','Talent'],['/developers','Platform API'],['/arena','Arena']].map(([href,label]) => <a key={href} href={href} onClick={link}>{label}<span>Experimental</span></a>)}
         </details>
-        <div className="app-sidebar-footer">{!education && <a href={productHref(lastEducation.current, preview)} onClick={link}>Acessar Education <span aria-hidden="true">↗</span></a>}<a href="/" onClick={link}>Conhecer o site</a>{education && <p>Aprender construindo.</p>}</div>
+        {standardShell && <nav className="home-mobile-product-nav" aria-label="Trocar produto"><a href={productHref(lastEducation.current, preview)} onClick={link}><NavIcon name="education"/>Education</a></nav>}
+        <div className="app-sidebar-footer">{!education && !standardShell && <a href={productHref(lastEducation.current, preview)} onClick={link}>Acessar Education <span aria-hidden="true">↗</span></a>}<a href="/" onClick={link}>Conhecer o site</a>{education && <p>Aprender construindo.</p>}</div>
       </aside>
       <div className="app-body">
         <header className="app-header">
-          <button ref={menu} className="button quiet app-menu-toggle" aria-expanded={open} aria-controls="app-navigation" onClick={() => setOpen(!open)}>{open ? 'Fechar menu' : 'Menu'} <span aria-hidden="true">☰</span></button>
-          <nav className="app-breadcrumb" aria-label="Localização"><a href="/" onClick={link}>DevLeague</a><span aria-hidden="true">/</span><span aria-current="page">{current}</span></nav>
+          <button ref={menu} className="button quiet app-menu-toggle" aria-label={standardShell ? (open ? 'Fechar menu' : 'Menu') : undefined} aria-expanded={open} aria-controls="app-navigation" onClick={() => setOpen(!open)}>{standardShell ? 'Menu' : open ? 'Fechar menu' : 'Menu'} <span aria-hidden="true">{standardShell && open ? '×' : '☰'}</span></button>
+          <nav className="app-breadcrumb" aria-label="Localização">{standardShell ? <><span className="home-location-label" aria-current="page">{current}</span><span className="home-mobile-brand"><Brand navigate={link} homeHref="/"/></span></> : <><a href="/" onClick={link}>DevLeague</a><span aria-hidden="true">/</span><span aria-current="page">{current}</span></>}</nav>
+          {standardShell && preview && <span className="home-demo-badge" role="note"><span aria-hidden="true"/>Demonstração</span>}
           <nav className="app-product-switcher" aria-label="Trocar produto"><a href={productHref(education ? lastStandard.current : location.pathname + location.search, preview)} onClick={link} aria-current={!education ? 'page' : undefined}>Standard</a><a href={productHref(education ? location.pathname + location.search : lastEducation.current, preview)} onClick={link} aria-current={education ? 'page' : undefined}>Education</a></nav>
           <details className="app-account" ref={account} onKeyDown={e => { if(e.key === 'Escape') { account.current.open = false; account.current.querySelector('summary').focus(); } }}>
-            <summary aria-label="Minha conta"><span className="app-avatar" aria-hidden="true">{session ? (session.user.email || 'D').slice(0,1).toUpperCase() : 'D'}</span><span>Minha conta</span><span aria-hidden="true">⌄</span></summary>
+            <summary aria-label="Minha conta"><span className="app-avatar" aria-hidden="true">{session ? (session.user.email || 'D').slice(0,1).toUpperCase() : 'D'}</span><span>{standardShell ? 'Conta' : 'Minha conta'}</span><span aria-hidden="true">⌄</span></summary>
             <div className="app-account-panel">
               <strong>{preview ? 'Demonstração local' : session ? 'Conta DevLeague' : 'Boas-vindas ao DevLeague'}</strong>
               <p>{loading ? 'Restaurando sessão…' : session ? session.user.email : 'Entre para acessar seus dados em qualquer navegador.'}</p>
@@ -92,7 +95,7 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
             </div>
           </details>
         </header>
-        {preview && <div className="app-demo-indicator" role="note"><span className="app-status-dot"/><strong>Demonstração</strong><span>Dados fictícios</span><a href="/" onClick={link}>Voltar ao site</a></div>}
+        {preview && !standardShell && <div className="app-demo-indicator" role="note"><span className="app-status-dot"/><strong>Demonstração</strong><span>Dados fictícios</span><a href="/" onClick={link}>Voltar ao site</a></div>}
         <main id="conteudo" className="app-content" ref={mainRef} tabIndex={-1}>{children}</main>
       </div>
     </div>

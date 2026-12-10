@@ -309,7 +309,7 @@ function ConnectedBody({ path, navigate, auth, owner }) {
             draft.language === challenge.resumeLanguage)
       ) || {}
   };
-  if (path === '/home') return <Dashboard repository={repository} navigate={navigate} loading={!data && !error}/>;
+  if (path === '/home') return <Dashboard collection={collection} repository={repository} navigate={navigate} loading={!data && !error} catalogError={error} retryCatalog={() => retry(value => value + 1)}/>;
   if (path === '/collections') return <Collections collection={collection} navigate={navigate}/>;
   if (!collection.length)
     return (

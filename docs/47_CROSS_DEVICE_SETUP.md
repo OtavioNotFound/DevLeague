@@ -1,5 +1,12 @@
 # 47 — Retomar no computador do curso
 
+> Checkpoint de apresentação aprovado e handoff ChatGPT: [68](68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md). Roteiro vigente e discussões sintéticas isoladas: [69](69_PRESENTATION_DEMO_DATA.md).
+
+> Checkout Windows efetivamente recuperado em 10/12: HEAD `20a2847`, Vite em
+> `http://127.0.0.1:5173/`. **Hora do Windows três horas adiantada; sincronização
+> exige administrador.** Ver [65 — resultados e ambiente real do curso](65_COURSE_RECOVERY_2026_12_10.md)
+> antes de repetir o setup abaixo. pnpm já existe; não reinstalar ferramentas.
+
 Atualizado em 10/12/2026. Branch **`feat/standard-practice`**.
 Aplicação implantada **`c1f960da321c9b567f0e5f1d0dfe85a00a9e231d`**.
 O HEAD pode conter um handoff posterior sem mudança de aplicação; confira o remoto.

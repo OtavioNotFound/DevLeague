@@ -1,0 +1,83 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "width": 320,
+      "keyboardNavigation": "PASS",
+      "areas": [
+        "Início",
+        "Praticar",
+        "Coleções",
+        "Meus rascunhos",
+        "Arena",
+        "Comunidade",
+        "Perfil"
+      ]
+    },
+    {
+      "width": 390,
+      "keyboardNavigation": "PASS",
+      "areas": [
+        "Início",
+        "Praticar",
+        "Coleções",
+        "Meus rascunhos",
+        "Arena",
+        "Comunidade",
+        "Perfil"
+      ]
+    },
+    {
+      "width": 768,
+      "keyboardNavigation": "PASS",
+      "areas": [
+        "Início",
+        "Praticar",
+        "Coleções",
+        "Meus rascunhos",
+        "Arena",
+        "Comunidade",
+        "Perfil"
+      ]
+    },
+    {
+      "width": 1024,
+      "keyboardNavigation": "PASS",
+      "areas": [
+        "Início",
+        "Praticar",
+        "Coleções",
+        "Meus rascunhos",
+        "Arena",
+        "Comunidade",
+        "Perfil"
+      ]
+    },
+    {
+      "width": 1440,
+      "keyboardNavigation": "PASS",
+      "areas": [
+        "Início",
+        "Praticar",
+        "Coleções",
+        "Meus rascunhos",
+        "Arena",
+        "Comunidade",
+        "Perfil"
+      ]
+    },
+    {
+      "width": 1920,
+      "keyboardNavigation": "PASS",
+      "areas": [
+        "Início",
+        "Praticar",
+        "Coleções",
+        "Meus rascunhos",
+        "Arena",
+        "Comunidade",
+        "Perfil"
+      ]
+    }
+  ]
+}
