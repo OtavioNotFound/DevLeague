@@ -88,9 +88,9 @@ novos desafios, turmas ou avaliações para preencher o design.
 O sandbox inicial bloqueou Vite (`listen EPERM`) e Chromium (`setsockopt EPERM`);
 nenhuma jornada havia sido executada. Após a atualização de permissões do usuário,
 Vite/Chromium e os serviços reais funcionaram. O primeiro push pelo terminal também
-falhou por DNS nesse ambiente inicial. Um commit Git remoto intermediário foi
-criado pelo conector, sem mover a branch; o histórico publicado deve ser conferido
-pelo SHA da branch, e não por esse objeto sem referência.
+falhou por DNS nesse ambiente inicial. O helper de credenciais também bloqueou o push posterior. A publicação foi
+feita pelo conector GitHub, comparando a árvore completa com o commit local e
+sincronizando o checkout depois. Não houve force push.
 A primeira regressão de Education encontrou overflow por regra compartilhada;
 a versão corrigida passou. Os resultados acima são das execuções posteriores.
 
@@ -128,3 +128,32 @@ novo projeto Education completo e concorrência entre contas no backend. Conflit
 409 e preservação de texto foram revalidados nos testes unitários existentes.
 Backend, contratos, gates, main, marcos e configuração privada preservados.
 Sem nova infraestrutura ou serviços pagos; Render Free mantém seu possível cold start.
+
+## Publicação e aceite do Preview
+
+- Projeto existente `dev-league-web`, equipe `otavio-moury-s-projects`, sem nova infraestrutura.
+- Aplicação publicada: **`13251184c1c0b694eb258ecaec4a863db72db931`**.
+- Preview: **https://dev-league-mhs3kss7w-otavio-moury-s-projects.vercel.app/practice**.
+- Deployment `dpl_Cgkc7qkBYQweJ7TXa4YDYURNnmwW`, **READY**, origem Git, target Preview, branch/SHA conferidos.
+- Build remoto em cerca de 28 segundos. Artefatos JS/CSS comparados por SHA-256 com o build local: **iguais**.
+- Health/readiness **200**; sem autenticação Vercel, `/practice` retorna **302**. Proteção mantida.
+- `library-browser-smoke.mjs`: **PASS no Preview**, com conta real, cinco larguras e console limpo.
+- `site-session-browser-smoke.mjs` com escrita sintética opt-in: **PASS no Preview**, professor/aluno, conta/sessão/refresh/nova aba/logout, Monaco, pendência/retomada/saída cancelada, save/refresh e restauração; Education nas cinco larguras e zero erros inesperados.
+- As cinco capturas principais e as capturas 1024/320 acima são agora do Preview testado. Monaco adicional é da validação local com a mesma aplicação.
+- Relatório publicado: [preview-verification.json](assets/library/preview-verification.json).
+- Primeira tentativa de browser antes do estado READY recebeu 403; a repetição após READY passou. Isso foi uma falha intermediária de acesso, não evidência de fluxo executado.
+
+Reprodução com OIDC temporário restrito à origem exata (sem copiar tokens para comandos):
+
+```bash
+TEST_FRONTEND_ORIGIN=https://dev-league-mhs3kss7w-otavio-moury-s-projects.vercel.app \
+  LIBRARY_REPORT_DIRECTORY=output/playwright/library-preview \
+  npx --yes vercel@68.7.0 env run --project dev-league-web \
+  --scope otavio-moury-s-projects -- node scripts/library-browser-smoke.mjs
+npx --yes vercel@68.7.0 env run --project dev-league-web \
+  --scope otavio-moury-s-projects -- node scripts/library-artifact-smoke.mjs
+```
+
+O commit posterior de handoff atualiza somente documentação, capturas e o teste
+de artefato; não muda a aplicação do SHA acima. O Preview imutável acima é o alvo
+realmente conferido, independentemente de um build adicional de documentação.

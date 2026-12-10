@@ -4,6 +4,8 @@
 
 **Verificado:** base `c2bc38a`, branch `feat/standard-practice`. Biblioteca compacta/Coleções implementadas em React/Vite; aliases, contratos e workspace de rascunhos mantidos. 49 testes PASS, lint/build PASS. Após atualização de permissões, quatro smokes de navegador passaram: cinco larguras, sessão real, filtros/links/contagens, Monaco/persistência/saída e regressão Education professor/aluno. Estados vazios/loading/erro foram testados com simulações HTTP identificadas. Referências WebP de Downloads e capturas reais inspecionadas; filtros mobile e CSS compartilhado corrigidos. Vite em `http://127.0.0.1:5173/`. [Documento 63](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md). O estado abaixo é histórico da implementação anterior.
 
+**Preview atual:** [Biblioteca protegida](https://dev-league-mhs3kss7w-otavio-moury-s-projects.vercel.app/practice), aplicação `1325118`, READY e artefato conferido. Ver aceite no documento 63.
+
 ## Rodada 62 — experiências próprias, 09/12/2026
 
 - Branch `feat/standard-practice`, base remota conferida `8f1e246`. Implementação enviada/implantada **`202bc56e35a95a1562f7b8ef9e97e015bb1be50f`**. Handoff posterior não altera a aplicação.
@@ -18,4 +20,4 @@
 
 Inbox por atividade, sem agregado institucional. Render Free pode ter cold start. Proteção Vercel é separada do login DevLeague e Auth não cruza origens. Sem judge/XP/streaks/ranking/conclusão automática, fila offline durável ou merge automático. Education demo reinicia no refresh. Safari/Firefox, leitor de tela, expiração natural, novo projeto hospedado completo e aceite integral de concorrência não reexecutados nesta rodada.
 
-Fontes atuais: [62](../docs/62_DISTINCT_PRODUCT_WORKSPACES.md), [[Decisions]], [[Product Design]], [[Session Handoff]]. Histórico de site/login [61](../docs/61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md); aceite [55](../docs/55_STANDARD_HOSTED_ACCEPTANCE.md). Próxima prioridade em [[Backlog]].
+Fontes atuais: [63](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md) e histórico [62](../docs/62_DISTINCT_PRODUCT_WORKSPACES.md), [[Decisions]], [[Product Design]], [[Session Handoff]]. Histórico de site/login [61](../docs/61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md); aceite [55](../docs/55_STANDARD_HOSTED_ACCEPTANCE.md). Próxima prioridade em [[Backlog]].
