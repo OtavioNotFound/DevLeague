@@ -13,3 +13,7 @@ Site público: hero original com composição fiel do desafio, CTA concreta e de
 ## Direção vigente — rodada 62
 
 Correção explícita: experiência Standard compacta e visual de prática, Education estruturada por turma. Não repetir o dashboard editorial unificado; compartilhar autenticação e identidade não implica interfaces iguais. Hub/catálogo Standard são a âncora visual antes do editor. Education prioriza preparar, entregar e revisar; sem promoção de prática acima das tarefas da turma. [Documento 62](../docs/62_DISTINCT_PRODUCT_WORKSPACES.md) substitui a composição anterior.
+
+## Direção vigente — rodada 63
+
+**Decisão explícita:** Biblioteca em lista compacta é o destino principal; `/home` e `/dashboard` são aliases. Coleções separadas em `/collections`, derivadas somente dos temas reais e com links para os mesmos filtros. Retomada curta somente com rascunhos. O hub/banner/tiles da rodada 62 foi rejeitado. Preservar Switzer, marca, carvão e #b11226; sem métricas inventadas ou currículo. Education mantém sua composição. [Fonte e limites do aceite](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md).

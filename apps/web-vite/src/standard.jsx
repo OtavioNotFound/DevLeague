@@ -1,8 +1,9 @@
-import { ChallengePreview, languageName } from './practice-visual.jsx';
+import { languageName } from './practice-visual.jsx';
 import { ProblemStatement } from './problem-statement.jsx';
 import React, { useEffect, useState } from 'react';
 import { CodeEditor } from './code-editor.jsx';
 import { challenges, filterChallenges } from './practice-data.js';
+import { buildCollections, collectionHref } from './practice-collections.js';
 import { practiceDrafts } from './practice-drafts.js';
 import './standard.css';
 export function standardHref(href) {
@@ -24,93 +25,46 @@ export function PracticeLink({ href, navigate, children, primary = false }) {
     </a>
   );
 }
-export function ChallengeList({
-  items,
-  navigate,
-  repository = practiceDrafts
-}) {
-  return (
-    <ul className="standard-list">
-      {items.map((challenge) => {
-        const draft = repository.read(challenge);
-        return (
-          <li key={`${challenge.id}:${challenge.resumeLanguage || ''}`}>
-            <a
-              href={standardHref(
-                `/practice/${challenge.id}${draft.language ? `?language=${draft.language}` : ''}`
-              )}
-              onClick={navigate}
-            >
-              <ChallengePreview challenge={challenge}/>
-              <div className="challenge-tile-body">
-                <h3>{challenge.title}</h3>
-                <p>{challenge.summary}</p>
-                <span className="standard-topics">
-                  {challenge.topics.join(' / ')} ·{' '}
-                  {challenge.languages?.map(languageName).join(', ') || 'JavaScript'}
-                </span>
-              </div>
-              <div className="standard-row-meta">
-                <span className="standard-difficulty" data-level={challenge.difficulty}>{challenge.difficulty}</span>
-                {(draft.savedAt || draft.dirty || repository.connected) && (
-                  <span
-                    className={
-                      draft.savedAt || draft.dirty
-                        ? 'standard-draft'
-                        : 'standard-caption'
-                    }
-                  >
-                    {draft.dirty
-                      ? 'Rascunho nesta sessão'
-                      : repository.available === false
-                        ? 'Rascunhos indisponíveis'
-                        : !draft.savedAt
-                          ? 'Sem rascunho'
-                          : repository.connected
-                            ? 'Rascunho na conta'
-                            : 'Rascunho local'}
-                  </span>
-                )}
-                {repository.connected && draft.language && (
-                  <span>{languageName(draft.language)}</span>
-                )}
-                <span className="standard-open">{draft.savedAt || draft.dirty ? 'Retomar' : 'Abrir desafio'} <span aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  );
+export function ChallengeList({ items, navigate, repository = practiceDrafts }) {
+  return <ul className="library-rows standard-list">
+    {items.map(challenge => {
+      const draft = repository.read(challenge);
+      const resume = Boolean(draft.savedAt || draft.dirty);
+      return <li key={`${challenge.id}:${challenge.resumeLanguage || ''}`}>
+        <a href={standardHref(`/practice/${challenge.id}${draft.language ? `?language=${encodeURIComponent(draft.language)}` : ''}`)} onClick={navigate}>
+          <span className="library-title"><strong>{challenge.title}</strong><span className="library-topics">{challenge.topics.slice(0, 2).join(' / ')}</span></span>
+          <span className="standard-difficulty" data-level={challenge.difficulty}>{challenge.difficulty}</span>
+          <span className={'library-draft' + (resume ? ' has-draft' : '')}>{repository.available === false ? 'Indisponível' : draft.dirty ? 'Não salvo' : draft.savedAt ? 'Salvo' : 'Sem rascunho'}{resume && draft.language && <small>{languageName(draft.language)}</small>}</span>
+          <span className="library-open">{resume ? 'Retomar' : 'Abrir'}<span aria-hidden="true">↗</span></span>
+        </a>
+      </li>;
+    })}
+  </ul>;
 }
-export function Dashboard({ navigate, repository = practiceDrafts, collection = challenges }) {
-  const [, refresh] = useState(0);
-  const drafts = repository.list();
-  const last = drafts[0];
-  const challenge = last?.challenge || collection[0];
-  const fresh = collection.filter(item => { const draft = repository.read(item); return !draft.savedAt && !draft.dirty; });
-  const href = challenge ? `/practice/${challenge.id}${last?.language ? '?language=' + last.language : ''}` : '/practice';
-  return <div className="practice-hub">
-    <header className="practice-hub-heading"><div><p>Standard · prática individual</p><h1>Sua prática</h1></div><PracticeLink href="/practice" navigate={navigate}>Catálogo completo</PracticeLink></header>
-    <div className="practice-hub-grid">
-      <section className="standard-next" aria-labelledby="next-title">
-        <div className="practice-next-content"><span className="practice-next-label">{last ? 'Continue de onde parou' : 'Pronto para começar?'}</span><h2 id="next-title">{challenge?.title || 'Explore o catálogo'}</h2>
-          <p>{last ? last.dirty ? 'Há texto pendente nesta sessão. Continue e salve para guardar na conta.' : 'Seu rascunho está pronto para continuar.' : 'Leia o problema, explore os exemplos e escreva sua solução.'}</p>
-          {challenge && <div className="practice-next-meta"><span className="standard-difficulty" data-level={challenge.difficulty}>{challenge.difficulty}</span><span>{languageName(last?.language) || challenge.languages?.map(languageName).join(' / ') || 'JavaScript'}</span></div>}
-          <PracticeLink primary href={href} navigate={navigate}>{last ? 'Continuar rascunho' : 'Começar desafio'} <span aria-hidden="true">↗</span></PracticeLink>
-        </div>
-        {challenge && <ChallengePreview challenge={challenge} hero/>}
-      </section>
-      <aside className="practice-recent" aria-labelledby="recent-title"><div className="practice-panel-title"><h2 id="recent-title">Trabalho recente</h2><span>Rascunhos</span></div>
-        {repository.available === false ? <p className="practice-empty">Não foi possível consultar seus rascunhos. Atualize os dados para conferir.</p> : drafts.length ? <ul>{drafts.slice(0,4).map(draft => <li key={draft.challenge.id + (draft.language || '')}><a href={standardHref(`/practice/${draft.challenge.id}${draft.language ? '?language='+draft.language : ''}`)} onClick={navigate}><span><strong>{draft.challenge.title}</strong><small>{languageName(draft.language) || 'JavaScript'} · {draft.dirty ? 'Não salvo' : repository.connected ? 'Na conta' : 'Neste navegador'}</small></span><span aria-hidden="true">↗</span></a></li>)}</ul> : <div className="practice-empty"><span aria-hidden="true">{'{ }'}</span><p>Ainda não há rascunhos.</p><p>Abra um desafio e salve sua ideia para continuar depois.</p></div>}
-        <p className="practice-storage-note">{repository.connected ? 'Seus rascunhos ficam na conta.' : 'Demonstração: rascunhos neste navegador.'} Salvar não indica conclusão.</p>
-      </aside>
-    </div>
-    {repository.error && <section className="standard-recovery" aria-label="Recuperação dos rascunhos"><p role="alert">Não foi possível consultar seus rascunhos. {repository.error}</p><button className="button secondary" onClick={repository.retry}>Atualizar rascunhos</button></section>}
-    <div className="standard-section-heading"><h2>Para explorar</h2><a href={standardHref('/practice')} onClick={navigate}>Ver os {collection.length} desafios <span aria-hidden="true">↗</span></a></div>
-    <ChallengeList items={(fresh.length && repository.available !== false ? fresh : collection).slice(0,3)} navigate={navigate} repository={repository}/>
-    <footer className="practice-hub-footer"><p>Seu código não é executado nem avaliado automaticamente.</p>{!repository.connected && drafts.length > 0 && <button className="button quiet" onClick={() => { if(window.confirm('Apagar todos os rascunhos demonstrativos deste navegador e desta sessão?')) { challenges.forEach(item => practiceDrafts.reset(item)); refresh(v => v+1); } }}>Apagar todos os rascunhos</button>}</footer>
+// Old personal entry points remain valid and lead straight to the library.
+export function Dashboard(props) { return <Catalog {...props}/>; }
+
+function TopicSymbol({ symbol, tone }) {
+  return <span className="collection-symbol" data-tone={tone} aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={symbol}/></svg></span>;
+}
+export function Collections({ navigate, collection = challenges }) {
+  const groups = buildCollections(collection);
+  return <div className="challenge-collections">
+    <header className="library-heading"><h1>Coleções</h1><p>Escolha um tema para encontrar seu próximo desafio.</p></header>
+    {groups.length ? <ul className="collection-list">{groups.map(group => <li key={group.topic}>
+      <a href={standardHref(collectionHref(group.topic))} onClick={navigate}>
+        <TopicSymbol symbol={group.symbol} tone={group.tone}/>
+        <div className="collection-body"><h2>{group.topic}</h2><p>{group.description}</p><span>{group.count} {group.count === 1 ? 'desafio' : 'desafios'}</span></div>
+        <span className="collection-open">Explorar coleção <span aria-hidden="true">↗</span></span>
+      </a>
+    </li>)}</ul> : <section className="standard-empty"><h2>Nenhuma coleção disponível.</h2><p>Os temas aparecerão quando houver desafios publicados no catálogo.</p><PracticeLink href="/practice" navigate={navigate}>Ir para a Biblioteca</PracticeLink></section>}
+    <p className="collection-note">Um desafio pode fazer parte de mais de uma coleção.</p>
   </div>;
+}
+function DraftResume({ repository, navigate }) {
+  const drafts = repository.available === false ? [] : repository.list();
+  if (!drafts.length) return null;
+  return <section className="library-resume" aria-labelledby="resume-title"><div><h2 id="resume-title">Continue de onde parou</h2><a href={standardHref('/practice?draft=with')} onClick={navigate}>Meus rascunhos</a></div><ul>{drafts.slice(0, 2).map(draft => <li key={draft.challenge.id + (draft.language || '')}><a href={standardHref(`/practice/${draft.challenge.id}${draft.language ? '?language=' + encodeURIComponent(draft.language) : ''}`)} onClick={navigate}><strong>{draft.challenge.title}</strong><span>{languageName(draft.language || draft.challenge.language)} · {draft.dirty ? 'Não salvo' : 'Salvo'}</span><b>Retomar <span aria-hidden="true">↗</span></b></a></li>)}</ul></section>;
 }
 export function Catalog({
   navigate,
@@ -122,7 +76,8 @@ export function Catalog({
   useEffect(() => {
     const update = () => setFilters(read());
     window.addEventListener('popstate', update);
-    return () => window.removeEventListener('popstate', update);
+    window.addEventListener('devleague-location-change', update);
+    return () => { window.removeEventListener('popstate', update); window.removeEventListener('devleague-location-change', update); };
   }, []);
   function change(next) {
     setFilters(next);
@@ -131,10 +86,11 @@ export function Catalog({
     );
     if (!repository.connected) params.set('mode', 'preview');
     history.replaceState(
-      null,
+      history.state,
       '',
-      `/practice${params.size ? `?${params}` : ''}`
+      `${location.pathname}${params.size ? `?${params}` : ''}`
     );
+    window.dispatchEvent(new Event('devleague-location-change'));
   }
   const items = filterChallenges(filters, collection).filter((challenge) => {
     if (repository.available === false) return true;
@@ -149,15 +105,9 @@ export function Catalog({
   const topics = [...new Set(collection.flatMap((item) => item.topics))];
   return (
     <>
-      <header className="standard-intro">
-        <h1>Desafios</h1>
-        <p>
-          {repository.connected
-            ? 'Explore os desafios publicados. Leia, escreva e guarde seu raciocínio na sua conta.'
-            : 'Seis desafios originais para explorar os fundamentos de JavaScript. Leia, escreva e guarde seu raciocínio.'}
-        </p>
-      </header>
-      <div className="standard-filters">
+      <header className="library-heading"><h1>{filters.draft === 'with' ? 'Meus rascunhos' : 'Biblioteca'}</h1><p>{filters.draft === 'with' ? 'Retome seu código no desafio e na linguagem em que você parou.' : 'Encontre um desafio e pratique no seu ritmo.'}</p></header>
+      {filters.draft !== 'with' && <DraftResume repository={repository} navigate={navigate}/>}
+      <div className="library-filters">
         <label>
           Buscar por título ou tema
           <input
@@ -195,8 +145,7 @@ export function Catalog({
             ))}
           </select>
         </label>
-        {repository.connected && (
-          <label>
+        <label>
             Rascunhos
             <select
               aria-label="Rascunhos"
@@ -213,7 +162,6 @@ export function Catalog({
               <option value="without">Sem rascunho</option>
             </select>
           </label>
-        )}
         <button className="button quiet" onClick={() => change({})}>
           Limpar filtros
         </button>
@@ -229,9 +177,10 @@ export function Catalog({
           </button>
         </section>
       )}
-      <p className="standard-caption" role="status">
+      <p className="library-count" role="status" aria-live="polite">
         {items.length} de {collection.length} desafios
       </p>
+      {items.length > 0 && <div className="library-columns" aria-hidden="true"><span>Desafio e temas</span><span>Dificuldade</span><span>Rascunho</span><span>Ação</span></div>}
       {items.length ? (
         <ChallengeList
           items={items}
@@ -275,7 +224,7 @@ export function Workspace({ challenge, navigate, remote = null }) {
         href={standardHref('/practice')}
         onClick={navigate}
       >
-        Voltar ao catálogo
+        Voltar à Biblioteca
       </a>
       <header className="standard-workspace-heading">
         <div>
@@ -481,6 +430,8 @@ export function Standard({ path, navigate }) {
     <div className="standard">
       {path === '/dashboard' || path === '/home' ? (
         <Dashboard navigate={navigate} />
+      ) : path === '/collections' ? (
+        <Collections navigate={navigate}/>
       ) : path === '/practice' ? (
         <Catalog navigate={navigate} />
       ) : challenge ? (

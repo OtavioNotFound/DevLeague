@@ -32,3 +32,7 @@ Testar com primeiros usuários e tecnologia assistiva antes de ampliar o escopo.
 Fontes: [16 — ADRs](../docs/16_DECISOES_ARQUITETURAIS.md), [58](../docs/58_UNIFIED_PRODUCT_PRESENTATION.md).
 
 Veja [[Rules]], [[Product Design]] e [[Backlog]].
+
+## Correção explícita — rodada 63
+
+Biblioteca densa substitui hub e grade de desafios da rodada 62. Coleções são entradas por temas reais; não são trilhas. Conta/sessão e workspaces distintos permanecem. [Documento 63](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md) é a direção de apresentação vigente.

@@ -1,5 +1,9 @@
 # Estado atual
 
+## Rodada 63 — 10/12/2026, aceite visual pendente
+
+**Verificado:** base local `c2bc38a`, branch `feat/standard-practice`, sem alterações prévias. Biblioteca compacta/Coleções implementadas em React/Vite; aliases, contratos e workspace de rascunhos mantidos. 49 testes PASS, lint/build PASS. **Bloqueado:** servidor `listen EPERM`, Chromium `setsockopt EPERM`, conector de navegador indisponível. Não há capturas novas nem aceite de layouts/fluxos reais desta versão. [Documento 63](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md). O estado abaixo é histórico da implementação anterior.
+
 ## Rodada 62 — experiências próprias, 09/12/2026
 
 - Branch `feat/standard-practice`, base remota conferida `8f1e246`. Implementação enviada/implantada **`202bc56e35a95a1562f7b8ef9e97e015bb1be50f`**. Handoff posterior não altera a aplicação.
@@ -8,7 +12,7 @@
 - `/education`: contexto institucional compacto, painel do professor com atividades/inbox **por atividade selecionada**; painel do aluno com trabalho e feedback. Loading/erro/vazio não são contagens inventadas. Dados, nomes e ações existentes preservados.
 - 45 unitários, lint/build PASS. Contas reais: sessão/switcher/refresh/nova aba/logout, filtros, Monaco/save/retomada sem salvar, exercício/rubrica/envio/feedback/permissões e erro/retry PASS. Cinco larguras reais 1440/1024/768/390/320 sem overflow e sem erros inesperados de console. Projeto completo reexecutado em demonstração.
 - Preview protegido **READY** e validado: https://dev-league-33lcntaf1-otavio-moury-s-projects.vercel.app/home . SHA/artefato conferidos; os três smokes de sessão/layout/estados passaram com contas reais; health/readiness 200 e proteção sem acesso Vercel retorna 302.
-- Vite continua em `http://127.0.0.1:5173/`, worktree `~/.codes/NERDFUDIDO/devleague-standard`. Sem alteração de backend/schema/infraestrutura/dependência/main/tags; checkout original em main mantém alterações históricas.
+- Vite estava em `http://127.0.0.1:5173/` na rodada 62, worktree `~/.codes/NERDFUDIDO/devleague-standard`. Sem alteração de backend/schema/infraestrutura/dependência/main/tags; checkout original em main mantém alterações históricas.
 
 ## Limites
 

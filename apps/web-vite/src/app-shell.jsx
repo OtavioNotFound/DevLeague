@@ -16,7 +16,7 @@ export function productHref(path, preview) {
   return url.pathname + url.search;
 }
 function NavIcon({ name }) {
-  const paths = { home: 'M3 10 12 3l9 7M5 9v12h14V9M10 21v-7h4v7', standard: 'm8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18', catalog: 'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5', education: 'm2 8 10-5 10 5-10 5zM6 10v7c4 4 8 4 12 0v-7M22 8v9' };
+  const paths = { home: 'M3 10 12 3l9 7M5 9v12h14V9M10 21v-7h4v7', standard: 'm8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18', collections: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z', drafts: 'M6 3h9l4 4v14H6zM14 3v5h5M10 12h5M10 16h5', catalog: 'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5', education: 'm2 8 10-5 10 5-10 5zM6 10v7c4 4 8 4 12 0v-7M22 8v9' };
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
 }
 export function ApplicationShell({ path, navigate, mainRef, children }) {
@@ -31,8 +31,10 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
   useEffect(() => { const close = () => setOpen(false); window.addEventListener('devleague-context-navigation',close); return () => window.removeEventListener('devleague-context-navigation',close); }, []);
   const preview = new URLSearchParams(location.search).get('mode') === 'preview';
   const education = path === '/education';
-  const current = path === '/home' ? 'Início' : education ? 'Education' : path === '/dashboard' ? 'Minha prática' : path === '/practice' ? 'Desafios' : 'Editor';
-  const items = [['/home', 'Início', 'home'], ['/practice', 'Desafios', 'catalog']];
+  const draftView = ['/home', '/dashboard', '/practice'].includes(path) && new URLSearchParams(location.search).get('draft') === 'with';
+  const current = education ? 'Education' : path === '/collections' ? 'Coleções' : draftView ? 'Meus rascunhos' : ['/home', '/dashboard', '/practice'].includes(path) ? 'Biblioteca' : 'Editor';
+  const items = [['/practice', 'Biblioteca', 'catalog'], ['/collections', 'Coleções', 'collections'], ['/practice?draft=with', 'Meus rascunhos', 'drafts']];
+  const selected = href => href === '/collections' ? path === href : href.includes('?') ? draftView : !education && !draftView && path !== '/collections';
   function link(event) {
     if (path === '/education') lastEducation.current = location.pathname + location.search;
     else lastStandard.current = location.pathname + location.search;
@@ -54,7 +56,7 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
         <Brand navigate={link} homeHref="/" />
         <p className="app-product-name">{education ? 'Education' : 'Standard'}<span>{education ? 'Espaço da turma' : 'Prática individual'}</span></p>
         <nav aria-label="Navegação principal" hidden={education}>
-          {items.map(([href, label, icon]) => <a key={href} href={productHref(href === '/education' ? (education ? location.pathname + location.search : lastEducation.current) : href, preview)} onClick={link} aria-current={(path === href || (href === '/practice' && path.startsWith('/practice/')) || (href === '/home' && path === '/dashboard')) ? 'page' : undefined}><NavIcon name={icon} /><span>{label}</span></a>)}
+          {items.map(([href, label, icon]) => <a key={href} href={productHref(href === '/education' ? (education ? location.pathname + location.search : lastEducation.current) : href, preview)} onClick={link} aria-current={selected(href) ? 'page' : undefined}><NavIcon name={icon} /><span>{label}</span></a>)}
         </nav>
         <div className="app-context-nav" hidden={!education}>
 
@@ -65,7 +67,7 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
           <p>Fora desta apresentação. Explore os registros do piloto.</p>
           {[['/talent','Talent'],['/developers','Platform API'],['/arena','Arena']].map(([href,label]) => <a key={href} href={href} onClick={link}>{label}<span>Experimental</span></a>)}
         </details>
-        <div className="app-sidebar-footer"><a href="/" onClick={link}>Conhecer o site</a><p>Aprender construindo.</p></div>
+        <div className="app-sidebar-footer">{!education && <a href={productHref(lastEducation.current, preview)} onClick={link}>Acessar Education <span aria-hidden="true">↗</span></a>}<a href="/" onClick={link}>Conhecer o site</a>{education && <p>Aprender construindo.</p>}</div>
       </aside>
       <div className="app-body">
         <header className="app-header">

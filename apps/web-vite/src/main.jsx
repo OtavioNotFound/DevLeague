@@ -17,10 +17,12 @@ import './education-teacher.css';
 import './product-polish.css';
 import './website.css';
 import './product-experiences.css';
+import './practice-library.css';
 
 const navigation = [
-  { path: '/home', title: 'Início' },
-  { path: '/dashboard', title: 'Minha prática' },
+  { path: '/home', title: 'Biblioteca' },
+  { path: '/collections', title: 'Coleções' },
+  { path: '/dashboard', title: 'Biblioteca' },
   { path: '/pratica', title: 'Prática individual' },
   { path: '/ensino', title: 'Aprendizado em turma' },
   { path: '/login', title: 'Entrar' },
@@ -161,7 +163,7 @@ function App() {
   const title =
     navigation.find((item) => item.path === path)?.title ??
     (path.startsWith('/practice')
-      ? 'Prática individual'
+      ? 'Biblioteca'
       : path === '/'
         ? 'Seu código. Seu próximo nível.'
         : 'Página indisponível');
@@ -257,7 +259,7 @@ function App() {
   const product = isWorkspace(path);
   const preview = new URLSearchParams(location.search).get('mode') === 'preview';
   const access = product && !preview && (loading || !session);
-  const content = path === '/home' || path === '/dashboard' || path === '/practice' || path.startsWith('/practice/') ? <Standard path={path} navigate={navigate} /> : path === '/education' ? <EducationArea /> : <Destination path={path} navigate={navigate} />;
+  const content = path === '/home' || path === '/dashboard' || path === '/practice' || path === '/collections' || path.startsWith('/practice/') ? <Standard path={path} navigate={navigate} /> : path === '/education' ? <EducationArea /> : <Destination path={path} navigate={navigate} />;
   const publicContent = access ? <LoginPage navigate={navigate} inline /> : path === '/' ? <Landing navigate={navigate} /> : path === '/pratica' || path === '/ensino' ? <PublicProduct type={path === '/pratica' ? 'practice' : 'education'} navigate={navigate} /> : path === '/login' ? <LoginPage navigate={navigate} /> : content;
   return <>
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>

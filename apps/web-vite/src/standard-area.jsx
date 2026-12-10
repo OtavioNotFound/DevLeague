@@ -8,6 +8,7 @@ import {
   Standard as DemoStandard,
   Dashboard,
   Catalog,
+  Collections,
   Workspace,
   PracticeLink
 } from './standard.jsx';
@@ -37,6 +38,7 @@ function useDraftGuard(dirty) {
           (url.pathname === '/home' ||
             url.pathname === '/dashboard' ||
             url.pathname === '/practice' ||
+            url.pathname === '/collections' ||
             url.pathname.startsWith('/practice/')) &&
           url.searchParams.get('mode') !== 'preview'
         )
@@ -232,7 +234,7 @@ function ConnectedBody({ path, navigate, auth, owner }) {
           Tentar novamente
         </button>
         <PracticeLink href="/practice" navigate={navigate}>
-          Voltar ao catálogo
+          Voltar à Biblioteca
         </PracticeLink>
       </section>
     );
@@ -298,6 +300,7 @@ function ConnectedBody({ path, navigate, auth, owner }) {
             draft.language === challenge.resumeLanguage)
       ) || {}
   };
+  if (path === '/collections') return <Collections collection={collection} navigate={navigate}/>;
   if (!collection.length)
     return (
       <section className="standard-empty">
