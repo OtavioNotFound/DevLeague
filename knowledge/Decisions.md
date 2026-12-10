@@ -36,3 +36,7 @@ Veja [[Rules]], [[Product Design]] e [[Backlog]].
 ## Correção explícita — rodada 63
 
 Biblioteca densa substitui hub e grade de desafios da rodada 62. Coleções são entradas por temas reais; não são trilhas. Conta/sessão e workspaces distintos permanecem. [Documento 63](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md) é a direção de apresentação vigente.
+
+## Direção explícita — rodada 64
+
+Standard tem Início compacto e navegação Praticar/Arena/Comunidade; `/practice` e Coleções preservam o design 63. `/dashboard` mantém Biblioteca; links antigos de `/home` com filtros são direcionados à prática. Perfil reutiliza `GET /me`, sem e-mail público ou métricas novas. Arena e comunidade social são **demonstrações identificadas** porque o piloto não expõe competição nem contratos sociais. Não ligar gates, criar judge ou migrar banco remoto para a apresentação. [Inventário e evidências](../docs/64_STANDARD_PILLARS.md).

@@ -13,4 +13,4 @@
 
 As notas resumem e apontam às fontes; documentos em `docs/` continuam autoritativos. Use **Verificado**, **Limitação**, **Proposta** e **Não executado** para distinguir evidência de intenção. Não armazene credenciais, tokens, sessões, dados privados de alunos ou código de entregas.
 
-Direção atual de Standard: [63 — Biblioteca e Coleções](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md). O hub da rodada 62 foi substituído; capturas e validações da rodada 63 estão no documento.
+Direção atual: [64 — Prática, Arena e Comunidade](../docs/64_STANDARD_PILLARS.md), com Biblioteca/Coleções preservadas conforme [63](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md). Inventário separa real, gated, demonstração e ausente.

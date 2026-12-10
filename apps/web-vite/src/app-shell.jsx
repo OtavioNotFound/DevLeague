@@ -16,7 +16,7 @@ export function productHref(path, preview) {
   return url.pathname + url.search;
 }
 function NavIcon({ name }) {
-  const paths = { home: 'M3 10 12 3l9 7M5 9v12h14V9M10 21v-7h4v7', standard: 'm8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18', collections: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z', drafts: 'M6 3h9l4 4v14H6zM14 3v5h5M10 12h5M10 16h5', catalog: 'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5', education: 'm2 8 10-5 10 5-10 5zM6 10v7c4 4 8 4 12 0v-7M22 8v9' };
+  const paths = { home: 'M3 10 12 3l9 7M5 9v12h14V9M10 21v-7h4v7', standard: 'm8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18', arena: 'm4 3 15 15M3 4l3 6 4-4-6-3m16 0L5 18M3 21l4-4m14 4-4-4', community: 'M3 4h18v13H9l-6 4zM7 9h10M7 13h6', collections: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z', drafts: 'M6 3h9l4 4v14H6zM14 3v5h5M10 12h5M10 16h5', catalog: 'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5', education: 'm2 8 10-5 10 5-10 5zM6 10v7c4 4 8 4 12 0v-7M22 8v9' };
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
 }
 export function ApplicationShell({ path, navigate, mainRef, children }) {
@@ -32,13 +32,16 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
   const preview = new URLSearchParams(location.search).get('mode') === 'preview';
   const education = path === '/education';
   const draftView = ['/home', '/dashboard', '/practice'].includes(path) && new URLSearchParams(location.search).get('draft') === 'with';
-  const current = education ? 'Education' : path === '/collections' ? 'Coleções' : draftView ? 'Meus rascunhos' : ['/home', '/dashboard', '/practice'].includes(path) ? 'Biblioteca' : 'Editor';
-  const items = [['/practice', 'Biblioteca', 'catalog'], ['/collections', 'Coleções', 'collections'], ['/practice?draft=with', 'Meus rascunhos', 'drafts']];
-  const selected = href => href === '/collections' ? path === href : href.includes('?') ? draftView : !education && !draftView && path !== '/collections';
+  const practice = ['/practice', '/collections', '/dashboard'].includes(path) || path.startsWith('/practice/');
+  const current = education ? 'Education' : path === '/home' ? 'Início' : path === '/arena' ? 'Arena' : path === '/community' ? 'Comunidade' : path === '/profile' ? 'Meu perfil' : path === '/collections' ? 'Coleções' : draftView ? 'Meus rascunhos' : path.startsWith('/practice/') ? 'Editor' : 'Biblioteca';
+  const items = [['/home', 'Início', 'home'], ['/practice', 'Praticar', 'catalog'], ['/arena', 'Arena', 'arena'], ['/community', 'Comunidade', 'community']];
+  const selected = href => href === '/practice' ? practice : path === href;
   function link(event) {
     if (path === '/education') lastEducation.current = location.pathname + location.search;
     else lastStandard.current = location.pathname + location.search;
-    if (navigate(event) !== false) setOpen(false);
+    const accepted = navigate(event);
+    if (accepted !== false) setOpen(false);
+    return accepted;
   }
   async function signOut() {
     if (!window.dispatchEvent(new Event('devleague-before-navigation', { cancelable: true }))) return;
@@ -54,10 +57,11 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
     <div className={'application-shell ' + (education ? 'product-education' : 'product-standard') + (open ? ' application-shell--open' : '')} onKeyDown={event => { if(event.key === 'Escape' && open && event.target.closest('#app-navigation')) { event.stopPropagation(); setOpen(false); menu.current?.focus(); } }}>
       <aside className="app-sidebar" id="app-navigation" aria-label="Navegação da plataforma" onClick={e => { if(e.target.closest('a')) setOpen(false); }}>
         <Brand navigate={link} homeHref="/" />
-        <p className="app-product-name">{education ? 'Education' : 'Standard'}<span>{education ? 'Espaço da turma' : 'Prática individual'}</span></p>
+        <p className="app-product-name">{education ? 'Education' : 'Standard'}<span>{education ? 'Espaço da turma' : 'Prática, Arena e Comunidade'}</span></p>
         <nav aria-label="Navegação principal" hidden={education}>
           {items.map(([href, label, icon]) => <a key={href} href={productHref(href === '/education' ? (education ? location.pathname + location.search : lastEducation.current) : href, preview)} onClick={link} aria-current={selected(href) ? 'page' : undefined}><NavIcon name={icon} /><span>{label}</span></a>)}
         </nav>
+        {!education && practice && <nav className="app-practice-nav" aria-label="Navegação de prática">{[['/practice', 'Biblioteca'], ['/collections', 'Coleções'], ['/practice?draft=with', 'Meus rascunhos']].map(([href, label]) => <a key={href} href={productHref(href, preview)} onClick={link} aria-current={(href === '/collections' ? path === href : href.includes('?') ? draftView : !draftView && path !== '/collections') ? 'page' : undefined}>{label}</a>)}</nav>}
         <div className="app-context-nav" hidden={!education}>
 
           <div ref={setSlot} />
@@ -81,6 +85,7 @@ export function ApplicationShell({ path, navigate, mainRef, children }) {
               <p>{loading ? 'Restaurando sessão…' : session ? session.user.email : 'Entre para acessar seus dados em qualquer navegador.'}</p>
               <p className="muted">{preview ? 'Exemplos fictícios. Dados da demonstração separados da sua conta.' : 'Uma conta para prática individual e turmas autorizadas.'}</p>
               <a className="button secondary" href={productHref('/home',!preview)} onClick={link}>{preview ? 'Acessar minha conta' : 'Explorar demonstração'}</a>
+              <a href={productHref('/profile', preview)} onClick={event => { if (link(event) !== false && account.current) account.current.open = false; }}>Meu perfil</a>
               <a href="/" onClick={link}>Voltar ao site</a>
               {session && <button className="button quiet" disabled={signingOut} onClick={signOut}>{signingOut ? 'Saindo…' : 'Sair da conta'}</button>}
               {error && <p role="alert">{error}</p>}

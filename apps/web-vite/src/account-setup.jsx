@@ -1,11 +1,16 @@
 import React, {
   useRef,
+  createContext,
+  useContext,
   useCallback,
   useEffect,
   useMemo,
   useState
 } from 'react';
 import { createEducationApi, errorMessage } from './education-api.js';
+
+const AccountProfile = createContext(null);
+export const useAccountProfile = () => useContext(AccountProfile);
 
 function PolicyText({ privacy }) {
   return privacy ? (
@@ -138,7 +143,7 @@ export function AccountSetup({ auth, user, children }) {
     }
   }
   if (loading) return <p role="status">Verificando seu perfil DevLeague…</p>;
-  if (me?.eligibility?.eligible) return children;
+  if (me?.eligibility?.eligible) return <AccountProfile.Provider value={me}>{children}</AccountProfile.Provider>;
   if (error && !me && !policy) return <section className="auth-panel"><h2>Não foi possível carregar seu espaço</h2><p role="alert">{error}</p><button className="button secondary" disabled={busy} onClick={() => submit(async () => {})}>Tentar novamente</button><p className="muted">Seu acesso à conta foi mantido. Tente novamente quando o serviço responder.</p></section>;
   return (
     <section className="auth-panel" aria-labelledby="account-title">

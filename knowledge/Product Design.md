@@ -17,3 +17,7 @@ Correção explícita: experiência Standard compacta e visual de prática, Educ
 ## Direção vigente — rodada 63
 
 **Decisão explícita:** Biblioteca em lista compacta é o destino principal; `/home` e `/dashboard` são aliases. Coleções separadas em `/collections`, derivadas somente dos temas reais e com links para os mesmos filtros. Retomada curta somente com rascunhos. O hub/banner/tiles da rodada 62 foi rejeitado. Preservar Switzer, marca, carvão e #b11226; sem métricas inventadas ou currículo. Education mantém sua composição. [Fonte e limites do aceite](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md).
+
+## Rodada 64 — três pilares de Standard
+
+Início volta a ser uma entrada própria, com três acessos compactos e uma ação primária (Biblioteca). Não é o hub/banner de exercício rejeitado. Prática mantém lista/coleções/filtros/rascunhos aprovados. Arena e Comunidade expõem disponibilidade real e entrada deliberada nas demonstrações; nunca inventar multiplayer, feed conectado ou atividade privada pública. Perfil próprio usa username do servidor. [Documento 64](../docs/64_STANDARD_PILLARS.md).

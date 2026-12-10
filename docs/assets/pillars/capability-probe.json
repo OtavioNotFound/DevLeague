@@ -1,0 +1,16 @@
+{
+  "/me": {
+    "status": 200,
+    "hasUsername": true,
+    "activeMatch": false
+  },
+  "/matchmaking/entry": {
+    "status": 404
+  },
+  "/matches/00000000-0000-4000-8000-000000000001": {
+    "status": 404
+  },
+  "/community/questions": {
+    "status": 404
+  }
+}

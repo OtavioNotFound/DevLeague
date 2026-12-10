@@ -7,7 +7,7 @@ import { ConnectedEducation } from './education-connected.jsx';
 import { PlatformApi } from './platform-api.jsx';
 import { Landing, PublicProduct } from './landing.jsx';
 import { PublicSite, LoginPage } from './public-site.jsx';
-import { isWorkspace } from './routes.js';
+import { isWorkspace, standardDestination } from './routes.js';
 import { Standard } from './standard-area.jsx';
 import { ApplicationShell } from './app-shell.jsx';
 import { SessionProvider, useAppSession } from './app-session.jsx';
@@ -18,9 +18,10 @@ import './product-polish.css';
 import './website.css';
 import './product-experiences.css';
 import './practice-library.css';
+import './standard-pillars.css';
 
 const navigation = [
-  { path: '/home', title: 'Biblioteca' },
+  { path: '/home', title: 'Início' },
   { path: '/collections', title: 'Coleções' },
   { path: '/dashboard', title: 'Biblioteca' },
   { path: '/pratica', title: 'Prática individual' },
@@ -29,55 +30,20 @@ const navigation = [
   { path: '/education', title: 'Education' },
   { path: '/talent', title: 'Talent' },
   { path: '/developers', title: 'Desenvolvedores' },
-  { path: '/arena', title: 'Arena' }
+  { path: '/arena', title: 'Arena' },
+  { path: '/community', title: 'Comunidade' },
+  { path: '/profile', title: 'Meu perfil' }
 ];
-const defaultLegacyUrl = 'http://localhost:3000';
-
 function readPath() {
-  return location.pathname.replace(/\/+$/, '') || '/';
-}
-
-function legacyUrl() {
-  try {
-    const url = new URL(
-      import.meta.env.VITE_LEGACY_WEB_URL || defaultLegacyUrl
-    );
-    if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
-  } catch {
-    // A configuração inválida usa o endereço local.
-  }
-  return defaultLegacyUrl;
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  const target = standardDestination(path, location.search);
+  if (target !== path + location.search) history.replaceState(history.state, '', target + location.hash);
+  return target.split('?')[0];
 }
 
 function Destination({ path, navigate }) {
   if (path === '/talent') return <TalentArea />;
   if (path === '/developers') return <PlatformApi />;
-  if (path === '/arena')
-    return (
-      <article className="destination arena">
-        <p className="kicker">Frontend original</p>
-        <h1>Arena</h1>
-        <p className="lead">
-          Acesse a interface original do DevLeague para explorar a prática e a
-          demonstração do X1.
-        </p>
-        <section>
-          <h2>Disponibilidade no piloto</h2>
-          <p className="muted">
-            O ranqueado e a avaliação competitiva permanecem bloqueados. O X1 de
-            demonstração é casual, sem verificação oficial e sem alteração de
-            rating.
-          </p>
-          <p className="muted">
-            Para abrir a Arena, inicie o frontend original com{' '}
-            <code>pnpm dev:web</code>.
-          </p>
-        </section>
-        <a className="button primary" href={legacyUrl()}>
-          Abrir frontend da Arena <span aria-hidden="true">↗</span>
-        </a>
-      </article>
-    );
   return (
     <article className="destination">
       <h1>Página indisponível</h1>
@@ -232,8 +198,9 @@ function App() {
     )
       return;
     event.preventDefault();
-    const nextPath = event.currentTarget.pathname;
-    const nextUrl = nextPath + event.currentTarget.search;
+    const target = new URL(standardDestination(event.currentTarget.pathname, event.currentTarget.search), location.origin);
+    const nextPath = target.pathname;
+    const nextUrl = nextPath + target.search;
     if (location.pathname + location.search === nextUrl) return true;
     if (
       !window.dispatchEvent(
@@ -259,7 +226,7 @@ function App() {
   const product = isWorkspace(path);
   const preview = new URLSearchParams(location.search).get('mode') === 'preview';
   const access = product && !preview && (loading || !session);
-  const content = path === '/home' || path === '/dashboard' || path === '/practice' || path === '/collections' || path.startsWith('/practice/') ? <Standard path={path} navigate={navigate} /> : path === '/education' ? <EducationArea /> : <Destination path={path} navigate={navigate} />;
+  const content = product && path !== '/education' ? <Standard path={path} navigate={navigate} /> : path === '/education' ? <EducationArea /> : <Destination path={path} navigate={navigate} />;
   const publicContent = access ? <LoginPage navigate={navigate} inline /> : path === '/' ? <Landing navigate={navigate} /> : path === '/pratica' || path === '/ensino' ? <PublicProduct type={path === '/pratica' ? 'practice' : 'education'} navigate={navigate} /> : path === '/login' ? <LoginPage navigate={navigate} /> : content;
   return <>
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>

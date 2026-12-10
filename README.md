@@ -1,9 +1,10 @@
 # DevLeague — documentação de produto e arquitetura
 
 > **Apresentação de 11/12/2026:** Standard e Education compartilham conta e sessão
-> no frontend React/Vite, com espaços de trabalho próprios. Standard abre na
-> Biblioteca (`/home` ou `/practice`); Education mantém `/education`.
-> **Aplicação:** Standard tem Biblioteca/Coleções/editor próprios; Education tem painéis de turma por papel, com conta e sessão compartilhadas. [Direção e evidências atuais](docs/63_STANDARD_LIBRARY_COLLECTIONS.md).
+> no frontend React/Vite, com espaços de trabalho próprios. Standard abre no
+> Início (`/home`), com Praticar, Arena e Comunidade; Biblioteca em `/practice`.
+> Education mantém `/education`.
+> **Aplicação:** Standard preserva Biblioteca/Coleções/editor e oferece Arena/Comunidade em demonstrações explícitas; Education tem painéis de turma por papel, com conta e sessão compartilhadas. [Inventário, limites e evidências atuais](docs/64_STANDARD_PILLARS.md).
 >
 > **Site e acesso:** `/` é a entrada pública; `/pratica` e `/ensino` apresentam os produtos. Veja o [mapa de rotas e sessão](docs/61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md) e a [memória do projeto](knowledge/Home.md).
 >

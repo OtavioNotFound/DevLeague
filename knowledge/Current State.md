@@ -1,5 +1,9 @@
 # Estado atual
 
+## Rodada 64 — 10/12/2026
+
+Base verificada `0bd33fb`/aplicação `1325118`, worktree limpo na entrada. Início compacto, navegação dos três pilares e perfil próprio implementados; prática 63 preservada. Arena online não existe no PilotHttpModule; gates intactos. Comunidade conectada ausente; demo local separada permite perguntar/responder/útil com identidades fictícias por aba. 56 testes frontend e 24 testes existentes de gates PASS; lint/build PASS. Smokes de pilares, Biblioteca, estados e layouts PASS; regressão de sessão/Monaco/Education e travessia das novas áreas com código pendente PASS. [Fonte atual](../docs/64_STANDARD_PILLARS.md). Histórico abaixo.
+
 ## Rodada 63 — 10/12/2026
 
 **Verificado:** base `c2bc38a`, branch `feat/standard-practice`. Biblioteca compacta/Coleções implementadas em React/Vite; aliases, contratos e workspace de rascunhos mantidos. 49 testes PASS, lint/build PASS. Após atualização de permissões, quatro smokes de navegador passaram: cinco larguras, sessão real, filtros/links/contagens, Monaco/persistência/saída e regressão Education professor/aluno. Estados vazios/loading/erro foram testados com simulações HTTP identificadas. Referências WebP de Downloads e capturas reais inspecionadas; filtros mobile e CSS compartilhado corrigidos. Vite em `http://127.0.0.1:5173/`. [Documento 63](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md). O estado abaixo é histórico da implementação anterior.

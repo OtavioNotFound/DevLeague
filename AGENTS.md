@@ -13,7 +13,7 @@
 
 ## Como implementar
 
-- Direção vigente de Standard: [documento 63](docs/63_STANDARD_LIBRARY_COLLECTIONS.md), Biblioteca compacta e Coleções; substitui hub/tiles do [documento 62](docs/62_DISTINCT_PRODUCT_WORKSPACES.md), que continua como base da separação Standard/Education. Compartilhe marca, conta e sessão; mantenha navegação/composição próprias e não restaure o dashboard misto como padrão.
+- Direção vigente de Standard: [documento 64](docs/64_STANDARD_PILLARS.md), entrada compacta com Praticar/Arena/Comunidade; [documento 63](docs/63_STANDARD_LIBRARY_COLLECTIONS.md) continua como base aprovada da Biblioteca/Coleções. Arena e Comunidade nesta rodada são demonstrações explícitas separadas; não ligar gates nem tratar storage local como backend social. Compartilhe marca, conta e sessão com Education, mantendo workspaces próprios. Não restaurar dashboard misto ou banner de exercício.
 
 - Siga o [design system](docs/12_DESIGN_SYSTEM.md) para identidade, estados, responsividade e acessibilidade. Consulte as skills instaladas que forem pertinentes ao incremento e aplique suas orientações no contexto do produto.
 - Confira o estado do worktree antes de editar. Preserve alterações existentes do usuário e de outras tarefas e mantenha o diff restrito ao escopo autorizado.

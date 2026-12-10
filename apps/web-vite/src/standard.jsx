@@ -42,7 +42,17 @@ export function ChallengeList({ items, navigate, repository = practiceDrafts }) 
   </ul>;
 }
 // Old personal entry points remain valid and lead straight to the library.
-export function Dashboard(props) { return <Catalog {...props}/>; }
+export function Dashboard({ navigate, repository = practiceDrafts, loading = false }) {
+  return <div className="standard-overview">
+    <header className="overview-heading"><div><h1>Início</h1><p>Escolha como participar do DevLeague.</p></div><PracticeLink primary href="/practice" navigate={navigate}>Abrir Biblioteca</PracticeLink></header>
+    <nav className="standard-pillars" aria-label="Áreas de Standard">
+      <a href={standardHref('/practice')} onClick={navigate}><span className="pillar-symbol" aria-hidden="true">{'{ }'}</span><div><h2>Praticar</h2><p>Encontre um desafio, explore temas e desenvolva sua solução.</p><small>Biblioteca e Coleções</small></div><span className="pillar-action">Explorar desafios <span aria-hidden="true">↗</span></span></a>
+      <a href={standardHref('/arena')} onClick={navigate}><span className="pillar-symbol" aria-hidden="true">{'><'}</span><div><h2>Arena</h2><p>Conheça o formato do X1 e o espaço de uma partida de programação.</p><small>Demonstração disponível</small></div><span className="pillar-action">Conhecer a Arena <span aria-hidden="true">↗</span></span></a>
+      <a href={standardHref('/community')} onClick={navigate}><span className="pillar-symbol" aria-hidden="true">{'{ ? }'}</span><div><h2>Comunidade</h2><p>Experimente perguntar, responder e destacar uma resposta útil.</p><small>Fluxo demonstrativo</small></div><span className="pillar-action">Conhecer a comunidade <span aria-hidden="true">↗</span></span></a>
+    </nav>
+    {loading ? <p className="overview-resume-status" role="status">Consultando seus rascunhos…</p> : repository.error ? <section className="standard-recovery"><p role="alert">Não foi possível consultar seus rascunhos.</p><button className="button secondary" onClick={repository.retry}>Atualizar rascunhos</button></section> : <DraftResume repository={repository} navigate={navigate}/>}
+  </div>;
+}
 
 function TopicSymbol({ symbol, tone }) {
   return <span className="collection-symbol" data-tone={tone} aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={symbol}/></svg></span>;
@@ -434,11 +444,11 @@ export function Standard({ path, navigate }) {
   const challenge = challenges.find((item) => path === `/practice/${item.id}`);
   return (
     <div className="standard">
-      {path === '/dashboard' || path === '/home' ? (
+      {path === '/home' ? (
         <Dashboard navigate={navigate} />
       ) : path === '/collections' ? (
         <Collections navigate={navigate}/>
-      ) : path === '/practice' ? (
+      ) : path === '/practice' || path === '/dashboard' ? (
         <Catalog navigate={navigate} />
       ) : challenge ? (
         <Workspace

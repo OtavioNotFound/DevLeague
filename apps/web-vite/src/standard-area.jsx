@@ -23,6 +23,10 @@ import {
 } from './practice-api.js';
 import { createPracticeWorkspace } from './practice-workspace.js';
 
+import { Arena } from './arena.jsx';
+import { Community } from './community.jsx';
+import { Profile } from './profile.jsx';
+
 export function allowStandardNavigation() {
   return window.dispatchEvent(
     new Event('devleague-before-navigation', { cancelable: true })
@@ -39,6 +43,7 @@ function useDraftGuard(dirty) {
             url.pathname === '/dashboard' ||
             url.pathname === '/practice' ||
             url.pathname === '/collections' ||
+            ['/arena', '/community', '/profile'].includes(url.pathname) ||
             url.pathname.startsWith('/practice/')) &&
           url.searchParams.get('mode') !== 'preview'
         )
@@ -201,6 +206,7 @@ function ConnectedBody({ path, navigate, auth, owner }) {
     let active = true;
     setData(null);
     setError('');
+    if (['/arena', '/community', '/profile'].includes(path)) return;
     const id = path.startsWith('/practice/')
       ? path.slice('/practice/'.length)
       : null;
@@ -222,7 +228,10 @@ function ConnectedBody({ path, navigate, auth, owner }) {
       active = false;
     };
   }, [api, path, attempt]);
-  if (error)
+  if (path === '/arena') return <Arena navigate={navigate} preview={false}/>;
+  if (path === '/community') return <Community navigate={navigate} preview={false}/>;
+  if (path === '/profile') return <Profile navigate={navigate} preview={false}/>;
+  if (error && path !== '/home')
     return (
       <section className="standard-empty">
         <h1>Não foi possível carregar a prática.</h1>
@@ -238,7 +247,7 @@ function ConnectedBody({ path, navigate, auth, owner }) {
         </PracticeLink>
       </section>
     );
-  if (!data)
+  if (!data && path !== '/home')
     return (
       <section className="standard-loading" role="status" aria-live="polite">
         <p>Carregando catálogo e rascunhos da conta…</p>
@@ -247,9 +256,9 @@ function ConnectedBody({ path, navigate, auth, owner }) {
         <span aria-hidden="true" />
       </section>
     );
-  const collection = data.catalog.map(practiceProblem);
+  const collection = (data?.catalog || []).map(practiceProblem);
   const metadata = new Map(
-    data.drafts.items.map((draft) => [
+    (data?.drafts.items || []).map((draft) => [
       `${draft.problemVersionId}:${draft.language}`,
       draft
     ])
@@ -288,8 +297,8 @@ function ConnectedBody({ path, navigate, auth, owner }) {
     );
   const repository = {
     connected: true,
-    available: !data.drafts.error,
-    error: data.drafts.error,
+    available: !error && !data?.drafts.error,
+    error: error || data?.drafts.error,
     retry: () => retry((value) => value + 1),
     list: () => drafts,
     read: (challenge) =>
@@ -300,6 +309,7 @@ function ConnectedBody({ path, navigate, auth, owner }) {
             draft.language === challenge.resumeLanguage)
       ) || {}
   };
+  if (path === '/home') return <Dashboard repository={repository} navigate={navigate} loading={!data && !error}/>;
   if (path === '/collections') return <Collections collection={collection} navigate={navigate}/>;
   if (!collection.length)
     return (
@@ -314,9 +324,9 @@ function ConnectedBody({ path, navigate, auth, owner }) {
         </button>
       </section>
     );
-  if (path === '/dashboard' || path === '/home')
+  if (path === '/dashboard')
     return (
-      <Dashboard
+      <Catalog
         collection={collection}
         repository={repository}
         navigate={navigate}
@@ -383,7 +393,9 @@ function ConnectedStandard({ path, navigate }) {
   );
 }
 export function Standard({ path, navigate }) {
-  return new URLSearchParams(location.search).get('mode') === 'preview'
-    ? <DemoStandard path={path} navigate={navigate} />
-    : <ConnectedStandard path={path} navigate={navigate} />;
+  if (new URLSearchParams(location.search).get('mode') === 'preview') {
+    const page = path === '/arena' ? <Arena navigate={navigate} preview/> : path === '/community' ? <Community navigate={navigate} preview/> : path === '/profile' ? <Profile navigate={navigate} preview/> : null;
+    return page ? <div className="standard">{page}</div> : <DemoStandard path={path} navigate={navigate}/>;
+  }
+  return <ConnectedStandard path={path} navigate={navigate}/>;
 }
