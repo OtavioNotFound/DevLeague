@@ -125,3 +125,7 @@ criadas deliberadamente pela UI do teste em contexto isolado; não são atividad
 
 Preview anterior: https://dev-league-5l5zs5kmd-otavio-moury-s-projects.vercel.app/home.
 **Próximo passo: inspeção visual do usuário. Não publicar nem ampliar escopo.**
+
+## Checkpoint remoto 68
+
+Aplicação aprovada `d26f19e68af036713b9f7037803ae280c8c5410e`; Preview protegido READY: https://dev-league-av77rhel2-otavio-moury-s-projects.vercel.app/home. Código de produto preservado; handoff e relatórios publicados em [68](68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md). [Roteiro sintético 69](69_PRESENTATION_DEMO_DATA.md) pronto. Não reabrir redesign nem apresentar Arena/Comunidade como serviços conectados.

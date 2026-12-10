@@ -8,9 +8,18 @@ O usuário aprovou o visual Standard das rodadas 66/67 e autorizou commit, push 
 Preview protegido. Essa aprovação substitui as anotações históricas de aguardar
 inspeção. **Não redesenhar as interfaces aprovadas.** Branch: `feat/standard-practice`.
 Base recebida: `20a2847f57557189feace91df6903489f9e026b2`, com alterações locais
-preservadas e incluídas nesta entrega. Identificação remota e Preview serão
-registrados abaixo após a publicação; não confundir a aplicação antiga `c1f960d`
-com o novo acabamento.
+preservadas e incluídas nesta entrega. Publicação concluída conforme a seção seguinte; não confundir a aplicação antiga
+`c1f960d` com o novo acabamento.
+
+## Publicação concluída — evidência remota
+
+- **Commit da aplicação aprovado, enviado e implantado:** `d26f19e68af036713b9f7037803ae280c8c5410e`, branch `feat/standard-practice`.
+- **Preview imutável READY:** https://dev-league-av77rhel2-otavio-moury-s-projects.vercel.app/home. Deployment `dpl_H3yNXJVwFQZhUADXHS4FQE87zSbJ`, target Preview, plano Hobby, proteção ativa.
+- **PASS hospedado:** health/readiness pelo proxy HTTP 200 e PostgreSQL ready; conta professor/aluno real; sessão/abas/logout; Standard catálogo/filtros/Monaco/save/refresh e restauração do texto original; Education com feedback publicado existente e fronteira de acesso do aluno. Testes conectados com hora alinhada somente no navegador (-10800000 ms); nenhum erro inesperado de console ou página.
+- **PASS hospedado demo:** `/dashboard?mode=preview` (Biblioteca), `/home?mode=preview`, prática/workspace/Monaco, rascunho local, discussão sintética e Education professor/aluno, zero chamadas API. Assets/fontes/worker Monaco HTTP 200; requisição sem autorização recebe 302, proteção preservada.
+- Relatórios sanitizados: [sessão hospedada](assets/cloud-checkpoint/hosted-session.json), [demo hospedada](assets/cloud-checkpoint/hosted-demo.json), [assets/API/proteção](assets/cloud-checkpoint/hosted-assets.json) e [deployment](assets/cloud-checkpoint/deployment.json).
+- O commit documental posterior inclui esta comprovação e o mesmo código da aplicação; o SHA acima identifica exatamente o Preview validado, não um hash auto-referente do documento. Consulte `git log -1`/remote HEAD para o último checkpoint documental. Não criar deployment duplicado para a aplicação já verificada.
+- Arquivos de implementação, SVGs, briefing/referências, screenshots, testes, docs e `knowledge/` enviados ao GitHub; nenhum trabalho essencial do produto fica só em `Downloads/` ou `output/`. Arquivos privados de ambiente preservados, ignorados pelo Git e inalterados; dependências/cache e credenciais não devem ser publicados.
 
 ## O que foi preservado e entregue
 
@@ -25,7 +34,7 @@ com o novo acabamento.
   existentes. Nenhuma alteração de schema, serviço/plano, main ou tag de marco.
 - Originais não sensíveis do pacote aprovado em
   [design/standard-activity-center](design/standard-activity-center/): briefing e
-  referências desktop/mobile. SVGs de execução em `apps/web-vite/src/assets/`.
+  referências desktop/mobile (briefing com whitespace final normalizado). SVGs de execução em `apps/web-vite/src/assets/`.
 - Antes/depois e relatórios nas pastas `docs/assets/presentation-polish/` e
   `docs/assets/cloud-checkpoint/`; testes reproduzíveis em `scripts/`.
 - [Roteiro e discussão sintética 69](69_PRESENTATION_DEMO_DATA.md), sem dados reais.
@@ -139,3 +148,7 @@ usam apenas demonstração ou relatórios sanitizados.
 Arquivos privados/dependências/cache não são entregáveis remotos; nenhum deles
 deve ser necessário para entender ou recuperar o código aprovado. A aplicação
 demo funciona sem credenciais após instalar dependências e iniciar Vite.
+
+### Conferência de integridade final
+
+`main` permanece em `e0a3819d8a3272aae2eb0420096d372949b2f41e`. Tags anotadas remotas preservadas: `v0.1.0-education-mvp` objeto `f5053615271c0514f112b8640864f43c3514deef`; `v0.2.0-standard-mvp` objeto `8958589f103544a2409260c7b4a4c8a751765459`. Nenhuma mudança de backend, lockfile, dependências ou configuração de hospedagem entrou no checkpoint. Vite permanece em `http://127.0.0.1:5173/home?mode=preview`.

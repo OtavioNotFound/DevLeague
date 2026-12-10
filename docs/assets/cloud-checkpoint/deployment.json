@@ -1,0 +1,11 @@
+{
+  "id": "dpl_H3yNXJVwFQZhUADXHS4FQE87zSbJ",
+  "url": "https://dev-league-av77rhel2-otavio-moury-s-projects.vercel.app",
+  "sha": "d26f19e68af036713b9f7037803ae280c8c5410e",
+  "state": "READY",
+  "target": null,
+  "branch": "feat/standard-practice",
+  "plan": "hobby",
+  "protectionEnabled": true,
+  "production": false
+}

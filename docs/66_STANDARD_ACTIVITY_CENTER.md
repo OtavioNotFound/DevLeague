@@ -147,3 +147,7 @@ Skills: checklist React disponível aplicado; frontend-design/ui-ux-pro-max/anim
 Playwright como skills não estavam instaladas. Usados Playwright existente, inspeção
 real das referências e skill de verificação já carregada, sem instalar frameworks.
 **Aguardar inspeção visual do usuário. Não publicar antes de aprovação explícita.**
+
+## Checkpoint remoto 68
+
+Aplicação aprovada `d26f19e68af036713b9f7037803ae280c8c5410e`; Preview protegido READY: https://dev-league-av77rhel2-otavio-moury-s-projects.vercel.app/home. Código de produto preservado; handoff e relatórios publicados em [68](68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md). [Roteiro sintético 69](69_PRESENTATION_DEMO_DATA.md) pronto. Não reabrir redesign nem apresentar Arena/Comunidade como serviços conectados.

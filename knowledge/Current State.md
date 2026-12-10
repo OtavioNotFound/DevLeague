@@ -1,10 +1,10 @@
 # Estado atual
 
-## Checkpoint 68 — aprovado para publicação, 10/12/2026
+## Checkpoint 68 — publicado e verificado, 10/12/2026
 
-Visual Standard 66/67 aprovado pelo usuário; publicar na branch `feat/standard-practice`, mantendo Education e infraestrutura existentes. [Handoff autoritativo 68](../docs/68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md) e [roteiro/dados sintéticos 69](../docs/69_PRESENTATION_DEMO_DATA.md) substituem os pedidos históricos abaixo de aguardar inspeção. Não redesenhar.
+Visual Standard 66/67 aprovado pelo usuário e publicado na branch `feat/standard-practice`, mantendo Education e infraestrutura existentes. [Handoff autoritativo 68](../docs/68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md) e [roteiro/dados sintéticos 69](../docs/69_PRESENTATION_DEMO_DATA.md) substituem os pedidos históricos abaixo de aguardar inspeção. Não redesenhar.
 
-**Verificado nesta rodada:** 66 testes unitários, lint frontend, build e diff-check PASS; sessão professor/aluno real, Standard com Monaco/save/refresh e restauração do texto original, Education com feedback existente e autorização PASS com hora alinhada apenas no Playwright. Demo isolada de discussão PASS sem conta nem API. Capturas antes/depois, referências visuais originais e SVGs incluídos no Git. Relógio Windows +3h permanece limitação; falhas iniciais e condições estão documentadas. Identificação do commit/Preview será acrescentada após publicar.
+**Verificado nesta rodada:** 66 testes unitários, lint frontend, build e diff-check PASS; sessão professor/aluno real, Standard com Monaco/save/refresh e restauração do texto original, Education com feedback existente e autorização PASS com hora alinhada apenas no Playwright. Demo isolada de discussão PASS sem conta nem API. Capturas antes/depois, referências visuais originais e SVGs incluídos no Git. Relógio Windows +3h permanece limitação; falhas iniciais e condições estão documentadas. **Publicado e verificado:** aplicação `d26f19e68af036713b9f7037803ae280c8c5410e` em `feat/standard-practice`; Preview protegido READY: https://dev-league-av77rhel2-otavio-moury-s-projects.vercel.app/home. Handoff documental posterior mantém o mesmo código. Sessão Standard/Education real e health/readiness/PostgreSQL PASS no Preview, com relógio correto somente no Playwright. Demo e assets/Monaco PASS; nenhuma alteração de infraestrutura ou proteção. Evidências completas no [68](../docs/68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md).
 
 **Histórico abaixo — não representa pendência de aprovação atual.**
 
