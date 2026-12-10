@@ -73,6 +73,9 @@ export function Catalog({
 }) {
   const read = () => Object.fromEntries(new URLSearchParams(location.search));
   const [filters, setFilters] = useState(read);
+  const [showFilters, setShowFilters] = useState(false);
+  const filterId = React.useId();
+  const activeFilters = ['difficulty', 'topic', 'draft'].filter(key => filters[key]).length;
   useEffect(() => {
     const update = () => setFilters(read());
     window.addEventListener('popstate', update);
@@ -119,6 +122,8 @@ export function Catalog({
             onChange={(e) => change({ ...filters, query: e.target.value })}
           />
         </label>
+        <button className="button secondary library-filter-toggle" aria-expanded={showFilters} aria-controls={filterId} onClick={() => setShowFilters(value => !value)}>Filtros{activeFilters > 0 ? ` (${activeFilters})` : ''}</button>
+        <div id={filterId} className={'library-filter-options' + (showFilters ? ' is-open' : '')}>
         <label>
           Dificuldade
           <select
@@ -165,6 +170,7 @@ export function Catalog({
         <button className="button quiet" onClick={() => change({})}>
           Limpar filtros
         </button>
+        </div>
       </div>
       {repository.error && (
         <section className="standard-recovery">

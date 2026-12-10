@@ -1,8 +1,8 @@
 # Estado atual
 
-## Rodada 63 — 10/12/2026, aceite visual pendente
+## Rodada 63 — 10/12/2026
 
-**Verificado:** base local `c2bc38a`, branch `feat/standard-practice`, sem alterações prévias. Biblioteca compacta/Coleções implementadas em React/Vite; aliases, contratos e workspace de rascunhos mantidos. 49 testes PASS, lint/build PASS. **Bloqueado:** servidor `listen EPERM`, Chromium `setsockopt EPERM`, conector de navegador indisponível. Não há capturas novas nem aceite de layouts/fluxos reais desta versão. [Documento 63](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md). O estado abaixo é histórico da implementação anterior.
+**Verificado:** base `c2bc38a`, branch `feat/standard-practice`. Biblioteca compacta/Coleções implementadas em React/Vite; aliases, contratos e workspace de rascunhos mantidos. 49 testes PASS, lint/build PASS. Após atualização de permissões, quatro smokes de navegador passaram: cinco larguras, sessão real, filtros/links/contagens, Monaco/persistência/saída e regressão Education professor/aluno. Estados vazios/loading/erro foram testados com simulações HTTP identificadas. Referências WebP de Downloads e capturas reais inspecionadas; filtros mobile e CSS compartilhado corrigidos. Vite em `http://127.0.0.1:5173/`. [Documento 63](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md). O estado abaixo é histórico da implementação anterior.
 
 ## Rodada 62 — experiências próprias, 09/12/2026
 

@@ -45,51 +45,86 @@ Skills: frontend-design, ui-ux-pro-max, webapp-testing, checklist React e deploy
 Vercel. A busca UX de densidade 9 recomendou app shell/tabela, aplicados ao fluxo;
 fontes Inter, paleta verde e glow sugeridos foram descartados por contrariar a marca.
 
-## Evidência e limitações desta sessão
+## Referências e revisão visual
 
-**Verificado:** instruções/memória/código/rotas/adapters lidos; screenshot anterior
-`docs/assets/products/standard-catalog-after.png` inspecionado. Os dois screenshots
-LeetCode mencionados não chegaram como anexos acessíveis; o local foi solicitado.
-Nenhum screenshot antigo foi apresentado como resultado novo.
+As duas referências foram localizadas e inspecionadas em `Downloads/Sem título.webp`
+e `Downloads/Sem título2.webp`, após o usuário indicar os arquivos. A primeira
+orientou densidade/alinhamento da lista; a segunda, reconhecimento dos grupos.
+Não foram copiados montanhas, arte, ícones, promoções, níveis ou progressão.
+O screenshot anterior `docs/assets/products/standard-catalog-after.png` também
+foi inspecionado para comparação.
+
+A inspeção das capturas reais corrigiu a primeira implementação:
+- linhas reduzidas para cerca de 72px no desktop;
+- busca sempre visível no mobile; filtros secundários em botão com estado expandido;
+- filtro ativo indicado no botão; mesma query/semântica no desktop e mobile;
+- correção de seletor de layout para não expandir a dificuldade em 1024px;
+- acesso a Education no menu mobile;
+- restauração das regras responsivas compartilhadas de Education removidas junto
+  ao CSS antigo. A regressão detectou overflow, que foi corrigido antes do aceite.
+
+## Verificação executada
 
 | Comando/verificação | Resultado |
 | --- | --- |
-| `pnpm --filter @devleague/web-vite test` | 49 PASS, 0 FAIL, 0 SKIP; inclui 4 novos testes de coleções/rotas/paginação |
-| `pnpm exec eslint apps/web-vite/src --max-warnings=0` | PASS |
-| `pnpm --filter @devleague/web-vite build` | PASS; aviso existente de chunks Monaco >500 kB |
-| `git diff --check` | PASS |
-| `node --check` nos três smokes alterados/novo | PASS |
-| `pnpm --filter @devleague/web-vite dev --host 127.0.0.1` | BLOQUEADO: `listen EPERM 127.0.0.1:5173` |
-| `node scripts/library-browser-smoke.mjs` | FALHOU ao iniciar Chromium: `setsockopt: Operation not permitted`; nenhuma jornada executada |
-| Conector de navegador | Indisponível: `The browser access host is unavailable` |
+| `pnpm --filter @devleague/web-vite test` | **49 PASS**, 0 FAIL, 0 SKIP; inclui grupos/links/contagens paginadas/rotas |
+| `pnpm exec eslint apps/web-vite/src --max-warnings=0` | **PASS** |
+| `pnpm --filter @devleague/web-vite build` | **PASS**; aviso existente de chunks Monaco >500 kB |
+| `git diff --check` e `node --check` nos smokes alterados/novos | **PASS** |
+| `node scripts/library-browser-smoke.mjs` | **PASS real**: login com destino Coleções, refresh, todos os links/contagens, busca+dificuldade, com/sem rascunho, vazio, cinco larguras, Enter e Education |
+| `node scripts/library-states-smoke.mjs` | **PASS**, simulações HTTP identificadas: loading, erro/retry, rascunhos indisponíveis e catálogo/coleções vazios; filtros 390/320 e troca mobile com sessão real; demo isolada sem rascunhos |
+| `RUN_SITE_DRAFT_WRITE=true node scripts/site-session-browser-smoke.mjs` | **PASS real**: professor/aluno, deep links/query, sessão, refresh/nova aba/logout, Monaco, retomada pendente, saída cancelada, save/refresh/restauração do texto sintético original, Education/papéis/contexto/feedback e teclado/Escape |
+| `node scripts/product-layout-smoke.mjs` | **PASS real**: Biblioteca/Coleções/editor e Education professor/aluno em 1440/1024/768/390/320; Monaco; zero overflow e zero erros inesperados |
+| Health/readiness via frontend local | **200 reais** |
 
-**Não executado nesta versão:** inspeção visual após implementação; screenshots
-Biblioteca/Coleções/retomada/mobile/editor; layouts 1440/1024/768/390/320; teclado
-real; ausência de overflow e erros de console; sessão/refresh/autenticação real;
-Monaco/save persistido no servidor; proteção de saída com texto pendente;
-regressão Education no navegador; estados loading/error/vazio no browser.
-Os testes unitários de edição/conflitos persistem passando, mas não substituem
-aceite no navegador. Evidências da rodada 62 se referem à implementação anterior.
+Os testes de paginação usam duas páginas HTTP sintéticas na suíte unitária;
+o catálogo hospedado real desta sessão tem quatro desafios e cinco temas. Cada
+contagem de coleção real foi comparada com sua Biblioteca filtrada.
+Os testes de estado simulados são distintos do aceite real. Não foram criados
+novos desafios, turmas ou avaliações para preencher o design.
 
-## Retomada da validação
+### Falhas anteriores corrigidas
 
-Em ambiente com servidor/navegador disponíveis, manter o frontend rodando e executar:
+O sandbox inicial bloqueou Vite (`listen EPERM`) e Chromium (`setsockopt EPERM`);
+nenhuma jornada havia sido executada. Após a atualização de permissões do usuário,
+Vite/Chromium e os serviços reais funcionaram. O primeiro push pelo terminal também
+falhou por DNS nesse ambiente inicial. Um commit Git remoto intermediário foi
+criado pelo conector, sem mover a branch; o histórico publicado deve ser conferido
+pelo SHA da branch, e não por esse objeto sem referência.
+A primeira regressão de Education encontrou overflow por regra compartilhada;
+a versão corrigida passou. Os resultados acima são das execuções posteriores.
+
+### Evidências
+
+Capturas da aplicação real, com conta sintética de desenvolvimento autorizada:
+
+- [Biblioteca](assets/library/library-1440.png)
+- [Coleções](assets/library/collections-1440.png)
+- [Meus rascunhos / retomada](assets/library/drafts-1440.png)
+- [Biblioteca mobile](assets/library/library-390.png)
+- [Editor](assets/library/editor-1440.png)
+- [Monaco real](assets/library/monaco-1440.png)
+
+Relatórios sanitizados: [verification.json](assets/library/verification.json).
+As capturas não são mockups e não incluem estado de autenticação exportado.
+
+## Reprodução e limites
 
 ```bash
 pnpm --filter @devleague/web-vite dev --host 127.0.0.1
 node scripts/library-browser-smoke.mjs
+node scripts/library-states-smoke.mjs
 RUN_SITE_DRAFT_WRITE=true node scripts/site-session-browser-smoke.mjs
 node scripts/product-layout-smoke.mjs
 ```
 
-`library-browser-smoke.mjs` verifica links/contagens das coleções, busca combinada,
-filtros/refresh, cinco larguras, teclado e Education com conta sintética existente.
-As capturas são gravadas em `output/playwright/library/`. Os dois smokes existentes
-foram adaptados à Biblioteca; o de sessão preserva seus asserts reais de
-Monaco/rascunho/save/saída/conta e restaura o texto sintético original após escrita.
-Não conte uma falha no launch como teste de fluxo executado. Reinspecionar as
-capturas, corrigir composição e só então registrar aceite visual. Verificar ainda
-catálogo vazio, erro/loading/retry e coleções vazias em cenário de teste identificado.
+Frontend mantido em `http://127.0.0.1:5173/`. Scripts leem configuração privada
+existente; não imprima tokens/senhas nem exporte storageState. O smoke de escrita
+salva/restaura somente texto Standard sintético. Education é regressão de leitura
+com falhas de transporte identificadas, sem nova avaliação ou publicação de nota.
 
-A entrega não tem aceite visual completo enquanto os itens acima permanecerem
-pendentes. Main, marcos e configuração privada devem continuar preservados.
+**Não executado:** Safari/Firefox, leitor de tela, expiração natural de token,
+novo projeto Education completo e concorrência entre contas no backend. Conflitos
+409 e preservação de texto foram revalidados nos testes unitários existentes.
+Backend, contratos, gates, main, marcos e configuração privada preservados.
+Sem nova infraestrutura ou serviços pagos; Render Free mantém seu possível cold start.

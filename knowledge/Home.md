@@ -13,4 +13,4 @@
 
 As notas resumem e apontam às fontes; documentos em `docs/` continuam autoritativos. Use **Verificado**, **Limitação**, **Proposta** e **Não executado** para distinguir evidência de intenção. Não armazene credenciais, tokens, sessões, dados privados de alunos ou código de entregas.
 
-Direção atual de Standard: [63 — Biblioteca e Coleções](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md). O hub da rodada 62 foi substituído; aceite visual da rodada 63 permanece pendente.
+Direção atual de Standard: [63 — Biblioteca e Coleções](../docs/63_STANDARD_LIBRARY_COLLECTIONS.md). O hub da rodada 62 foi substituído; capturas e validações da rodada 63 estão no documento.

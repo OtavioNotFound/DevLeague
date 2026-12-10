@@ -33,7 +33,7 @@ try {
    else await expect(page.locator('.classroom-activities button').first()).toBeVisible();
    await page.evaluate(()=>document.fonts.ready);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Education '+role+' overflow '+width);await page.screenshot({path:`${root}/education-${role.toLowerCase()}-${width}.png`,fullPage:true});
   }
-  checks.push(role+': contexto original da turma preservado, cinco larguras; '+(role==='STUDENT'?'hub, catálogo, editor/fallback e Monaco reais':'painel e inbox da atividade selecionada reais'));
+  checks.push(role+': contexto original da turma preservado, cinco larguras; '+(role==='STUDENT'?'Biblioteca, Coleções, editor/fallback e Monaco reais':'painel e inbox da atividade selecionada reais'));
   await context.close();
  }
  assert.deepEqual(errors,[]);assert.deepEqual(consoleErrors,[]);

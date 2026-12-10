@@ -16,6 +16,9 @@
 .product-standard { --practice-blue:#93bcf5; --practice-amber:#e6bc76; --practice-teal:#91cbbb; }
 .product-standard .app-product-name { border-left:3px solid var(--accent); margin-bottom:10px; padding-block:8px; }
 .product-standard .app-sidebar nav a[aria-current] { background:#302126; }
+/* Shared responsive chrome remains unchanged for Education. */
+@media(max-width:900px) { .application-shell { display:block; } .application-shell .app-sidebar { padding:20px; height:auto; } .application-shell .app-header { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:8px 14px; padding:10px 20px; } .application-shell .app-header .app-menu-toggle { display:inline-flex; grid-column:1; grid-row:1; } .app-breadcrumb { grid-column:2; grid-row:1; } .app-account { grid-column:3; grid-row:1; } .app-product-switcher { grid-column:1/-1; grid-row:2; width:100%; display:grid; grid-template-columns:1fr 1fr; margin:0; } .application-shell .app-content { padding:22px 20px 36px; } .app-product-name { padding:10px 12px; } }
+@media(max-width:600px) { .application-shell .app-header { padding-inline:16px; } .application-shell .app-content { padding:20px 16px 32px; } }
 /* The editor follows Standard's tool surfaces; text and save semantics are unchanged. */
 .product-standard .standard-back { display:inline-flex; min-height:36px; align-items:center; font-size:.8125rem; margin:0 0 12px; }
 .product-standard .standard-workspace-heading { margin-bottom:20px; gap:20px; }

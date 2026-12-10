@@ -4,7 +4,7 @@
 > `/home`, navegação e conta no frontend React/Vite. Veja as
 > [decisões e evidências](docs/58_UNIFIED_PRODUCT_PRESENTATION.md) e o
 > [roteiro de cinco minutos, fallback e handoff](docs/59_PRESENTATION_WALKTHROUGH.md).
-> **Aplicação:** Standard tem hub/catálogo/editor próprios; Education tem painéis de turma por papel, com conta e sessão compartilhadas. [Direção e capturas antes/depois](docs/62_DISTINCT_PRODUCT_WORKSPACES.md).
+> **Aplicação:** Standard tem Biblioteca/Coleções/editor próprios; Education tem painéis de turma por papel, com conta e sessão compartilhadas. [Direção e evidências atuais](docs/63_STANDARD_LIBRARY_COLLECTIONS.md).
 >
 > **Site e acesso:** `/` é a entrada pública; `/pratica` e `/ensino` apresentam os produtos. Veja o [mapa de rotas e sessão](docs/61_PUBLIC_WEBSITE_UNIFIED_LOGIN.md) e a [memória do projeto](knowledge/Home.md).
 >
