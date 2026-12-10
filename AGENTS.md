@@ -1,5 +1,7 @@
 # Instruções para agentes do DevLeague
 
+> Continuidade vigente: [70 — encerramento e Linux](docs/70_END_OF_DAY_LINUX_HANDOFF.md), [47 — recuperação segura](docs/47_CROSS_DEVICE_SETUP.md). Visual aprovado; não redesenhar nem implementar features antes da apresentação.
+
 ## Memória do projeto
 
 - Leia primeiro [knowledge/Home.md](knowledge/Home.md) e carregue somente as notas relevantes antes das fontes técnicas abaixo.
@@ -17,7 +19,7 @@
 
 ## Como implementar
 
-- Direção vigente: Home [66](docs/66_STANDARD_ACTIVITY_CENTER.md) visualmente aprovada e preservada; [67](docs/67_STANDARD_PRESENTATION_POLISH.md) estende seu shell a todo Standard e harmoniza as demos Arena/Comunidade. Resultado final somente local, aguardando inspeção antes de push/deploy. [63](docs/63_STANDARD_LIBRARY_COLLECTIONS.md) mantém composição/funcionalidade de Biblioteca/Coleções; [64](docs/64_STANDARD_PILLARS.md) mantém limites demonstrativos e gates fechados. Education compartilha marca/conta/sessão, preservando seu workspace próprio. Não reiniciar redesign nem ampliar backend.
+- Direção vigente: Home [66](docs/66_STANDARD_ACTIVITY_CENTER.md) visualmente aprovada e preservada; [67](docs/67_STANDARD_PRESENTATION_POLISH.md) estende seu shell a todo Standard e harmoniza as demos Arena/Comunidade. Resultado aprovado e publicado; ver checkpoint 70 e preservar o visual. [63](docs/63_STANDARD_LIBRARY_COLLECTIONS.md) mantém composição/funcionalidade de Biblioteca/Coleções; [64](docs/64_STANDARD_PILLARS.md) mantém limites demonstrativos e gates fechados. Education compartilha marca/conta/sessão, preservando seu workspace próprio. Não reiniciar redesign nem ampliar backend.
 
 - Siga o [design system](docs/12_DESIGN_SYSTEM.md) para identidade, estados, responsividade e acessibilidade. Consulte as skills instaladas que forem pertinentes ao incremento e aplique suas orientações no contexto do produto.
 - Confira o estado do worktree antes de editar. Preserve alterações existentes do usuário e de outras tarefas e mantenha o diff restrito ao escopo autorizado.

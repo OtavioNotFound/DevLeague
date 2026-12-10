@@ -1,4 +1,134 @@
-# 47 — Retomar no computador do curso
+# 47 — Retomada segura entre Windows e Linux
+
+## Vigente — voltar ao Linux em 10/12/2026
+
+**Não redesenhar.** Standard 66/67 aprovado para 11/12. Handoff completo:
+[70 — encerramento e apresentação](70_END_OF_DAY_LINUX_HANDOFF.md).
+Worktree permanente: **`~/.codes/NERDFUDIDO/devleague-standard`**.
+Branch **`feat/standard-practice`**. Código aprovado **`d26f19e`**;
+base documental `21eecd7`; confira o HEAD final remoto nos comandos abaixo.
+O novo Preview e seu SHA serão registrados no documento 70 após publicar.
+
+### Inspeção e recuperação no checkout existente
+
+Não crie clone nem reinstale ferramentas se o worktree já existir. Execute no Bash:
+
+```bash
+cd "$HOME/.codes/NERDFUDIDO/devleague-standard"
+git status --short --branch
+git remote -v
+git branch -avv
+git worktree list
+git log -5 --oneline
+git fetch origin --tags
+git rev-parse origin/feat/standard-practice
+git log --oneline --left-right HEAD...origin/feat/standard-practice
+```
+
+Origin esperado: `https://github.com/OtavioNotFound/DevLeague.git` ou SSH equivalente.
+Não altere origin automaticamente se for diferente. Atualize somente se não houver
+arquivos modificados/não rastreados nem commits locais exclusivos:
+
+```bash
+resume_devleague() {
+  cd "$HOME/.codes/NERDFUDIDO/devleague-standard" || return 1
+  test -z "$(git status --porcelain)" || {
+    printf '%s\n' 'Checkout com alterações: preserve e use o worktree separado abaixo.'
+    return 1
+  }
+  test "$(git rev-list --count origin/feat/standard-practice..HEAD)" = 0 || {
+    printf '%s\n' 'Há commits locais exclusivos: não sobrescrever; use outro worktree.'
+    return 1
+  }
+  if git show-ref --verify --quiet refs/heads/feat/standard-practice; then
+    git switch feat/standard-practice || return 1
+  else
+    git switch --create feat/standard-practice --track origin/feat/standard-practice || return 1
+  fi
+  git merge --ff-only origin/feat/standard-practice || return 1
+  test "$(git rev-parse HEAD)" = "$(git rev-parse origin/feat/standard-practice)" || return 1
+  git status --short --branch
+}
+resume_devleague
+```
+
+Se a branch existente não puder avançar por fast-forward ou estiver aberta em outro
+worktree, pare. Não resetar, stash automático, apagar, forçar push ou mexer em main.
+
+### Se houver trabalho local ou divergência
+
+Preserve o worktree permanente exatamente como está. Este caminho novo e único usa
+o mesmo repositório/cache Git; checkout destacado serve para apresentar o snapshot:
+
+```bash
+cd "$HOME/.codes/NERDFUDIDO/devleague-standard"
+recovery_path=$(mktemp -d "$HOME/.codes/NERDFUDIDO/devleague-presentation-XXXXXXXX")
+git worktree add --detach "$recovery_path" origin/feat/standard-practice
+cd "$recovery_path"
+git status --short --branch
+git rev-parse HEAD
+```
+
+Não copie `.env` automaticamente. Preserve o arquivo do worktree original; use
+valores públicos autorizados pelo mecanismo privado existente ou demo explícita.
+Um worktree novo pode precisar das dependências já em cache, sempre com lockfile congelado.
+
+### Tooling, dependências e startup
+
+```bash
+date -u
+node --version
+pnpm --version
+# Node 24.x; pnpm 11.16.0. Reutilize a instalação existente.
+# Execute somente se Vite/dependências estiverem ausentes:
+if [ ! -x apps/web-vite/node_modules/.bin/vite ]; then
+  pnpm install --filter '@devleague/web-vite...' --frozen-lockfile
+fi
+pnpm --filter @devleague/web-vite dev --host 127.0.0.1
+```
+
+Vite usa porta **5173** com strictPort. Se já houver servidor correto, reutilize-o;
+se houver conflito, identifique o processo sem encerrar outros trabalhos.
+Abra **http://127.0.0.1:5173/home** ou o fallback
+**http://127.0.0.1:5173/home?mode=preview**. Não iniciar Next.js, migrations ou fixture.
+Em outro terminal, confira o proxy existente:
+
+```bash
+curl --fail --max-time 90 http://127.0.0.1:5173/api/v1/health
+curl --fail --max-time 90 http://127.0.0.1:5173/api/v1/health/ready
+```
+
+API Render existente: `https://devleague-api-pilot.onrender.com`; health/readiness
+200 com PostgreSQL ready na rodada 68. Resultado atualizado desta rodada no 70.
+Não alterar hospedagem para acordar serviço Free. Preserve `.env.local` existente.
+
+### Configuração e fallback
+
+Nomes públicos: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`,
+`VITE_API_BASE_URL`, `VITE_AUTH_FIXTURE_MODE`; proxy Vite: `PI_API_PROXY_TARGET`.
+Template: `apps/web-vite/public-config.example`. Fixture mode desativado para modo
+conectado real. Nunca usar service role, senha de banco ou token privado no frontend.
+Credenciais sintéticas de teste, se disponíveis, continuam no arquivo privado
+`~/.config/devleague/hosted-pilot-accounts.env`: `TEST_TEACHER_EMAIL`,
+`TEST_TEACHER_PASSWORD`, `TEST_STUDENT_EMAIL`, `TEST_STUDENT_PASSWORD`.
+
+Preview anterior preservado como fallback:
+https://dev-league-av77rhel2-otavio-moury-s-projects.vercel.app/home.
+Novo Preview protegido e commit: [70](70_END_OF_DAY_LINUX_HANDOFF.md).
+Login Vercel autorizado/conector e login DevLeague são barreiras distintas.
+Nenhum link com credenciais deve ser colocado no Git ou enviado no chat.
+
+Sem rede/contas, use `?mode=preview` em `/home`, `/practice`, `/arena`,
+`/community`, `/education`. Arena/Comunidade são demos; Standard não executa código.
+Education demo reinicia no refresh; não recarregue entre envio e avaliação.
+No Windows, +3h exigiu offset somente no Playwright; não copie esse offset ao Linux.
+Roteiro de cinco minutos e limites: [70](70_END_OF_DAY_LINUX_HANDOFF.md),
+discussão sintética: [69](69_PRESENTATION_DEMO_DATA.md).
+
+## Histórico — instruções anteriores para o Windows
+
+Os SHAs/URLs abaixo descrevem rodadas anteriores. Para a próxima sessão use a
+seção Linux acima e o handoff 70. Os arquivos/ferramentas Windows foram preservados.
 
 > Checkpoint de apresentação aprovado e handoff ChatGPT: [68](68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md). Roteiro vigente e discussões sintéticas isoladas: [69](69_PRESENTATION_DEMO_DATA.md).
 

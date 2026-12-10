@@ -1,5 +1,16 @@
 # DevLeague — conhecimento do projeto
 
+## Encerramento 70 — curso → Linux, 10/12/2026
+
+**Visual aprovado e congelado para 11/12.** Reutilizar `~/.codes/NERDFUDIDO/devleague-standard`; recuperar `origin/feat/standard-practice` com preservação de alterações e commits locais. [Comandos seguros 47](../docs/47_CROSS_DEVICE_SETUP.md) e [handoff vigente 70](../docs/70_END_OF_DAY_LINUX_HANDOFF.md). Não redesenhar nem implementar features.
+
+Activity Center, Biblioteca/Coleções, Arena/Comunidade e shell Standard aprovados preservados; landing e Education distintas com Auth compartilhado, sem mudança de código. Identidade: carvão #18181A, sidebar #101011, superfícies #242426, vermelho #B11226, Switzer/SVGs originais, sidebar 216px/header 64px. Código aprovado `d26f19e`; base documental `21eecd7`. **Nesta rodada:** 66/66 unitários, lint frontend, build e diff-check PASS; cache reutilizado. Novo Preview/resultados serão registrados no 70 após publicar.
+
+**Limites:** Arena é simulação sem partida/judge/rating; Comunidade usa identidades e textos só locais. Standard salva texto, sem executar/aprovar código. Education tem autorização e avaliação humana existentes; novas escritas Education não são parte desta regressão. Windows +3h; browser conectado exige hora correta, não transportar offset ao Linux. Prioridade: hora Linux correta, ensaio, acesso das contas sintéticas e fallback Vite demo; nenhuma feature/infra nova.
+
+**Histórico anterior abaixo.**
+
+
 **Estado vigente: visual aprovado, publicado e verificado; checkpoint e transição para ChatGPT em [68](../docs/68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md), ensaio e exemplos isolados em [69](../docs/69_PRESENTATION_DEMO_DATA.md).** As referências anteriores a esperar aprovação são históricas. Não redesenhar.
 
 **Publicado e verificado:** aplicação `d26f19e68af036713b9f7037803ae280c8c5410e` em `feat/standard-practice`; Preview protegido READY: https://dev-league-av77rhel2-otavio-moury-s-projects.vercel.app/home. Handoff documental posterior mantém o mesmo código. Sessão Standard/Education real e health/readiness/PostgreSQL PASS no Preview, com relógio correto somente no Playwright. Demo e assets/Monaco PASS; nenhuma alteração de infraestrutura ou proteção. Evidências completas no [68](../docs/68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md).

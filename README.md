@@ -1,5 +1,7 @@
 # DevLeague — documentação de produto e arquitetura
 
+> Continuidade vigente: [70 — encerramento e Linux](docs/70_END_OF_DAY_LINUX_HANDOFF.md), [47 — recuperação segura](docs/47_CROSS_DEVICE_SETUP.md). Visual aprovado; não redesenhar nem implementar features antes da apresentação.
+
 > Checkpoint de apresentação aprovado e handoff ChatGPT: [68](docs/68_PRESENTATION_CHECKPOINT_CLOUD_HANDOFF.md). Roteiro vigente e discussões sintéticas isoladas: [69](docs/69_PRESENTATION_DEMO_DATA.md).
 
 > **Apresentação de 11/12/2026:** Standard e Education compartilham conta e sessão
