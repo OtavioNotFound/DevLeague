@@ -1,0 +1,115 @@
+{
+  "applicationCommit": "c1f960da321c9b567f0e5f1d0dfe85a00a9e231d",
+  "branch": "feat/standard-practice",
+  "origin": "https://dev-league-5l5zs5kmd-otavio-moury-s-projects.vercel.app",
+  "artifact": {
+    "result": "PASS",
+    "origin": "https://dev-league-5l5zs5kmd-otavio-moury-s-projects.vercel.app",
+    "applicationCommit": "c1f960da321c9b567f0e5f1d0dfe85a00a9e231d",
+    "unauthenticatedStatus": 302,
+    "assets": [
+      {
+        "path": "/assets/index-BFUZMUKZ.js",
+        "sha256": "6b6dea67dfb396883bb179c3761e1882fd3510a98528ff7436fac579bd78e4e0"
+      },
+      {
+        "path": "/assets/index-DvyDrdTD.css",
+        "sha256": "8c3d160baefea2e799b0d25274025dec29d12d54ae5544c6fdce1905da448c53"
+      }
+    ],
+    "health": 200,
+    "readiness": 200
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "pillars": {
+        "result": "FAIL",
+        "stage": "layouts",
+        "error": "expect(locator).toBeVisible() failed\n\nLocator: locator('main h1')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('main h1') with timeout 30000ms\n  - waiting for locator('main h1')\n",
+        "checks": [
+          "Conta real: home com três pilares, ação principal, Arena indisponível, comunidade sem posts fictícios e perfil próprio sem e-mail; Enter e refresh",
+          "Demo local: autora e respondente em abas com identidades independentes, pergunta/código inertes, resposta, ownership de útil, atualização entre abas e refresh persistido; saída cancelada preserva texto",
+          "Outra conta real não vê posts demonstrativos; outro contexto de navegador tem demonstração vazia",
+          "Erro de armazenamento preserva texto sem publicar; dados locais corrompidos têm recuperação explícita",
+          "Arena: confirmação explícita, editor/fallback/Monaco e encerramento demonstrativos; sem envio, judge ou vencedor"
+        ],
+        "errors": [],
+        "consoleErrors": [
+          "Failed to load resource: net::ERR_NETWORK_CHANGED"
+        ],
+        "forbiddenRequests": []
+      },
+      "session": {
+        "result": "FAIL",
+        "stage": "session-TEACHER",
+        "checks": [
+          "/api/v1/health: 200 real",
+          "/api/v1/health/ready: 200 real",
+          "Visitante: três páginas públicas sem chamadas à API mesmo bloqueada; demonstração deliberada → Prática/Education → site; cinco larguras, menu/Escape/foco sem overflow",
+          "TEACHER: Standard sem requests Education, catálogo em linhas, filtros com/sem rascunho e busca vazia recuperável",
+          "TEACHER: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+          "TEACHER: home Education própria, cinco larguras, contexto real; portal com Escape/foco; inbox selecionado com erro/retry sem falso zero (professor)"
+        ],
+        "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Entregas e feedback', exact: true })\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'Entregas e feedback', exact: true }) with timeout 30000ms\n  - waiting for getByRole('heading', { name: 'Entregas e feedback', exact: true })\n",
+        "errors": [],
+        "consoleErrors": [
+          "Failed to load resource: net::ERR_NETWORK_CHANGED",
+          "Failed to load resource: net::ERR_NETWORK_CHANGED"
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "pillars": {
+        "result": "PASS",
+        "origin": "https://dev-league-5l5zs5kmd-otavio-moury-s-projects.vercel.app",
+        "mode": "Navegação real e demonstrações locais identificadas; social conectado ausente",
+        "checks": [
+          "Conta real: home com três pilares, ação principal, Arena indisponível, comunidade sem posts fictícios e perfil próprio sem e-mail; Enter e refresh",
+          "Demo local: autora e respondente em abas com identidades independentes, pergunta/código inertes, resposta, ownership de útil, atualização entre abas e refresh persistido; saída cancelada preserva texto",
+          "Outra conta real não vê posts demonstrativos; outro contexto de navegador tem demonstração vazia",
+          "Erro de armazenamento preserva texto sem publicar; dados locais corrompidos têm recuperação explícita",
+          "Arena: confirmação explícita, editor/fallback/Monaco e encerramento demonstrativos; sem envio, judge ou vencedor",
+          "Home, Arena, Comunidade, Perfil, Biblioteca, Coleções e demos em 1440/1024/768/390/320 sem overflow; menu/Escape/foco"
+        ],
+        "errors": [],
+        "consoleErrors": [],
+        "forbiddenRequests": []
+      },
+      "session": {
+        "result": "FAIL",
+        "stage": "standard-draft",
+        "checks": [
+          "/api/v1/health: 200 real",
+          "/api/v1/health/ready: 200 real",
+          "Visitante: três páginas públicas sem chamadas à API mesmo bloqueada; demonstração deliberada → Prática/Education → site; cinco larguras, menu/Escape/foco sem overflow",
+          "TEACHER: Standard sem requests Education, catálogo em linhas, filtros com/sem rascunho e busca vazia recuperável",
+          "TEACHER: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+          "TEACHER: home Education própria, cinco larguras, contexto real; portal com Escape/foco; inbox selecionado com erro/retry sem falso zero (professor)",
+          "TEACHER: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+          "TEACHER: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login",
+          "STUDENT: Standard sem requests Education, catálogo em linhas, filtros com/sem rascunho e busca vazia recuperável",
+          "STUDENT: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+          "STUDENT: home Education própria, cinco larguras, contexto real; portal com Escape/foco; inbox selecionado com erro/retry sem falso zero (professor)",
+          "STUDENT: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+          "Standard preserva texto pendente ao passar por Arena/Comunidade/Perfil, cancela entrada na demo e retoma desafio/linguagem corretos",
+          "Standard real: Monaco/pendência, saída cancelada, salvar/refresh, painéis mobile 320; texto anterior restaurado",
+          "STUDENT: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login"
+        ],
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'Failed to load resource: net::ERR_NETWORK_CHANGED'\n+ ]\n- []\n",
+        "errors": [],
+        "consoleErrors": [
+          "Failed to load resource: net::ERR_NETWORK_CHANGED"
+        ]
+      }
+    }
+  ],
+  "conclusion": {
+    "pillars": "PASS",
+    "sessionSuite": "FAIL",
+    "sessionFunctionalChecksCompleted": true,
+    "unresolved": "A suíte de sessão concluiu as jornadas mas falhou no assert final de console devido a net::ERR_NETWORK_CHANGED. Não houve pageerror. Recurso causador não foi correlacionado nos logs originais. Sem terceiro retry de suíte completa.",
+    "classification": "Falha de transporte/rede observada, sem mudança de aplicação entre tentativas; não é aceite integral de console limpo."
+  }
+}

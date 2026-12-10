@@ -1,40 +1,38 @@
-# 47 — Continuar o DevLeague em outro computador
+# 47 — Retomar no computador do curso
 
-Atualizado em 09/12/2026. Desenvolvimento Standard: **feat/standard-practice**.
-Implementação aceita: **4a1008c17e077a886e4fe536aaf57c3feed0de6c**.
-O handoff posterior acrescenta somente documentação e ferramentas de verificação;
-confira o HEAD remoto com os comandos abaixo. Não use main ou hosting/render-pilot
-para obter os refinamentos Standard.
+Atualizado em 10/12/2026. Branch **`feat/standard-practice`**.
+Aplicação implantada **`c1f960da321c9b567f0e5f1d0dfe85a00a9e231d`**.
+O HEAD pode conter um handoff posterior sem mudança de aplicação; confira o remoto.
+Estado e resultados desta rodada: [64 — pilares de Standard](64_STANDARD_PILLARS.md).
 
-Preview protegido da implementação:
-https://dev-league-lqhv9rt7e-otavio-moury-s-projects.vercel.app/dashboard
+## Acesso recomendado: Preview hospedado
 
-[Publicação, evidência e marco Standard](57_STANDARD_COURSE_HANDOFF.md).
-[Educação e aceite completo anterior](55_STANDARD_HOSTED_ACCEPTANCE.md).
-[Refinamentos e limites](56_STANDARD_PRACTICE_REFINEMENTS.md).
+**https://dev-league-5l5zs5kmd-otavio-moury-s-projects.vercel.app/home**
 
-## Software
+Não depende de este computador de casa continuar ligado. O frontend, os assets e
+os serviços de desenvolvimento já estão hospedados. Não fazer deploy de backend,
+migration, mudança de gates, rotação de credenciais ou nova configuração para
+simplesmente continuar no curso.
 
-Git, **Node.js 24.x** e **pnpm 11.16.0**. Neste computador o Node 26.13.0 funciona,
-mas a API declara 24.x; use 24.x no curso. PowerShell com bloqueio de .ps1 pode
-usar npm.cmd e pnpm.cmd, sem alterar política de execução.
+Há dois acessos distintos:
 
-```powershell
-node --version
-npm.cmd --version
-git --version
-npm.cmd install --global pnpm@11.16.0  # somente se a versão ainda não estiver instalada
-pnpm.cmd --version
-```
+1. **Proteção Vercel:** entrar pela conta Vercel já autorizada para o projeto
+   `dev-league-web` da equipe `otavio-moury-s-projects`. Sem essa autorização, o
+   Preview redireciona para a proteção. Mantê-la habilitada; não criar bypass público.
+2. **Login DevLeague:** depois de passar pela Vercel, usar a conta DevLeague adulta
+   já existente, pelo mecanismo privado autorizado. Não copiar sessão, redefinir
+   senhas, criar novos usuários ou alterar vínculos de turma para este handoff.
 
-Vercel/Render CLI, Docker, PostgreSQL e credencial administrativa não são necessários
-para abrir o Preview ou usar o frontend com a API hospedada.
+A landing `/` é pública dentro do produto, mas também está sob a proteção do
+Preview. `/home`, `/practice`, `/collections`, `/arena`, `/community`, `/profile`
+e `/education` são os destinos da aplicação. Demos deliberadas usam
+`/arena?mode=preview` e `/community?mode=preview`; não são multiplayer ou social
+conectado. A proteção Vercel continua valendo nessas URLs.
 
-## Primeiro: inspecionar o checkout do curso
+## Inspecionar o checkout existente antes de atualizar
 
-O caminho histórico é `C:\Users\Aluno 27\NERDFUDIDO\devleague`. Este computador
-não tem acesso a ele; **seu estado atual não foi inspecionado remotamente**.
-Execute primeiro, sem switch, pull, reset, clean ou stash automático:
+Pasta solicitada: **`C:\Users\Aluno 27\NERDFUDIDO\devleague`**.
+O estado desse computador não foi inspecionado desta máquina. No PowerShell:
 
 ```powershell
 Set-Location -LiteralPath 'C:\Users\Aluno 27\NERDFUDIDO\devleague'
@@ -42,146 +40,107 @@ git status --short --branch
 git branch -avv
 git remote -v
 git worktree list
+git log -5 --oneline
 ```
 
-Confira que origin é OtavioNotFound/DevLeague. Se houver alterações, commits locais,
-worktree existente ou dúvida, use uma pasta separada abaixo. Não descarte nada,
-não copie .env de uma pasta para outra e não force atualização de branches/tags.
+Confirme o origin e faça fetch da branch, sem trocar arquivos de trabalho:
 
-## Opção recomendada: clone separado
+```powershell
+$repoOrigin = git remote get-url origin
+if ($LASTEXITCODE -ne 0) { throw 'Não foi possível ler origin.' }
+if ($repoOrigin -notin @('https://github.com/OtavioNotFound/DevLeague.git', 'git@github.com:OtavioNotFound/DevLeague.git')) {
+  throw 'Origin diferente do esperado. Não prossiga sem conferir.'
+}
+git fetch origin refs/heads/feat/standard-practice:refs/remotes/origin/feat/standard-practice
+if ($LASTEXITCODE -ne 0) { throw 'Fetch falhou. Não altere o checkout.' }
+git log --oneline --left-right HEAD...origin/feat/standard-practice
+git rev-parse origin/feat/standard-practice
+```
 
-Preserva integralmente o checkout antigo, mesmo sujo:
+Atualize **no mesmo diretório somente se já estiver na feature branch e sem
+alterações**, incluindo arquivos não rastreados. O comando ff-only não sobrescreve
+commits locais divergentes:
+
+```powershell
+$localChanges = git status --porcelain
+if ($localChanges) { throw 'Há trabalho local. Preserve-o e use o clone separado abaixo.' }
+$currentBranch = git branch --show-current
+if ($currentBranch -ne 'feat/standard-practice') {
+  throw 'Outra branch está ativa. Preserve-a e use o clone separado abaixo.'
+}
+$localAhead = git rev-list --count origin/feat/standard-practice..HEAD
+if ([int]$localAhead -gt 0) { throw 'Há commits locais não presentes na branch remota. Preserve-os e use o clone separado.' }
+git merge --ff-only origin/feat/standard-practice
+if ($LASTEXITCODE -ne 0) { throw 'Atualização não é fast-forward. Preserve os commits locais e use o clone separado.' }
+git status --short --branch
+git log -3 --oneline
+git rev-parse HEAD
+```
+
+Não usar `reset --hard`, `clean`, stash automático, force push, merge em main ou
+alterações de tags. Não enviar alterações antigas do curso como parte desta tarefa.
+
+## Se houver alterações, outra branch ou divergência: clone separado
+
+Isto deixa intacta a pasta `devleague` original:
 
 ```powershell
 Set-Location -LiteralPath 'C:\Users\Aluno 27\NERDFUDIDO'
 if (Test-Path -LiteralPath '.\devleague-standard-course') {
-  throw 'Destino já existe. Inspecione-o; não sobrescreva.'
+  throw 'A pasta alternativa já existe. Inspecione-a; não sobrescreva.'
 }
 git clone --single-branch --branch feat/standard-practice https://github.com/OtavioNotFound/DevLeague.git devleague-standard-course
-if ($LASTEXITCODE -ne 0) { throw 'Clone não concluído.' }
+if ($LASTEXITCODE -ne 0) { throw 'Clone falhou. Use o Preview; não altere a pasta original.' }
 Set-Location -LiteralPath '.\devleague-standard-course'
-git fetch origin --tags
-if ($LASTEXITCODE -ne 0) { throw 'Fetch não concluído; confira autenticação/tags.' }
 git status --short --branch
-git rev-parse HEAD
-git rev-parse origin/feat/standard-practice
-git show --no-patch v0.2.0-standard-mvp
-pnpm.cmd install --frozen-lockfile
+git log -3 --oneline
+```
+
+## Iniciar localmente no Windows, se precisar
+
+O **Preview é a primeira opção**. Para desenvolvimento local: Git, Node **24.x**
+e pnpm **11.16.0**. Os comandos `.cmd` funcionam no PowerShell sem alterar a política
+para scripts `.ps1`. Verifique as versões; instale pnpm somente se necessário e
+permitido no computador do curso.
+
+```powershell
+node --version
+npm.cmd --version
+pnpm.cmd --version
+# Somente se pnpm ainda não estiver instalado:
+# npm.cmd install --global pnpm@11.16.0
+pnpm.cmd install --frozen-lockfile --filter '@devleague/web-vite...'
+if ($LASTEXITCODE -ne 0) { throw 'Dependências não instaladas. Não avance.' }
 pnpm.cmd dev:pi
 ```
 
-Abra http://localhost:5173/dashboard?mode=preview para Standard demonstrativo;
-http://localhost:5173/education?mode=preview para Education demonstrativo.
-Esses modos são explícitos e não exigem credenciais ou banco. Standard demonstrativo
-salva somente no navegador; não é prova de sincronização de conta.
+Startup existente: `dev:pi` inicia Vite em **http://localhost:5173/**.
+Sem configuração de conta, use `/home?mode=preview`, `/practice?mode=preview`,
+`/arena?mode=preview`, `/community?mode=preview` ou `/education?mode=preview`.
+Isso demonstra a interface; não comprova integração nem permite conversa social
+entre contas reais. Comunidade demo persiste somente no mesmo perfil/origem do
+navegador; outra origem ou computador começa vazio.
 
-## Alternativa: worktree novo no clone existente
+Para o modo conectado local, preserve qualquer `.env.local` existente. Os nomes
+necessários são `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`,
+`VITE_API_BASE_URL`, `VITE_AUTH_FIXTURE_MODE` e `PI_API_PROXY_TARGET`.
+Use somente valores públicos autorizados e o mecanismo seguro já existente.
+O template versionado é `apps/web-vite/public-config.example`; não substitua uma
+configuração existente nem transporte arquivos privados automaticamente.
+Nunca colocar service role, segredo Supabase, senha de banco ou token no frontend.
 
-Após a inspeção anterior e confirmação do origin, isto evita trocar a branch antiga:
+## Localização de origem e dados privados
 
-```powershell
-Set-Location -LiteralPath 'C:\Users\Aluno 27\NERDFUDIDO\devleague'
-$repoOrigin = git remote get-url origin
-if ($repoOrigin -notin @('https://github.com/OtavioNotFound/DevLeague.git', 'git@github.com:OtavioNotFound/DevLeague.git')) {
-  throw 'Origin diferente do esperado. Confira antes de continuar.'
-}
-git fetch origin --prune --tags
-if ($LASTEXITCODE -ne 0) { throw 'Fetch falhou. Não avance.' }
-git fetch origin refs/heads/feat/standard-practice:refs/remotes/origin/feat/standard-practice
-if ($LASTEXITCODE -ne 0) { throw 'Branch remota não recuperada. Não avance.' }
-git log --oneline --left-right HEAD...origin/feat/standard-practice
-if (Test-Path -LiteralPath '..\devleague-standard-course') {
-  throw 'Destino já existe. Inspecione-o; não sobrescreva.'
-}
-git worktree add -b course/standard-20261209 '..\devleague-standard-course' origin/feat/standard-practice
-if ($LASTEXITCODE -ne 0) { throw 'Worktree não criado. Não altere o checkout antigo.' }
-Set-Location -LiteralPath '..\devleague-standard-course'
-git status --short --branch
-git rev-parse HEAD
-pnpm.cmd install --frozen-lockfile
-pnpm.cmd dev:pi
-```
+Pasta de casa: `/home/otavionotfound/.codes/NERDFUDIDO/devleague-standard`.
+Configuração privada existente, **fora do Git**:
 
-Se o clone antigo foi feito com --single-branch, pode ser necessário buscar a branch
-explicitamente antes do worktree:
+- `/home/otavionotfound/.codes/NERDFUDIDO/devleague-standard/apps/web-vite/.env.local`
+- `/home/otavionotfound/.config/devleague/hosted-pilot-accounts.env`
 
-```powershell
-git fetch origin refs/heads/feat/standard-practice:refs/remotes/origin/feat/standard-practice
-```
+Esses caminhos são referências operacionais; seus conteúdos, sessões, tokens,
+dependências e traces privados não foram enviados. Não usar o arquivo de teste
+como instrução para copiar senhas a um computador compartilhado. Sem credenciais
+seguras no curso, usar somente as demonstrações e registrar a limitação.
 
-Se a branch local course/standard-20261209 já existir, o comando falha sem substituí-la.
-Inspecione antes de escolher outro nome. Não execute switch/pull sobre alterações
-locais. Um checkout limpo também pode ter commits não enviados: confira divergência,
-reflog e worktrees antes de decidir atualizá-lo. O worktree separado é suficiente.
-
-## Modo conectado: recriar somente configuração pública
-
-O Preview acima já usa os serviços de desenvolvimento e exige acesso Vercel da
-conta autorizada, além do login DevLeague. Não copie sessões/tokens deste computador.
-Para Vite local, preserve qualquer .env.local existente:
-
-```powershell
-if (-not (Test-Path -LiteralPath 'apps\web-vite\.env.local')) {
-  Copy-Item 'apps\web-vite\public-config.example' 'apps\web-vite\.env.local'
-}
-notepad 'apps\web-vite\.env.local'
-```
-
-Preencha localmente:
-
-```dotenv
-VITE_SUPABASE_URL=https://pfyhseakxuhbcskauuii.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=<chave-publishable-publica-do-projeto-de-desenvolvimento>
-VITE_API_BASE_URL=/api/v1
-VITE_AUTH_FIXTURE_MODE=false
-PI_API_PROXY_TARGET=https://devleague-api-pilot.onrender.com
-```
-
-A chave publishable é pública e pode ser obtida no painel do projeto autorizado.
-Nunca usar service_role, sb_secret_, senha do banco ou tokens nesse arquivo.
-Inicie o Vite com essa configuração; se já houver um processo usando outra config,
-use um novo terminal/porta após conferir os processos, sem reinício automático.
-
-```powershell
-$env:PI_API_PROXY_TARGET = 'https://devleague-api-pilot.onrender.com'
-pnpm.cmd dev:pi
-```
-
-Abra http://localhost:5173/dashboard ou /practice; Education em /education.
-Entre com a conta adulta dedicada usando o mecanismo privado autorizado. O arquivo
-local de senhas deste computador **não está no Git**. Não peça senhas no chat, não
-recrie usuários, não redefina senhas e não refaça os vínculos Education já existentes.
-Se as credenciais não estiverem disponíveis com segurança no curso, use o modo
-demonstrativo e registre a limitação. O frontend não exige acesso ao banco.
-
-## Verificação e continuidade
-
-```powershell
-pnpm.cmd --filter @devleague/web-vite test
-pnpm.cmd --filter @devleague/web-vite build
-pnpm.cmd exec eslint apps/web-vite/src --max-warnings=0
-git diff --check
-git status --short --branch
-```
-
-Antes de enviar mudanças, revise o diff e os arquivos selecionados, sem .env,
-sessões, tokens ou senhas. Não enviar automaticamente mudanças antigas do curso.
-Sem merge em main, force-push, promoção a produção ou criação de serviços pagos.
-
-O marco Education **v0.1.0-education-mvp** permanece em
-7456309a04c1b9521c001fb49313e942ea193a8c. O marco Standard e o deployment têm a
-revisão de implementação fixa indicada no documento 57; a branch poderá avançar
-com documentação. Um push não comprova que o novo HEAD esteja implantado.
-
-O backend Render já passou no aceite; **não fazer deploy, migrations ou ajustes
-Supabase para simplesmente trocar de computador**. Configuração Session pooler,
-0017, organizações e vínculos estão preservados. Backend local/fixture descartável
-é opcional e está documentado em 35/52; não apontar scripts de fixture ao banco remoto.
-
-O bridge privado não é necessário para este handoff e não foi iniciado/reiniciado.
-Se for usado futuramente, requer inspeção e autorização próprias; não transportar
-state/, locks, config.json, logins de gh/Codex, autenticação Vercel ou .env.
-
-Próxima tarefa: revisão de uso no curso sobre o marco Standard publicado, preservando
-a separação entre texto salvo e desafio resolvido. Sem trilhas, ranking, execução
-ou funcionalidades novas aprovadas por este handoff.
+Main, tags de marcos e configuração privada permanecem preservados. O frontend
+local de casa é conveniência; o Preview e o Git remoto são a continuidade segura.

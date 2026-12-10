@@ -150,3 +150,29 @@ Relatórios sanitizados: [verification.json](assets/pillars/verification.json).
 - Sem serviços pagos, novos serviços, migração remota, configuração hospedada,
   mudanças de main/tags ou credenciais. Frontend mantido em `127.0.0.1:5173`.
 
+
+## Publicação e continuidade entre computadores
+
+- Aplicação: **`c1f960da321c9b567f0e5f1d0dfe85a00a9e231d`**, branch `feat/standard-practice`.
+- Preview: **https://dev-league-5l5zs5kmd-otavio-moury-s-projects.vercel.app/home**.
+- Deployment `dpl_CVt1Tej73gkB5mRjaKHTz2ogiv1i`, **READY**, origem Git e SHA conferidos, target Preview; build remoto em cerca de 23 segundos.
+- JavaScript e CSS comparados por SHA-256 com o build local: **iguais**.
+- Health/readiness **200**; sem autenticação Vercel, `/home` retorna **302**. Proteção mantida.
+- A primeira execução hospedada de pilares e sessão falhou com `net::ERR_NETWORK_CHANGED`, após completar parte das jornadas. Relatórios originais preservados. É evidência de falha de rede/infraestrutura; não foi tratada como aprovação da suíte nem ocultada nas contagens.
+- Conectividade/artefato/health/readiness foram reconferidos e a segunda execução foi concluída, sem alterar a aplicação nem relaxar assertions. **Pilares PASS** integral no Preview, cinco larguras, zero erros e zero chamadas competitivas/sociais.
+- **Suíte hospedada de sessão: FAIL.** Todas as jornadas funcionais registradas terminaram, incluindo professor/aluno, público/Standard, perfil/novas áreas, Monaco, save/refresh, saída cancelada, restauração do texto sintético original e logout. O assert final de console falhou por um `net::ERR_NETWORK_CHANGED`; `errors` (pageerror) ficou vazio. O campo stage ainda diz `standard-draft` porque não é atualizado antes do assert final; não indica perda do rascunho.
+- Falha de transporte/rede observada, sem erro JavaScript registrado. O log original não correlaciona o recurso exato que falhou. **Não afirmar aprovação integral da suíte hospedada de sessão nem console limpo nessa execução.** Não houve terceiro retry completo. A suíte local correspondente passou integralmente.
+- Resultados originais e repetição preservados em [preview-verification.json](assets/pillars/preview-verification.json). Não foram enviados traces, sessões ou credenciais.
+- Falhas de aplicação encontradas localmente (rótulos e sobreposição do botão Monaco) foram corrigidas e revalidadas antes do deploy; são distintas do erro de transporte hospedado.
+
+[Instruções exatas de PowerShell, proteção Vercel e startup Windows](47_CROSS_DEVICE_SETUP.md).
+Pasta de origem em casa: `/home/otavionotfound/.codes/NERDFUDIDO/devleague-standard`.
+Pasta existente do curso: `C:\Users\Aluno 27\NERDFUDIDO\devleague`; seu estado é
+**desconhecido**, portanto inspecionar e fazer fetch antes de qualquer atualização.
+Com alterações/outra branch/divergência, usar clone separado; não sobrescrever.
+O Preview é o acesso principal no curso e não depende de o computador de casa
+continuar ligado. Nenhum desligamento foi configurado ou acionado.
+
+O handoff posterior modifica documentação/teste de artefato, não a aplicação do SHA
+acima. Distinguir HEAD remoto de commit implantado; a URL imutável acima é o alvo
+conferido. Não copiar `.env`, credenciais de teste, sessão ou traces privados.
