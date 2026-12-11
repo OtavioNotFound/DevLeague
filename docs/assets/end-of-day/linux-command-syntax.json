@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "type": "bash -n syntax only",
+  "blocks": 5,
+  "executedOnHomeLinux": false,
+  "homeExecution": "NOT EXECUTED: home computer is not connected"
+}

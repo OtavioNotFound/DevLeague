@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "origin": "https://dev-league-mwf4ihw4j-otavio-moury-s-projects.vercel.app",
+  "checks": [
+    "Dashboard direto, prática, Monaco/fallback e rascunho exato após refresh; persistência apenas local",
+    "Discussão sintética criada pela UI, resposta de outra identidade e marcação útil; nenhuma conta real",
+    "Arena demo: confirmação, Monaco/edit/fallback, encerramento e reinício; nenhuma chamada API, execução ou resultado competitivo",
+    "Education demo professor/aluno, navegação por papel e rota direta; dados fictícios explicitamente isolados"
+  ],
+  "errors": [],
+  "apiRequests": [],
+  "assetFailures": [],
+  "realAccountsUsed": false
+}

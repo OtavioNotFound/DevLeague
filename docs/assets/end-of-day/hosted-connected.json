@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "origin": "https://dev-league-mwf4ihw4j-otavio-moury-s-projects.vercel.app",
+  "clockOffsetMs": -10800000,
+  "standardDraftWrite": true,
+  "mode": "Serviços reais de desenvolvimento; contas sintéticas autorizadas; nenhum emissor ou resposta HTTP fabricada",
+  "checks": [
+    "/api/v1/health: HTTP 200 via configured proxy",
+    "/api/v1/health/ready: HTTP 200 via configured proxy",
+    "Visitante: três páginas públicas sem chamadas à API mesmo bloqueada; demonstração deliberada → Prática/Education → site; cinco larguras, menu/Escape/foco sem overflow",
+    "TEACHER: Standard sem requests Education, catálogo em linhas, filtros com/sem rascunho e busca vazia recuperável",
+    "TEACHER: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+    "TEACHER: home Education própria, cinco larguras, contexto real; portal com Escape/foco; inbox selecionado com erro/retry sem falso zero (professor)",
+    "TEACHER: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+    "TEACHER: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login",
+    "STUDENT: Standard sem requests Education, catálogo em linhas, filtros com/sem rascunho e busca vazia recuperável",
+    "STUDENT: um login → destino pretendido com query → Início/Prática/Education → refresh e nova aba; sem flash de login; papel real preservado",
+    "STUDENT: home Education própria, cinco larguras, contexto real; portal com Escape/foco; inbox selecionado com erro/retry sem falso zero (professor)",
+    "STUDENT: Education com dados reais/feedback publicado, rota direta e cinco larguras; indisponibilidade de perfil preserva sessão e retry recupera",
+    "Standard preserva texto pendente ao passar por Arena/Comunidade/Perfil, cancela entrada na demo e retoma desafio/linguagem corretos",
+    "Standard real: Monaco/pendência, saída cancelada, salvar/refresh, painéis mobile 320; texto anterior restaurado",
+    "STUDENT: logout remove dados nas duas abas e após refresh; destino externo recusado no próximo login"
+  ],
+  "errors": [],
+  "consoleErrors": []
+}

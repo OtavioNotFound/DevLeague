@@ -67,6 +67,27 @@ try {
     await p.screenshot({ path: root + '/synthetic-discussion-' + width + '.png', fullPage: true });
   }
   checks.push('Discussão sintética criada pela UI, resposta de outra identidade e marcação útil; nenhuma conta real');
+  stage = 'arena';
+  await p.setViewportSize({ width: 1440, height: 900 });
+  await p.goto(origin + '/arena?mode=preview');
+  await expect(p.getByText('Aguardando simulação', { exact: true })).toBeVisible();
+  await p.screenshot({ path: root + '/arena-preparation-1440.png', fullPage: true });
+  await button(p, 'Simular confirmação do oponente').click();
+  await button(p, 'Entrar no desafio demonstrativo').click();
+  await expect(p.locator('.monaco-editor')).toBeVisible();
+  await p.locator('.monaco-editor').click();
+  await p.keyboard.press('Control+End');
+  await p.keyboard.type('\n// ensaio da Arena');
+  await button(p, 'Usar editor de texto').click();
+  await expect(p.getByRole('textbox', { name: 'Código da solução', exact: true })).toHaveValue(/ensaio da Arena/);
+  await p.screenshot({ path: root + '/arena-editor-1440.png', fullPage: true });
+  await button(p, 'Simular encerramento').click();
+  await expect(p.getByRole('heading', { name: 'Demonstração encerrada', exact: true })).toBeVisible();
+  await p.screenshot({ path: root + '/arena-completion-1440.png', fullPage: true });
+  p.once('dialog', dialog => dialog.accept());
+  await button(p, 'Reiniciar demonstração da Arena').click();
+  await expect(p.locator('.arena-demo-page')).toHaveAttribute('data-phase', 'lobby');
+  checks.push('Arena demo: confirmação, Monaco/edit/fallback, encerramento e reinício; nenhuma chamada API, execução ou resultado competitivo');
   stage = 'education';
   await p.setViewportSize({ width: 1440, height: 900 });
   await p.goto(origin + '/education?mode=preview');

@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "unauthenticatedStatus": 302,
+  "protectionEnabled": true,
+  "api": [
+    {
+      "path": "/api/v1/health",
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "devleague-api"
+      }
+    },
+    {
+      "path": "/api/v1/health/ready",
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "devleague-api",
+        "dependencies": {
+          "postgres": "ready"
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "path": "/assets/codicon-ngg6Pgfi.ttf",
+      "status": 200,
+      "contentType": "font/ttf",
+      "bytes": 121972
+    },
+    {
+      "path": "/assets/editor.worker-CdQrwHl8.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 251810
+    },
+    {
+      "path": "/assets/switzer-400-BxEtgLLb.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 16728
+    },
+    {
+      "path": "/assets/switzer-500-A29GCmfN.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 19564
+    },
+    {
+      "path": "/assets/switzer-600-DSnGZNn0.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 19640
+    }
+  ]
+}

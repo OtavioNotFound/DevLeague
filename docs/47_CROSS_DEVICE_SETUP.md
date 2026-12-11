@@ -7,7 +7,7 @@
 Worktree permanente: **`~/.codes/NERDFUDIDO/devleague-standard`**.
 Branch **`feat/standard-practice`**. Código aprovado **`d26f19e`**;
 base documental `21eecd7`; confira o HEAD final remoto nos comandos abaixo.
-O novo Preview e seu SHA serão registrados no documento 70 após publicar.
+Preview novo READY: https://dev-league-mwf4ihw4j-otavio-moury-s-projects.vercel.app/home, commit `b99e4b312d923e36458ce28daabf1d00efba86e3`. O commit documental final é posterior, com o mesmo código de aplicação; confira o HEAD remoto e os resultados no 70.
 
 ### Inspeção e recuperação no checkout existente
 
@@ -99,7 +99,7 @@ curl --fail --max-time 90 http://127.0.0.1:5173/api/v1/health/ready
 ```
 
 API Render existente: `https://devleague-api-pilot.onrender.com`; health/readiness
-200 com PostgreSQL ready na rodada 68. Resultado atualizado desta rodada no 70.
+200 com PostgreSQL ready também no novo Preview desta rodada; autenticação, Standard e regressão Education PASS com hora correta somente no Playwright. Resultados no 70.
 Não alterar hospedagem para acordar serviço Free. Preserve `.env.local` existente.
 
 ### Configuração e fallback
@@ -114,7 +114,8 @@ Credenciais sintéticas de teste, se disponíveis, continuam no arquivo privado
 
 Preview anterior preservado como fallback:
 https://dev-league-av77rhel2-otavio-moury-s-projects.vercel.app/home.
-Novo Preview protegido e commit: [70](70_END_OF_DAY_LINUX_HANDOFF.md).
+**Preview protegido atual:** https://dev-league-mwf4ihw4j-otavio-moury-s-projects.vercel.app/home (`b99e4b3`).
+Resultados, fallback e HEAD documental: [70](70_END_OF_DAY_LINUX_HANDOFF.md).
 Login Vercel autorizado/conector e login DevLeague são barreiras distintas.
 Nenhum link com credenciais deve ser colocado no Git ou enviado no chat.
 

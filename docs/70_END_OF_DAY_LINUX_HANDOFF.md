@@ -14,8 +14,26 @@ Branch: **`feat/standard-practice`**. Código aprovado: **`d26f19e68af036713b9f7
 Base documental desta rodada: `21eecd742e647d6394c722c9778a599942562083`.
 As alterações de encerramento são documentação/evidências, sem mudar a aplicação.
 O HEAD remoto final deve ser conferido com `git ls-remote origin refs/heads/feat/standard-practice`;
-um documento não contém o hash de seu próprio commit. A identificação do novo
-artifact e os resultados hospedados serão acrescentados após a publicação.
+um documento não contém o hash de seu próprio commit. O novo artifact implantado identifica exatamente `b99e4b3`; o commit documental final
+acrescenta os resultados, mantendo o mesmo código de aplicação.
+
+## Preview desta sincronização
+
+**Novo Preview protegido READY:** https://dev-league-mwf4ihw4j-otavio-moury-s-projects.vercel.app/home.
+**Commit implantado:** `b99e4b312d923e36458ce28daabf1d00efba86e3`.
+Deployment `dpl_7ZmmvtxPqvLNozVSJAvp9Cx9Ubvq`, target Preview, plano Hobby.
+Artifact conferido pela metadata Git da Vercel. Proteção ativa; requisição sem
+autorização recebe 302. Fallback anterior preservado, sem cancelamento/remoção.
+
+**PASS nesta rodada:** health e readiness HTTP 200 pelo proxy; PostgreSQL ready;
+fontes/ícones/worker Monaco HTTP 200; dashboard/Home/prática/rascunho demo após
+refresh, discussão sintética e Arena (confirmação → Monaco/edit/fallback →
+encerramento → reinício), Education demo professor/aluno, zero chamadas API nas demos.
+**PASS conectado nesta rodada:** professor/aluno reais de desenvolvimento, landing, login compartilhado, refresh/abas/logout, catálogo/busca/filtros, Monaco/textarea, salvar e recuperar rascunho após refresh, restauração do texto original; Education com atividades/entrega/feedback existentes e bloqueio de endpoint de professor para aluno. Nenhum erro inesperado de console/página. Hora ajustada somente no Playwright em -10800000 ms; Windows inalterado. [Relatório conectado](assets/end-of-day/hosted-connected.json).
+
+Relatórios e screenshots públicas: [evidências de encerramento](assets/end-of-day/).
+Comandos Linux: cinco blocos verificados por `bash -n`; execução na máquina Linux
+**não realizada**, porque essa máquina não está conectada nesta sessão.
 
 ## Preservação e sincronização
 
@@ -24,7 +42,7 @@ artifact e os resultados hospedados serão acrescentados após a publicação.
 - Activity Center, shell Standard, Arena, Comunidade, Biblioteca, Coleções,
   landing, Education e sessão compartilhada preservados sem mudanças de UI.
 - Código, três SVGs originais, fontes, testes, referências visuais, capturas e
-  `knowledge/` já versionados. Novos documentos e relatórios também serão enviados.
+  `knowledge/` já versionados. Documentos de encerramento e relatórios também incluídos no checkpoint remoto final.
 - `.env` e `apps/web-vite/.env.local` permanecem privados e inalterados. Nada
   foi removido do Windows. Dependências, ferramentas instaladas e outros clones
   permanecem no computador. Não copiar arquivos privados automaticamente.
@@ -43,8 +61,7 @@ artifact e os resultados hospedados serão acrescentados após a publicação.
 
 A rodada 68 também validou de verdade no Preview: professor/aluno sintéticos,
 sessão/abas/logout, Standard filtros/Monaco/save/refresh/restauração, Education com
-feedback existente, health/readiness e PostgreSQL pronto. Esses resultados são
-históricos até a nova validação desta rodada, registrada separadamente abaixo.
+feedback existente, health/readiness e PostgreSQL pronto. A nova validação hospedada desta rodada também passou integralmente, conforme a seção Preview acima.
 
 ## Limitações operacionais
 
@@ -115,7 +132,7 @@ Não imprimir, versionar ou projetar o arquivo. Sem ele, usar demo e registrar s
 https://dev-league-av77rhel2-otavio-moury-s-projects.vercel.app/home
 (`d26f19e`, READY e verificado na rodada 68).
 
-O novo Preview será vinculado ao commit desta sincronização, mantendo plano Hobby
+O novo Preview foi vinculado ao commit desta sincronização, mantendo plano Hobby
 e deployment protection. Acesse com conta Vercel autorizada ou conector Vercel do
 ChatGPT. Nunca publicar URL temporária de acesso, senha, bypass ou token.
 Não remover nem promover o fallback; não fazer redeploy do backend.
@@ -141,3 +158,9 @@ descartáveis. Não exclua arquivos nem ferramentas deste Windows.
 Confirmar horário Linux, ensaiar o roteiro com o Preview protegido e deixar fallback
 Vite demo pronto. Conferir acesso das contas sintéticas e feedback existente.
 Não refazer design, adicionar features, alterar permissões ou realizar infraestrutura.
+
+## Resultado final de encerramento
+
+**Aprovados:** 66 unitários (0 falhas/0 skips), lint, build, diff-check, suíte demo hospedada, suíte conectada hospedada e assets/API/readiness/proteção. **Falhas nesta rodada: nenhuma.** Aviso de bundle grande permanece. **Não executados:** execução no Linux doméstico, novas escritas de atividade/entrega/avaliação Education, gates backend e correção/login nativo do relógio Windows. Não confundir esses limites com os testes unitários, que tiveram zero skips.
+
+O commit documental final mantém exatamente o código implantado de `b99e4b3`; compare `git diff b99e4b3 HEAD -- apps packages pnpm-lock.yaml vercel.json render.yaml`. A confirmação final de HEAD local=remoto é feita após o push. Todo material não sensível necessário está remoto; é seguro desligar após salvar eventuais textos manuais ainda não persistidos no navegador. Desligar apenas encerra o Vite local; Preview e API não dependem deste computador.
